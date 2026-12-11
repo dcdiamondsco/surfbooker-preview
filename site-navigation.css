@@ -430,3 +430,18 @@ header.hero > .sb-primary-nav {
 .finder-filter[aria-pressed="true"], .region-button[aria-pressed="true"], .region-button.active {
   text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px;
 }
+
+/* Dec 2026 (David): homepage header follows the same format: no menu,
+   no intro text, no buttons in the photo, Rwts title size and photo height. */
+.home-hero .sb-primary-nav, .home-hero .hero-intro, .home-hero .hero-actions, .home-hero .home-trust { display: none !important; }
+.home-hero { height: 340px !important; min-height: 0 !important; box-sizing: border-box; }
+.home-hero h1 {
+  font-family: "Instrument Serif", Georgia, serif !important; font-weight: 400 !important;
+  font-size: clamp(2.2rem, 5vw, 3.4rem) !important; line-height: .95 !important; margin: 0 !important;
+}
+@media (max-width: 700px) {
+  .home-hero { height: auto !important; min-height: 310px !important; }
+  .home-hero h1 { font-size: clamp(1.9rem, 8.5vw, 2.5rem) !important; }
+}
+.home-hero .hero-content { width: min(1180px, calc(100% - 32px)) !important; max-width: none !important; margin-left: auto !important; margin-right: auto !important; text-align: left !important; align-self: stretch; }
+.home-hero h1 { text-align: left !important; max-width: 100% !important; }
