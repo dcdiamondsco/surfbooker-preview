@@ -8,10 +8,10 @@
     var grid = document.querySelector('.finder-grid');
     var destinations = window.surfbookerDestinations || [];
     var tileImages = [
-      '/surfbooker-preview/images/Surfers%20on%20beach.avif', '/surfbooker-preview/images/generic%20wave.jpg',
-      '/surfbooker-preview/images/lineup.avif', '/surfbooker-preview/images/Surfer%20on%20wave%202.avif',
-      '/surfbooker-preview/images/sunset%20surfers%20on%20beach.jpg', '/surfbooker-preview/images/generic%20surfer.jpeg',
-      '/surfbooker-preview/images/Surfers%20in%20waves.jpg', '/surfbooker-preview/images/Sunset%20surfer%20sat%20in%20water.jpg'
+      '/images/Surfers%20on%20beach.avif', '/images/generic%20wave.jpg',
+      '/images/lineup.avif', '/images/Surfer%20on%20wave%202.avif',
+      '/images/sunset%20surfers%20on%20beach.jpg', '/images/generic%20surfer.jpeg',
+      '/images/Surfers%20in%20waves.jpg', '/images/Sunset%20surfer%20sat%20in%20water.jpg'
     ];
     if (grid && destinations.length) {
       var existingUrls = Array.from(grid.querySelectorAll('.finder-card a')).map(function (link) {
@@ -76,8 +76,8 @@
     var form = builder.querySelector('form');
     var result = builder.querySelector('[data-trip-result]');
     var links = {
-      lessons: ['Compare surf lessons', '/surfbooker-preview/surf-lessons/westward-ho/'], hire: ['Arrange surf hire', '/surfbooker-preview/surf-hire/westward-ho/'],
-      stay: ['Choose where to stay', '/surfbooker-preview/accommodation/westward-ho/'], food: ['Pick food and drink stops', '#food-drink'],
+      lessons: ['Compare surf lessons', '/surf-lessons/westward-ho/'], hire: ['Arrange surf hire', '/surf-hire/westward-ho/'],
+      stay: ['Choose where to stay', '/accommodation/westward-ho/'], food: ['Pick food and drink stops', '#food-drink'],
       beach: ['Read the beach guide', '#beach-guide'], things: ['Add things to do', '#things-to-do']
     };
     form.addEventListener('submit', function (event) {
