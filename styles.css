@@ -1449,7 +1449,7 @@ textarea {
 }
 
 .guide-card-westward-ho {
-  --guide-card-image: url("/guides/westwardho!/beach-front.jpg");
+  --guide-card-image: url("/guides/westward-ho/beach-front.jpg");
 }
 
 .guide-card-saunton {
@@ -1768,7 +1768,7 @@ textarea {
   padding: 32px clamp(20px, 4vw, 34px);
   background:
     linear-gradient(rgba(15, 42, 51, 0.68), rgba(15, 42, 51, 0.68)),
-    url("/guides/westwardho!/board-on-beach.jpg") center / cover no-repeat;
+    url("/guides/westward-ho/board-on-beach.jpg") center / cover no-repeat;
   border-radius: 24px;
 }
 
@@ -1780,13 +1780,13 @@ textarea {
 .guide-copy-northam {
   background:
     linear-gradient(rgba(15, 42, 51, 0.56), rgba(15, 42, 51, 0.56)),
-    url("/guides/westwardho!/northam-burrows.jpg") center / cover no-repeat;
+    url("/guides/westward-ho/northam-burrows.jpg") center / cover no-repeat;
 }
 
 .guide-copy-grass {
   background:
     linear-gradient(rgba(15, 42, 51, 0.58), rgba(15, 42, 51, 0.58)),
-    url("/guides/westwardho!/grass-area.jpg") center / cover no-repeat;
+    url("/guides/westward-ho/grass-area.jpg") center / cover no-repeat;
 }
 
 .guide-photo-grid {
@@ -2319,30 +2319,30 @@ textarea:focus-visible {
 .croyde-page #things-to-do .action-tile:nth-child(3)::before { background-image: url('/img/guides-croyde-croyde-clifftop-480.webp'); }
 .croyde-page #things-to-do .action-tile:nth-child(4)::before { background-image: url('/img/guides-croyde-croyde-beach-and-cliff-view-480.webp'); }
 
-.bigbury-page #facilities .action-tile:nth-child(1)::before { background-image: url('/guides/Bigbury-on-sea/beach%20rocks.jpeg'); }
-.bigbury-page #facilities .action-tile:nth-child(2)::before { background-image: url('/guides/Bigbury-on-sea/zoomed%20out%20view.jpeg'); }
-.bigbury-page #facilities .action-tile:nth-child(3)::before { background-image: url('/guides/Bigbury-on-sea/ariel.jpeg'); }
-.bigbury-page #facilities .action-tile:nth-child(4)::before { background-image: url('/guides/Bigbury-on-sea/clifftop%20sign.jpeg'); }
-.bigbury-page #facilities .action-tile:nth-child(5)::before { background-image: url('/guides/Bigbury-on-sea/beach%20rocks.jpeg'); }
-.bigbury-page #facilities .action-tile:nth-child(6)::before { background-image: url('/guides/Bigbury-on-sea/ariel.jpeg'); }
+.bigbury-page #facilities .action-tile:nth-child(1)::before { background-image: url('/guides/bigbury-on-sea/beach%20rocks.jpeg'); }
+.bigbury-page #facilities .action-tile:nth-child(2)::before { background-image: url('/guides/bigbury-on-sea/zoomed%20out%20view.jpeg'); }
+.bigbury-page #facilities .action-tile:nth-child(3)::before { background-image: url('/guides/bigbury-on-sea/ariel.jpeg'); }
+.bigbury-page #facilities .action-tile:nth-child(4)::before { background-image: url('/guides/bigbury-on-sea/clifftop%20sign.jpeg'); }
+.bigbury-page #facilities .action-tile:nth-child(5)::before { background-image: url('/guides/bigbury-on-sea/beach%20rocks.jpeg'); }
+.bigbury-page #facilities .action-tile:nth-child(6)::before { background-image: url('/guides/bigbury-on-sea/ariel.jpeg'); }
 
-.challaborough-page #facilities .action-tile:nth-child(1)::before { background-image: url('/guides/Challaborough/beach%20and%20town.jpg'); }
-.challaborough-page #facilities .action-tile:nth-child(2)::before { background-image: url('/guides/Challaborough/ariel%20beach%20and%20town.jpg'); }
-.challaborough-page #facilities .action-tile:nth-child(3)::before { background-image: url('/guides/Challaborough/beach%20and%20town.jpg'); }
-.challaborough-page #facilities .action-tile:nth-child(4)::before { background-image: url('/guides/Challaborough/ariel%20beach%20and%20town.jpg'); }
-.challaborough-page #facilities .action-tile:nth-child(5)::before { background-image: url('/guides/Challaborough/wave.jpeg'); }
-.challaborough-page #facilities .action-tile:nth-child(6)::before { background-image: url('/guides/Challaborough/surfer%20on%20wve%202.jpeg'); }
+.challaborough-page #facilities .action-tile:nth-child(1)::before { background-image: url('/guides/challaborough/beach%20and%20town.jpg'); }
+.challaborough-page #facilities .action-tile:nth-child(2)::before { background-image: url('/guides/challaborough/ariel%20beach%20and%20town.jpg'); }
+.challaborough-page #facilities .action-tile:nth-child(3)::before { background-image: url('/guides/challaborough/beach%20and%20town.jpg'); }
+.challaborough-page #facilities .action-tile:nth-child(4)::before { background-image: url('/guides/challaborough/ariel%20beach%20and%20town.jpg'); }
+.challaborough-page #facilities .action-tile:nth-child(5)::before { background-image: url('/guides/challaborough/wave.jpeg'); }
+.challaborough-page #facilities .action-tile:nth-child(6)::before { background-image: url('/guides/challaborough/surfer%20on%20wve%202.jpeg'); }
 
-.westward-ho-page #things-to-do .action-tile:nth-child(1)::before { background-image: url('/guides/westwardho!/Northam%20Burrows.jpg'); }
-.westward-ho-page #things-to-do .action-tile:nth-child(2)::before { background-image: url('/guides/westwardho!/Westward%20ho%20slipway.jpg'); }
-.westward-ho-page #things-to-do .action-tile:nth-child(3)::before { background-image: url('/guides/westwardho!/grass-area.jpg'); }
-.westward-ho-page #things-to-do .action-tile:nth-child(4)::before { background-image: url('/guides/westwardho!/amusements.jpeg'); }
-.westward-ho-page #things-to-do .action-tile:nth-child(5)::before { background-image: url('/guides/westwardho!/beach-front.jpg'); }
+.westward-ho-page #things-to-do .action-tile:nth-child(1)::before { background-image: url('/guides/westward-ho/Northam%20Burrows.jpg'); }
+.westward-ho-page #things-to-do .action-tile:nth-child(2)::before { background-image: url('/guides/westward-ho/Westward%20ho%20slipway.jpg'); }
+.westward-ho-page #things-to-do .action-tile:nth-child(3)::before { background-image: url('/guides/westward-ho/grass-area.jpg'); }
+.westward-ho-page #things-to-do .action-tile:nth-child(4)::before { background-image: url('/guides/westward-ho/amusements.jpeg'); }
+.westward-ho-page #things-to-do .action-tile:nth-child(5)::before { background-image: url('/guides/westward-ho/beach-front.jpg'); }
 
-.putsborough-page .tile-grid .action-tile:nth-child(1)::before { background-image: url('/guides/Putsborough/beach%20wide%20shot%20main.jpeg'); }
-.putsborough-page .tile-grid .action-tile:nth-child(2)::before { background-image: url('/guides/Putsborough/beach%20surfer.jpeg'); }
-.putsborough-page .tile-grid .action-tile:nth-child(3)::before { background-image: url('/guides/Putsborough/clifftop.avif'); }
-.putsborough-page .tile-grid .action-tile:nth-child(4)::before { background-image: url('/guides/Putsborough/surfer%20on%20beach%20sunset.avif'); }
+.putsborough-page .tile-grid .action-tile:nth-child(1)::before { background-image: url('/guides/putsborough/beach%20wide%20shot%20main.jpeg'); }
+.putsborough-page .tile-grid .action-tile:nth-child(2)::before { background-image: url('/guides/putsborough/beach%20surfer.jpeg'); }
+.putsborough-page .tile-grid .action-tile:nth-child(3)::before { background-image: url('/guides/putsborough/clifftop.avif'); }
+.putsborough-page .tile-grid .action-tile:nth-child(4)::before { background-image: url('/guides/putsborough/surfer%20on%20beach%20sunset.avif'); }
 
 @media (max-width: 600px) {
   :is(.croyde-page,.bigbury-page,.challaborough-page,.westward-ho-page,.putsborough-page) .action-tile:not(.has-image) { min-height: 154px; }

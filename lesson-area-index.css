@@ -14,8 +14,8 @@ a { color: inherit; text-decoration: none; }
 .area-hero { height: 320px; overflow: hidden; padding: 24px 0 18px; color: #fff; background-size: cover; }
 .area-hero .shell { height: 100%; display: flex; flex-direction: column; }
 .area-hero-devon { background-image: linear-gradient(180deg, rgba(15,42,51,.62), rgba(15,42,51,.86)), url("/images/Beach%20Guides.jpg"); background-position: center 55%; }
-.area-hero-north-devon { background-image: linear-gradient(180deg, rgba(15,42,51,.58), rgba(15,42,51,.86)), url("/guides/Croyde/Croyde%20water%20and%20sand%203.jpg"); background-position: center 78%; }
-.area-hero-south-devon { background-image: linear-gradient(180deg, rgba(15,42,51,.58), rgba(15,42,51,.86)), url("/guides/Bigbury-on-sea/zoomed%20out%20view.jpeg"); background-position: center 58%; }
+.area-hero-north-devon { background-image: linear-gradient(180deg, rgba(15,42,51,.58), rgba(15,42,51,.86)), url("/guides/croyde/Croyde%20water%20and%20sand%203.jpg"); background-position: center 78%; }
+.area-hero-south-devon { background-image: linear-gradient(180deg, rgba(15,42,51,.58), rgba(15,42,51,.86)), url("/guides/bigbury-on-sea/zoomed%20out%20view.jpeg"); background-position: center 58%; }
 .hero-top { display: flex; align-items: center; justify-content: center; gap: 20px; }
 .hero-top img { display: block; width: 206px; height: auto; }
 .hero-copy { min-height: 0; flex: 1; padding: 28px 0 10px; display: flex; flex-direction: column; justify-content: flex-end; }
