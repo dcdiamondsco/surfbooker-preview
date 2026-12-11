@@ -216,11 +216,13 @@
 
     /* Spots */
     .nd-spots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
-    .nd-spots a{display:block;padding:26px;border:1px solid var(--line);border-radius:3px;color:inherit;text-decoration:none;transition:background .25s,border-color .25s}
-    .nd-spots a:hover{background:#fff;border-color:var(--kelp-2)}
-    .nd-spots b{display:block;font:400 26px/1.1 var(--serif);margin-bottom:6px}
-    .nd-spots span{font-size:14px;color:var(--muted)}
-    .nd-spots a:after{content:"→";display:block;margin-top:14px;color:var(--sun)}
+    .nd-spots a{display:block;border:1px solid var(--line);border-radius:3px;overflow:hidden;color:inherit;text-decoration:none;background:#fff;transition:border-color .25s,box-shadow .35s}
+    .nd-spots a:hover{border-color:var(--kelp-2);box-shadow:0 20px 44px -24px rgba(26,43,38,.35)}
+    .nd-spots img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transition:transform .6s ease}
+    .nd-spots a:hover img{transform:scale(1.03)}
+    .nd-spots b{display:block;font:400 26px/1.1 var(--serif);margin:22px 24px 6px}
+    .nd-spots span{display:block;font-size:14px;color:var(--muted);margin:0 24px}
+    .nd-spots a:after{content:"→";display:block;margin:14px 24px 22px;color:var(--sun)}
 
     /* FAQ */
     .nd-faq{border-top:1px solid var(--line)}
@@ -265,13 +267,16 @@
       .nd-notes{grid-template-columns:1fr}
       .nd-notes li{padding:16px 0;border-bottom:1px solid var(--line)}
       .nd-story dl{grid-template-columns:1fr 1fr;gap:18px}
-      .nd-spots{grid-template-columns:1fr}
+      .nd-spots{grid-template-columns:1fr 1fr;gap:12px}
+      .nd-spots b{font-size:21px;margin:14px 14px 4px}
+      .nd-spots span{font-size:12.5px;margin:0 14px}
+      .nd-spots a:after{margin:10px 14px 14px}
       .nd-gallery{grid-template-columns:1fr 1fr;gap:10px}
       .nd-gallery figure:first-child{grid-column:1/-1}
       .nd-products li{grid-template-columns:96px 1fr;gap:8px 18px;padding:24px 0}
       .nd-thumb{width:96px;height:96px}
     }
-    @media (prefers-reduced-motion:reduce){.nd-spots a{transition:none}}
+    @media (prefers-reduced-motion:reduce){.nd-spots a,.nd-spots img{transition:none}}
   </style>
 </head>
 <body class="nd">
@@ -441,12 +446,12 @@
         <h2 id="trip-heading">Surf <em>Pembrokeshire</em></h2>
         <p class="nd-lede">Plan a trip with the <a class="nd-inline" href="/surfbooker-preview/guides/wales/">Wales surf guide</a>, then pick a beach.</p>
         <div class="nd-spots">
-          <a href="/surfbooker-preview/guides/surfing-broad-haven/"><b>Broad Haven</b><span>Village beach on St Brides Bay</span></a>
-          <a href="/surfbooker-preview/guides/surfing-whitesands/"><b>Whitesands</b><span>Near St Davids</span></a>
-          <a href="/surfbooker-preview/guides/surfing-newgale/"><b>Newgale</b><span>Long, open sands</span></a>
-          <a href="/surfbooker-preview/guides/surfing-freshwater-west/"><b>Freshwater West</b><span>Pembrokeshire’s most consistent break</span></a>
-          <a href="/surfbooker-preview/guides/surfing-marloes-sands/"><b>Marloes Sands</b><span>Wild and quiet</span></a>
-          <a href="/surfbooker-preview/guides/surfing-manorbier/"><b>Manorbier</b><span>South coast reef and beach</span></a>
+          <a href="/surfbooker-preview/guides/surfing-broad-haven/"><img src="/surfbooker-preview/images/surf-shops/new-dawn-organics/beach-broad-haven.webp" alt="Wide, flat sands at Broad Haven beach at low tide" width="600" height="400" loading="lazy"><b>Broad Haven</b><span>Village beach on St Brides Bay</span></a>
+          <a href="/surfbooker-preview/guides/surfing-whitesands/"><img src="/surfbooker-preview/images/surf-shops/new-dawn-organics/beach-whitesands.webp" alt="Whitesands beach near St Davids with Carn Llidi behind" width="600" height="400" loading="lazy"><b>Whitesands</b><span>Near St Davids</span></a>
+          <a href="/surfbooker-preview/guides/surfing-newgale/"><img src="/surfbooker-preview/images/surf-shops/new-dawn-organics/beach-newgale.webp" alt="Rock pools and sand at Newgale beach" width="600" height="400" loading="lazy"><b>Newgale</b><span>Long, open sands</span></a>
+          <a href="/surfbooker-preview/guides/surfing-freshwater-west/"><img src="/surfbooker-preview/images/surf-shops/new-dawn-organics/beach-freshwater-west.webp" alt="Dunes and long sandy beach at Freshwater West" width="600" height="400" loading="lazy"><b>Freshwater West</b><span>Pembrokeshire’s most consistent break</span></a>
+          <a href="/surfbooker-preview/guides/surfing-marloes-sands/"><img src="/surfbooker-preview/images/surf-shops/new-dawn-organics/beach-marloes-sands.webp" alt="Cliff path down to Marloes Sands" width="600" height="400" loading="lazy"><b>Marloes Sands</b><span>Wild and quiet</span></a>
+          <a href="/surfbooker-preview/guides/surfing-manorbier/"><img src="/surfbooker-preview/images/surf-shops/new-dawn-organics/beach-manorbier.webp" alt="Surfer at the water’s edge at Manorbier beach" width="600" height="400" loading="lazy"><b>Manorbier</b><span>South coast reef and beach</span></a>
         </div>
       </div>
     </section>
