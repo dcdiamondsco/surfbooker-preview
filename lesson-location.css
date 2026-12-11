@@ -28,7 +28,7 @@ h1 { max-width: 900px; margin: 0; color: #fff; font-family: "Instrument Serif", 
 .provider-body { padding: 24px; display: flex; min-height: 300px; flex-direction: column; }
 .provider-body h2 { margin: 0 0 10px; font-family: "Instrument Serif", serif; font-size: 32px; font-weight: 400; line-height: 1; }
 .provider-body p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
-.provider-link { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; margin-top: auto; padding: 11px 18px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; }
+.provider-link { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; margin-top: auto; padding: 11px 18px; border-radius:4px; background: var(--ink); color: #fff; font-weight: 700; }
 .empty-state { max-width: 620px; padding: 26px; border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: var(--shadow); }
 .empty-state p { margin: 0; color: var(--muted); line-height: 1.6; }
 .site-footer { width: min(1180px, calc(100% - 32px)); margin: 0 auto 24px; padding: 34px 24px; border-radius: 30px; display: flex; flex-direction: column; align-items: center; gap: 6px; background: var(--ink); color: #fff; text-align: center; font-size: 14px; line-height: 1.5; }

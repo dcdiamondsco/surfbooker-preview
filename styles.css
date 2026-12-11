@@ -76,7 +76,7 @@ textarea {
   min-width: 0;
   padding: 16px 22px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius:4px;
   background: rgba(255, 249, 240, 0.72);
   backdrop-filter: blur(14px);
 }
@@ -205,7 +205,7 @@ textarea {
 .booking-form button,
 .provider-form button,
 .contact-form button {
-  border-radius: 999px;
+  border-radius:4px;
   transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
 }
 
@@ -472,7 +472,7 @@ textarea {
   display: inline-flex;
   width: fit-content;
   padding: 8px 12px;
-  border-radius: 999px;
+  border-radius:4px;
   background: rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(10px);
   font-size: 0.78rem;
@@ -853,7 +853,7 @@ textarea {
 .listing-badge {
   display: inline-flex;
   padding: 7px 12px;
-  border-radius: 999px;
+  border-radius:4px;
   border: 1px solid rgba(13, 142, 166, 0.18);
   background: rgba(123, 211, 223, 0.18);
   color: var(--accent-deep);
@@ -965,7 +965,7 @@ textarea {
 
 .chip-row span {
   padding: 9px 13px;
-  border-radius: 999px;
+  border-radius:4px;
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.65);
   color: var(--accent-deep);
@@ -2039,7 +2039,7 @@ textarea:focus-visible {
   .mobile-nav-links a {
     padding: 12px 14px;
     border: 1px solid var(--line);
-    border-radius: 999px;
+    border-radius:4px;
     background: rgba(255, 255, 255, 0.48);
   }
 
@@ -2266,7 +2266,7 @@ textarea:focus-visible {
 .photo-hero-top { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .photo-hero-top img { width: 206px; height: auto; display: block; }
 .photo-hero-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.photo-hero-nav a { color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .22); }
+.photo-hero-nav a { color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius:4px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .22); }
 .photo-hero-nav a:hover { background: rgba(255, 255, 255, .26); }
 .photo-hero-copy { margin-top: auto; padding-top: 48px; max-width: 820px; }
 .photo-hero-copy h1 { margin: 0; font-family: "Instrument Serif", serif; font-weight: 400; font-size: clamp(44px, 7vw, 84px); line-height: .98; }

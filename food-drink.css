@@ -110,7 +110,7 @@ body.food-venue-page {
   margin: 0 0 14px;
   padding: 8px 13px;
   border: 1px solid rgba(255, 255, 255, 0.58);
-  border-radius: 999px;
+  border-radius:4px;
   background: rgba(15, 42, 51, 0.72);
   color: #fff;
   font-size: 0.78rem;
@@ -564,7 +564,7 @@ body.food-venue-page {
 
 .food-venue-page .food-enquiry-form button {
   width: fit-content;
-  border-radius: 999px;
+  border-radius:4px;
   background: var(--food-ink);
   color: var(--food-white);
   font-weight: 700;

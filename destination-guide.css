@@ -33,7 +33,7 @@ img { display: block; max-width: 100%; height: auto; }
 .dg-brand { display: inline-flex; background: transparent; border-radius: 0; padding: 0; box-shadow: none; }
 .dg-brand img { width: 150px; height: auto; display: block; }
 .dg-nav { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; font-size: 14px; font-weight: 600; }
-.dg-nav a { text-decoration: none; padding: 9px 13px; border-radius: 999px; color: #fff; }
+.dg-nav a { text-decoration: none; padding: 9px 13px; border-radius:4px; color: #fff; }
 .dg-nav a:hover, .dg-nav a[aria-current="page"] { background: rgba(255, 255, 255, 0.16); }
 .dg-hero-inner { width: min(1180px, 92%); margin: auto auto 0; padding: 40px 0 96px; }
 .dg-crumbs { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; margin: 0 0 18px; padding: 0; list-style: none; color: rgba(255, 255, 255, 0.85); }
@@ -47,7 +47,7 @@ img { display: block; max-width: 100%; height: auto; }
 .dg-hero-credit { position: absolute; right: 12px; bottom: 62px; font-size: 11px; color: rgba(255, 255, 255, 0.78); max-width: 60%; text-align: right; }
 .dg-hero-credit a { color: inherit; }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 20px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 0; cursor: pointer; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 20px; border-radius:4px; font-weight: 700; text-decoration: none; border: 0; cursor: pointer; }
 .btn-light { background: #fff; color: var(--ink); }
 .btn-ghost { border: 1px solid rgba(255, 255, 255, 0.6); color: #fff; background: rgba(255, 255, 255, 0.06); }
 .btn-dark { background: var(--ink); color: #fff; }
@@ -64,7 +64,7 @@ img { display: block; max-width: 100%; height: auto; }
 .dg-jump { position: sticky; top: 0; z-index: 20; background: rgba(245, 244, 239, 0.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); margin-top: 26px; }
 .dg-jump .shell { display: flex; gap: 6px; overflow-x: auto; padding: 10px 0; scrollbar-width: none; }
 .dg-jump .shell::-webkit-scrollbar { display: none; }
-.dg-jump a { flex: 0 0 auto; text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 13px; font-size: 13px; font-weight: 600; }
+.dg-jump a { flex: 0 0 auto; text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius:4px; padding: 8px 13px; font-size: 13px; font-weight: 600; }
 .dg-jump a:hover { border-color: var(--ink); }
 
 /* SECTIONS */
@@ -112,13 +112,13 @@ img { display: block; max-width: 100%; height: auto; }
 .listing-card { background: #fff; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid rgba(15, 42, 51, 0.06); text-decoration: none; }
 .listing-card .lc-media { aspect-ratio: 3 / 2; background: var(--paper-2); position: relative; }
 .listing-card .lc-media img { width: 100%; height: 100%; object-fit: cover; }
-.listing-card .lc-media .lc-area-note { position: absolute; left: 8px; bottom: 8px; background: rgba(15, 42, 51, 0.78); color: #fff; font-size: 11px; padding: 4px 8px; border-radius: 999px; }
+.listing-card .lc-media .lc-area-note { position: absolute; left: 8px; bottom: 8px; background: rgba(15, 42, 51, 0.78); color: #fff; font-size: 11px; padding: 4px 8px; border-radius:4px; }
 .listing-card .lc-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .listing-card h3 { margin: 0; font-size: 18px; line-height: 1.3; }
 .listing-card p { margin: 0; color: #4b6268; font-size: 14.5px; line-height: 1.55; }
 .listing-card .lc-meta { font-size: 13px; color: var(--muted); }
 .listing-card .lc-action { margin-top: auto; padding-top: 8px; font-weight: 700; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
-.badge { display: inline-flex; align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; padding: 4px 9px; border-radius: 999px; background: var(--accent); color: var(--ink); }
+.badge { display: inline-flex; align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; padding: 4px 9px; border-radius:4px; background: var(--accent); color: var(--ink); }
 .badge.reviewed { background: #ffe7b3; }
 .badge.partner { background: #d6f0d8; }
 .badge.listed { background: var(--accent); }
