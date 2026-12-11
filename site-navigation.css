@@ -324,3 +324,12 @@ header.hero > .sb-primary-nav {
   .dg-hero-inner { padding-bottom: 44px; }
   .dg-jump .shell { gap: 18px; }
 }
+
+/* Dec 2026: logo top centre, menu centred beneath it */
+.dg-topbar { flex-direction: column; justify-content: center; gap: 10px; padding: 18px 4% 0; text-align: center; }
+.dg-brand { margin: 0 auto; }
+.dg-nav { justify-content: center; }
+@media (max-width: 860px) {
+  .dg-topbar { gap: 6px; }
+  .dg-nav { max-width: 100%; margin: 0 auto; justify-content: flex-start; }
+}
