@@ -1299,3 +1299,48 @@ a.property-card:hover {
 .property-feature-grid figure { margin: 0; }
 .property-feature-grid img { width: 100%; height: auto; display: block; border-radius: 12px; }
 @media (min-width: 800px) { .property-feature-grid { grid-template-columns: 1fr 1fr; } .property-feature-reverse .property-feature-grid figure { order: -1; } }
+
+/* Stay pages: same hero as Rwts Rooms and Resto (shorter photo, smaller title, address under it) */
+.accommodation-property-page .accommodation-hero {
+  height: 340px;
+  min-height: 0;
+}
+.accommodation-property-page .accommodation-hero > img {
+  height: 100%;
+  object-fit: cover;
+}
+.accommodation-property-page .accommodation-hero h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: .95;
+}
+.accommodation-property-page .accommodation-hero .accommodation-hero-content .property-hero-address {
+  margin: .6rem 0 0;
+}
+.accommodation-property-page .accommodation-hero .accommodation-hero-content {
+  top: 152px;
+}
+@media (max-width: 700px) {
+  .accommodation-property-page .accommodation-hero {
+    height: auto;
+    min-height: 310px;
+  }
+  .accommodation-property-page .accommodation-hero h1 {
+    font-size: clamp(1.9rem, 8.5vw, 2.5rem);
+  }
+  .accommodation-property-page .accommodation-hero-logo {
+    top: 4px;
+  }
+  .accommodation-property-page .accommodation-hero .accommodation-hero-content {
+    top: 100px;
+  }
+  .accommodation-property-page .property-review-status-hero {
+    top: auto;
+    bottom: 14px;
+    padding: 6px 11px;
+    font-size: 11px;
+  }
+}
+.accommodation-property-page .accommodation-hero .accommodation-hero-content > p:not(.property-hero-address) {
+  display: none;
+}

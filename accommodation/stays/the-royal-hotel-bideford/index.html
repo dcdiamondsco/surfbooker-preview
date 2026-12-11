@@ -125,9 +125,6 @@
       if (requestedDestination && allowedDestinations[requestedDestination]) {
         form.elements.destination.value = allowedDestinations[requestedDestination].destination;
         form.elements.region.value = allowedDestinations[requestedDestination].region;
-        const backLink = document.querySelector(".property-back-row a");
-        backLink.href = "/accommodation/" + requestedDestination + "/";
-        backLink.textContent = "← Back to " + allowedDestinations[requestedDestination].destination + " stays";
         document.addEventListener("DOMContentLoaded", () => {
           for (const section of document.querySelectorAll(".related-property-section")) {
             section.hidden = section.dataset.relatedDestination !== requestedDestination;
