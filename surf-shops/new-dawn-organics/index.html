@@ -154,7 +154,7 @@
     /* Hero */
     .nd-hero{padding:clamp(28px,5vw,64px) 0 clamp(72px,9vw,120px)!important}
     .nd-hero .nd-wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(40px,6vw,96px);align-items:center}
-    .nd h1{font:400 clamp(72px,10.5vw,150px)/.86 var(--serif);letter-spacing:-.025em;margin:0 0 30px}
+    .nd h1{font:400 clamp(56px,7vw,104px)/.9 var(--serif);letter-spacing:-.02em;margin:0 0 26px}
     .nd-hero-sub{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:40ch;margin:0 0 36px}
     .nd-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
     .nd-tags li{font:500 13px/1 var(--sans);padding:11px 15px;border:1px solid var(--line);border-radius:999px;color:var(--ink);background:#fff}
@@ -205,6 +205,20 @@
     .nd-gallery figure{margin:0}
     .nd-gallery img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:3px}
 
+    /* Full range */
+    .nd-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:52px}
+    .nd-head .nd-lede{margin:0;max-width:42ch}
+    .nd-head h2{margin:0}
+    .nd-range-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 28px}
+    .nd-range-card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:3px;background:var(--linen-2);margin-bottom:20px}
+    .nd-range-card h3{font:400 27px/1.1 var(--serif);margin:0 0 10px}
+    .nd-range-card p{margin:0 0 14px;font-size:15px;line-height:1.6;color:var(--muted)}
+    .nd-range-eg{display:block;padding-top:12px;border-top:1px solid var(--line);font:500 12.5px/1.5 var(--sans);color:var(--kelp-2)}
+    .nd-scents{margin-top:clamp(56px,7vw,88px);padding-top:32px;border-top:1px solid var(--ink);display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:baseline}
+    .nd-scents .nd-eyebrow{margin:0}
+    .nd-scents ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 0;font:400 clamp(22px,2.2vw,28px)/1.3 var(--serif)}
+    .nd-scents li:not(:last-child):after{content:"·";color:var(--sun);margin:0 14px}
+
     /* Good to know */
     .nd-know{background:var(--kelp);color:#fff}
     .nd-know .nd-eyebrow{color:#f2c79c}
@@ -250,6 +264,8 @@
       .nd-products li>h3{grid-row:1/span 2}
       .nd-size{text-align:left;color:var(--muted)}
       .nd-spots{grid-template-columns:1fr 1fr}
+      .nd-range-grid{grid-template-columns:1fr 1fr}
+      .nd-scents{grid-template-columns:1fr}
       .nd-hero-media{margin:0 22px 0 0}
     }
     @media (max-width:600px){
@@ -257,7 +273,7 @@
       .nd section{padding:72px 0}
       .nd-hero{padding-top:20px!important}
       .nd-top img{width:124px}
-      .nd h1{font-size:clamp(64px,19vw,96px)}
+      .nd h1{font-size:clamp(50px,14vw,64px)}
       .nd-pillars li{padding:26px 18px}
       .nd-pillars b{font-size:26px}
       .nd-pillars span{font-size:13px}
@@ -265,6 +281,12 @@
       .nd-notes li{padding:16px 0;border-bottom:1px solid var(--line)}
       .nd-story dl{grid-template-columns:1fr 1fr;gap:18px}
       .nd-spots{grid-template-columns:1fr 1fr;gap:12px}
+      .nd-range-grid{gap:28px 14px}
+      .nd-range-card h3{font-size:21px}
+      .nd-range-card p{font-size:13px}
+      .nd-range-eg{font-size:11.5px}
+      .nd-scents ul{font-size:20px}
+      .nd-scents li:not(:last-child):after{margin:0 9px}
       .nd-spots b{font-size:21px;margin:14px 14px 4px}
       .nd-spots span{font-size:12.5px;margin:0 14px}
       .nd-spots a:after{margin:10px 14px 14px}
@@ -299,7 +321,6 @@
         <div class="nd-hero-media">
           <figure>
             <img src="/surfbooker-preview/images/surf-shops/new-dawn-organics/new-dawn-seaweed-range.webp" srcset="/surfbooker-preview/images/surf-shops/new-dawn-organics/new-dawn-seaweed-range-640.webp 640w, /surfbooker-preview/images/surf-shops/new-dawn-organics/new-dawn-seaweed-range.webp 1000w" sizes="(max-width:900px) 92vw, 600px" alt="New Dawn Pembrokeshire Seaweed shampoo, conditioner, hand wash, hand lotion and soap bars on a table by the sea" width="1000" height="800" fetchpriority="high">
-            <figcaption class="nd-credit">Photo: <a href="https://www.newdawnorganicskinandhaircare.co.uk/">New Dawn</a></figcaption>
           </figure>
         </div>
       </div>
@@ -341,7 +362,6 @@
         <div class="nd-kelp-top">
           <figure>
             <img src="/surfbooker-preview/images/surf-shops/new-dawn-organics/new-dawn-seaweed-bar-dish.webp" alt="Pembrokeshire Seaweed and Sea Salt soap bar on a dark ceramic dish" width="1000" height="1000" loading="lazy">
-            <figcaption class="nd-credit">Photo: <a href="https://www.newdawnorganicskinandhaircare.co.uk/">New Dawn</a></figcaption>
           </figure>
           <div>
             <p class="nd-eyebrow">The new collection</p>
@@ -408,7 +428,74 @@
           <figure><img src="/surfbooker-preview/images/surf-shops/new-dawn-organics/new-dawn-seaweed-soap-texture.webp" alt="Close-up of seaweed soap bars showing flecks of Pembrokeshire kelp" width="800" height="800" loading="lazy"></figure>
           <figure><img src="/surfbooker-preview/images/surf-shops/new-dawn-organics/new-dawn-seaweed-hand-care-gift-box.webp" alt="Seaweed Hand Wash and Hand Lotion in a plastic-free gift box" width="800" height="800" loading="lazy"></figure>
         </div>
-        <p class="nd-credit">Photos: <a href="https://www.newdawnorganicskinandhaircare.co.uk/">New Dawn</a></p>
+      </div>
+    </section>
+
+    <section class="nd-range" id="full-range" aria-labelledby="range-heading">
+      <div class="nd-wrap">
+        <div class="nd-head">
+          <div>
+            <p class="nd-eyebrow">Beyond the seaweed</p>
+            <h2 id="range-heading">The full <em>range</em></h2>
+          </div>
+          <p class="nd-lede">Everything is made by hand in Fishguard with certified organic ingredients. A few highlights from each collection.</p>
+        </div>
+        <div class="nd-range-grid">
+          <article class="nd-range-card">
+            <img src="/surfbooker-preview/images/surf-shops/new-dawn-organics/new-dawn-range-soap-bars.webp" alt="Stack of New Dawn lemongrass soap bars" width="640" height="640" loading="lazy">
+            <h3>Handmade soap bars</h3>
+            <p>Classic bars for face, hands and body, cut by hand from loaves made in Fishguard.</p>
+            <span class="nd-range-eg">Lemongrass · Patchouli · Tea Tree · Unscented Aloe Vera</span>
+          </article>
+          <article class="nd-range-card">
+            <img src="/surfbooker-preview/images/surf-shops/new-dawn-organics/new-dawn-range-shampoo-bars.webp" alt="Cinnamon and Patchouli soap and shampoo bar on a wooden dish" width="640" height="640" loading="lazy">
+            <h3>Solid shampoo bars</h3>
+            <p>Plastic-free bars that wash hair and body. The easiest thing to pack for a surf trip.</p>
+            <span class="nd-range-eg">Cinnamon &amp; Patchouli · Peppermint · Tea Tree</span>
+          </article>
+          <article class="nd-range-card">
+            <img src="/surfbooker-preview/images/surf-shops/new-dawn-organics/new-dawn-range-shampoo-gel-wash.webp" alt="New Dawn lemongrass shampoo and gel wash in four bottle sizes" width="640" height="640" loading="lazy">
+            <h3>Shampoo &amp; conditioner</h3>
+            <p>Shampoo and gel wash with matching conditioners, from travel bottles to 1L refills.</p>
+            <span class="nd-range-eg">Lemongrass · Lavender · Rose Geranium</span>
+          </article>
+          <article class="nd-range-card">
+            <img src="/surfbooker-preview/images/surf-shops/new-dawn-organics/new-dawn-range-creams.webp" alt="New Dawn light cream bottles in several sizes beside a lemon" width="640" height="640" loading="lazy">
+            <h3>Face &amp; body creams</h3>
+            <p>Light creams for every day and rich creams for wind-burnt, salt-dried skin.</p>
+            <span class="nd-range-eg">Light Cream · Rich Cream</span>
+          </article>
+          <article class="nd-range-card">
+            <img src="/surfbooker-preview/images/surf-shops/new-dawn-organics/new-dawn-range-sun-care.webp" alt="Shade natural sunscreen tin beside a bottle of lavender light cream" width="640" height="640" loading="lazy">
+            <h3>Sun care</h3>
+            <p>Mineral SHADE sunscreen and a soothing aftersun lotion for long days on the beach.</p>
+            <span class="nd-range-eg">SHADE Sunscreen · Aftersun Lotion · Calendula Salve</span>
+          </article>
+          <article class="nd-range-card">
+            <img src="/surfbooker-preview/images/surf-shops/new-dawn-organics/new-dawn-range-travel-sizes.webp" alt="Travel-size New Dawn soap bars stacked together" width="640" height="640" loading="lazy">
+            <h3>Travel sizes</h3>
+            <p>Small soaps, 100ml bottles and travel sets that fit a wash bag or a van shelf.</p>
+            <span class="nd-range-eg">Soap bars · Shampoo &amp; conditioner set · Body wash</span>
+          </article>
+          <article class="nd-range-card">
+            <img src="/surfbooker-preview/images/surf-shops/new-dawn-organics/new-dawn-range-henrys-baby.webp" alt="Henry’s Baby collection gift box with soap, shampoo and cream" width="640" height="640" loading="lazy">
+            <h3>Henry’s Baby</h3>
+            <p>Gentle care for babies from three months, from soap to shampoo and cream.</p>
+            <span class="nd-range-eg">Baby Soap · Shampoo &amp; Gel Wash · Rich Cream</span>
+          </article>
+          <article class="nd-range-card">
+            <img src="/surfbooker-preview/images/surf-shops/new-dawn-organics/new-dawn-range-welsh-gift-soaps.webp" alt="Welsh gift soaps with a red dragon, a daffodil and the Prince of Wales feathers" width="640" height="640" loading="lazy">
+            <h3>Welsh gift soaps</h3>
+            <p>Hand-poured lemongrass soaps with the Welsh dragon, daffodil and feathers.</p>
+            <span class="nd-range-eg">Dragon Flag · Daffodil · Welsh Feathers</span>
+          </article>
+        </div>
+        <div class="nd-scents">
+          <p class="nd-eyebrow">Signature scents</p>
+          <ul>
+            <li>Lemongrass</li><li>Lavender</li><li>Patchouli</li><li>Peppermint</li><li>Rose Geranium</li><li>Tea Tree</li><li>Ylang Ylang</li><li>Benchmark Thyme</li><li>Unscented Aloe Vera</li>
+          </ul>
+        </div>
       </div>
     </section>
 
