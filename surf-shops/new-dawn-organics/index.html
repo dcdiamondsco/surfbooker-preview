@@ -205,21 +205,6 @@
     .nd-gallery figure{margin:0}
     .nd-gallery img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:3px}
 
-    /* Break */
-    .nd-break{margin:0;padding:0!important;position:relative;color:#fff;background:var(--kelp)}
-    .nd-break img{width:100%;height:clamp(320px,46vw,620px);object-fit:cover}
-    .nd-break figcaption{position:absolute;left:0;right:0;bottom:0;padding:clamp(28px,5vw,72px) 0;background:linear-gradient(180deg,transparent,rgba(16,30,26,.78))}
-    .nd-break blockquote{margin:0;font:italic 400 clamp(30px,4.2vw,58px)/1.05 var(--serif);max-width:18ch}
-    .nd-break small{display:block;margin-top:16px;font:500 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75)}
-
-    /* Rwts */
-    .nd-found .nd-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,96px);align-items:center}
-    .nd-found figure{margin:0}
-    .nd-found img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
-    .nd-btn{display:inline-flex;align-items:center;gap:12px;margin-top:14px;padding:16px 26px;background:var(--kelp);color:#fff;text-decoration:none;font:500 15px/1 var(--sans);border-radius:999px;transition:background .25s}
-    .nd-btn:hover{background:var(--kelp-2)}
-    .nd-btn:after{content:"→"}
-
     /* Good to know */
     .nd-know{background:var(--kelp);color:#fff}
     .nd-know .nd-eyebrow{color:#f2c79c}
@@ -255,7 +240,7 @@
     .nd-credits a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 
     @media (max-width:900px){
-      .nd-hero .nd-wrap,.nd-story .nd-wrap,.nd-kelp-top,.nd-found .nd-wrap,.nd-know .nd-wrap,.nd-faq .nd-wrap{grid-template-columns:1fr}
+      .nd-hero .nd-wrap,.nd-story .nd-wrap,.nd-kelp-top,.nd-know .nd-wrap,.nd-faq .nd-wrap{grid-template-columns:1fr}
       .nd-pillars ol{grid-template-columns:1fr 1fr}
       .nd-pillars li:nth-child(3){border-left:0}
       .nd-pillars li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}
@@ -286,7 +271,7 @@
       .nd-products li{grid-template-columns:96px 1fr;gap:8px 18px;padding:24px 0}
       .nd-thumb{width:96px;height:96px}
     }
-    @media (prefers-reduced-motion:reduce){.nd-btn,.nd-spots a{transition:none}}
+    @media (prefers-reduced-motion:reduce){.nd-spots a{transition:none}}
   </style>
 </head>
 <body class="nd">
@@ -425,30 +410,6 @@
       </div>
     </section>
 
-    <figure class="nd-break">
-      <img src="/surfbooker-preview/images/surf-shops/new-dawn-organics/broad-haven-sunset-rwts.webp" alt="Sunset over Broad Haven beach from the terrace at Rwts Rooms and Resto" width="1448" height="1086" loading="lazy">
-      <figcaption>
-        <div class="nd-wrap">
-          <blockquote>Found by the sea in Broad Haven.</blockquote>
-          <small>Sunset from the terrace at Rwts</small>
-        </div>
-      </figcaption>
-    </figure>
-
-    <section class="nd-found" aria-labelledby="found-heading">
-      <div class="nd-wrap">
-        <figure>
-          <img src="/surfbooker-preview/images/surf-shops/new-dawn-organics/rwts-balcony-sea-view.webp" alt="Sea-view balcony of a room at Rwts Rooms and Resto overlooking the surf at Broad Haven" width="960" height="720" loading="lazy">
-        </figure>
-        <div>
-          <p class="nd-eyebrow">Where we found it</p>
-          <h2 id="found-heading">In the rooms at <em>Rwts</em></h2>
-          <p>We first came across New Dawn when we stayed at Rwts Rooms and Resto, right on the seafront at Broad Haven. The rooms are stocked with it, in the same lemongrass and lavender scents as the Seaweed Range, and after a surf on St Brides Bay it is exactly what you want in the shower.</p>
-          <a class="nd-btn" href="/surfbooker-preview/accommodation/stays/rwts-rooms-and-resto/">Read our Rwts review</a>
-        </div>
-      </div>
-    </section>
-
     <section class="nd-know" aria-label="Who it suits">
       <div class="nd-wrap">
         <div>
@@ -510,7 +471,7 @@
 
     <section class="nd-credits" aria-label="Image credits">
       <div class="nd-wrap">
-        <p>Product photography © <a href="https://www.newdawnorganicskinandhaircare.co.uk/">New Dawn Organic Skin &amp; Hair Care</a>, used with permission. Broad Haven photography by Surfbooker.</p>
+        <p>Product photography © <a href="https://www.newdawnorganicskinandhaircare.co.uk/">New Dawn Organic Skin &amp; Hair Care</a>, used with permission.</p>
       </div>
     </section>
   </main>
