@@ -6,7 +6,11 @@
 
   function setupFinder() {
     var grid = document.querySelector('.finder-grid');
-    var destinations = window.surfbookerDestinations || [];
+    var photoDestinations = window.surfbookerAllDestinations;
+    var destinations = photoDestinations || window.surfbookerDestinations || [];
+    var photos = new Map((photoDestinations || []).map(function (destination) {
+      return [new URL(destination.url, location.origin).pathname.toLowerCase(), destination.image];
+    }));
     var tileImages = [
       '/images/Surfers%20on%20beach.avif', '/images/generic%20wave.jpg',
       '/images/lineup.avif', '/images/Surfer%20on%20wave%202.avif',
@@ -33,6 +37,7 @@
         var card = document.createElement('article');
         card.className = 'finder-card';
         card.dataset.destinationTags = '';
+        if (photoDestinations) card.dataset.finderAdditional = '';
         card.innerHTML = '<p class="finder-location">' + escapeHtml(regionLabels[destination.region] || destination.region) + '</p>' +
           '<h3>' + escapeHtml(destination.title) + '</h3>' +
           '<p>' + escapeHtml(destination.description) + '</p>' +
@@ -40,7 +45,13 @@
         grid.appendChild(card);
       });
       Array.from(grid.querySelectorAll('.finder-card')).forEach(function (card, index) {
-        if (card.className === 'finder-card') card.style.backgroundImage = 'url("' + tileImages[index % tileImages.length] + '")';
+        var link = card.querySelector('a[href]');
+        if (!link) return;
+        var photo = photos.get(new URL(link.getAttribute('href'), location.origin).pathname.toLowerCase());
+        if (photo && /^\/img\/[a-z0-9%._-]+$/i.test(photo)) card.style.backgroundImage = 'url("' + photo + '")';
+        else if (!card.style.backgroundImage && card.className === 'finder-card' && !photoDestinations) {
+          card.style.backgroundImage = 'url("' + tileImages[index % tileImages.length] + '")';
+        }
       });
     }
     var buttons = document.querySelectorAll('[data-destination-filter]');
@@ -55,7 +66,8 @@
         var matchesFilter = activeFilter === 'all' || card.dataset.destinationTags.split(' ').includes(activeFilter);
         var searchableText = card.textContent.trim().toLowerCase();
         var matchesSearch = !query || searchableText.includes(query);
-        var show = matchesFilter && matchesSearch;
+        var includeCard = query || !card.hasAttribute('data-finder-additional');
+        var show = Boolean(includeCard && matchesFilter && matchesSearch);
         card.hidden = !show;
         if (show) visible += 1;
       });
@@ -67,7 +79,11 @@
       buttons.forEach(function (item) { var active = item === button; item.classList.toggle('is-active', active); item.setAttribute('aria-pressed', String(active)); });
       updateResults();
     }); });
-    if (search) search.addEventListener('input', updateResults);
+    if (search) {
+      search.addEventListener('input', updateResults);
+      search.addEventListener('search', updateResults);
+    }
+    if (photoDestinations) updateResults();
   }
 
   function setupBuilder() {

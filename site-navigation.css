@@ -445,3 +445,14 @@ header.hero > .sb-primary-nav {
 }
 .home-hero .hero-content { width: min(1180px, calc(100% - 32px)) !important; max-width: none !important; margin-left: auto !important; margin-right: auto !important; text-align: left !important; align-self: stretch; }
 .home-hero h1 { text-align: left !important; max-width: 100% !important; }
+
+
+/* Preview: remove top-of-page directories and pill labels rather than restyling them. */
+.sb-primary-nav, .sb-nav-header:has(> .sb-primary-nav:only-child),
+.dg-jump, .jumpbar-wrap, .jumpbar, .rwts-jump, nav.trip-chips,
+.finder-tags, .property-tags, .property-card-tags, .rwts-chips,
+.nd-tags, .sfc-hero-tags, .trip-trust, .chip-row,
+.dg-hero .badge, .listing-badge, .listing-card .badge,
+.coming-soon, .soon, .wave-chip {
+  display: none !important;
+}

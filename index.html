@@ -28,13 +28,13 @@
   <meta property="og:title" content="Plan Your Surf Trip | Surfbooker">
   <meta property="og:description" content="Choose a surf destination and plan your next trip to the coast.">
   <meta property="og:url" content="https://surfbooker.com/">
-  <meta property="og:image" content="https://surfbooker.com/images/lineup.avif">
-  <meta property="og:image:alt" content="Surfers lined up in the sea">
+  <meta property="og:image" content="https://surfbooker.com/img/fistral-beach-surfers-sunset-1800.webp">
+  <meta property="og:image:alt" content="Surfers at Fistral Beach in golden evening light">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Plan Your Surf Trip | Surfbooker">
   <meta name="twitter:description" content="Choose a surf destination and plan your next trip to the coast.">
-  <meta name="twitter:image" content="https://surfbooker.com/images/lineup.avif">
+  <meta name="twitter:image" content="https://surfbooker.com/img/fistral-beach-surfers-sunset-1800.webp">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
@@ -534,16 +534,16 @@
       font-size: 12px;
     }
 
-    .region-devon { background-image: url("/guides/bigbury-on-sea/zoomed%20out%20view.jpeg"); }
-    .region-north-devon { background-image: url("/images/commons/generic-beach/106165498.webp"); }
-    .region-south-devon { background-image: url("/guides/bantham/beach%20too.jpeg"); }
-    .region-cornwall { background-image: url("/images/commons/generic-beach/107134732.webp"); }
+    .region-devon { background-image: url("/img/lic-uk-destinations-bigbury-on-sea-480.webp"); }
+    .region-north-devon { background-image: url("/img/lic-uk-destinations-woolacombe-480.webp"); }
+    .region-south-devon { background-image: url("/img/lic-uk-destinations-bantham-480.webp"); }
+    .region-cornwall { background-image: url("/img/fistral-beach-surfers-sunset-480.webp"); }
     .region-help { background-image: url("/images/help%20me%20decide.jpeg"); }
-    .region-wales { background-image: url("/images/Surfers%20on%20beach.avif"); }
-    .region-scotland { background-image: url("/images/generic%20wave.jpg"); }
-    .region-northeast { background-image: url("/img/opt/images-surfers-in-waves.webp"); }
-    .region-northern-ireland { background-image: url("/images/commons/generic-beach/107638197.webp"); }
-    .region-southern-england { background-image: url("/images/Sunset%20surfer%20sat%20in%20water.jpg"); }
+    .region-wales { background-image: url("/img/lic-uk-destinations-llangennith-480.webp"); }
+    .region-scotland { background-image: url("/img/lic-uk-destinations-balevullin-tiree-480.webp"); }
+    .region-northeast { background-image: url("/img/lic-uk-destinations-tynemouth-longsands-480.webp"); }
+    .region-northern-ireland { background-image: url("/img/lic-uk-destinations-portrush-east-strand-480.webp"); }
+    .region-southern-england { background-image: url("/img/lic-uk-destinations-kimmeridge-bay-480.webp"); }
 
     .destination-card h3 { font-size: 19px; }
     .destination-card p { font-size: 12px; }
@@ -815,98 +815,47 @@
     "description": "Surf trip planning, surf lessons and beach guides."
   }
   </script>
-  <link rel="stylesheet" href="/site-navigation.css">
+  <link rel="stylesheet" href="/site-navigation.css?v=home-photos-20261212">
   <link rel="stylesheet" href="/trip-planning.css">
+  <style>
+    body .home-hero {
+      position:relative; isolation:isolate; overflow:hidden;
+      height:clamp(500px, 68svh, 700px) !important; min-height:0 !important;
+      background:#122e35; justify-content:space-between;
+    }
+    .home-hero-photo {position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; object-position:50% 64%;}
+    .home-hero::before {content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,rgba(4,20,27,.53) 0%,rgba(4,20,27,.05) 40%,rgba(4,20,27,.05) 56%,rgba(4,20,27,.72) 100%);}
+    body .home-header {padding:20px 16px 0;}
+    body .home-logo img {width:clamp(245px,32vw,430px); height:auto; filter:drop-shadow(0 4px 14px rgba(0,0,0,.64));}
+    body .home-hero .hero-content {padding-bottom:clamp(30px,6vw,78px);}
+    body .home-hero h1 {font-size:clamp(3.25rem,7vw,6.15rem) !important; text-shadow:0 2px 18px rgba(0,0,0,.35); max-width:12ch !important;}
+    .image-card, .finder-grid .finder-card {border-radius:4px;}
+    .finder-grid .finder-card {padding:20px; justify-content:flex-end;}
+    .finder-grid .finder-card .finder-location {margin:0 0 8px;}
+    .finder-grid .finder-card > a {margin-top:6px;}
+    .finder-grid .finder-card > p:not(.finder-location) {margin:0 0 8px;}
+    @media(max-width:700px) {
+      body .home-hero {height:clamp(430px, 65svh, 540px) !important;}
+      .home-hero-photo {object-position:55% 63%;}
+      body .home-hero h1 {font-size:clamp(2.9rem,10.6vw,4.6rem) !important;}
+      body .home-hero .hero-content {padding-bottom:34px;}
+    }
+  </style>
 </head>
 
 <body>
 
   <!-- HERO -->
-  <section class="home-hero">
+  <section class="home-hero" aria-labelledby="home-title">
+    <img class="home-hero-photo" src="/img/fistral-beach-surfers-sunset-1200.webp"
+         srcset="/img/fistral-beach-surfers-sunset-480.webp 480w, /img/fistral-beach-surfers-sunset-800.webp 800w, /img/fistral-beach-surfers-sunset-1200.webp 1200w, /img/fistral-beach-surfers-sunset-1800.webp 1800w"
+         sizes="100vw" width="1800" height="1201" alt="" fetchpriority="high">
     <header class="home-header">
       <a class="home-logo" href="/" aria-label="Surfbooker home">
-        <img src="/images/brand/logo-transparent-fbs.png" alt="Surfbooker" style="aspect-ratio:1774/887">
+        <img src="/images/brand/logo-transparent-fbs.png" alt="Surfbooker" width="1774" height="887">
       </a>
-
-
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    <nav class="sb-primary-nav" aria-label="Primary navigation"><a href="/explore.html">Explore</a><a href="/surf-lessons/">Surf Lessons</a><a href="/surf-hire/">Surf Hire</a><a href="/guides/">Beach Guides</a><a href="/accommodation/">Accommodation</a><a href="/contact/">Contact</a></nav>
     </header>
-
-    <div class="hero-content">
-      <h1>Plan your next surf trip.</h1>
-      <p class="hero-intro">Choose where you want to surf. Discover beaches, surf lessons, hire, accommodation, food &amp; drink and things to do when you get there.</p>
-    </div>
-
-    <div class="hero-actions">
-      <a class="hero-button hero-primary" href="#destination-finder">Explore destinations</a>
-    </div>
-
-    <p class="home-trust"><strong>Independent guidance. Carefully checked information.</strong></p>
+    <div class="hero-content"><h1 id="home-title">Plan your next surf trip.</h1></div>
   </section>
 
   <main>
@@ -921,87 +870,13 @@
       <a class="image-card category-card category-guides" href="/guides/"><div class="image-card-content"><h3>Beach guides</h3><p>Understand access, conditions and suitability.</p></div></a>
       <a class="image-card category-card category-accommodation" href="/accommodation/"><div class="image-card-content"><h3>Accommodation</h3><p>Choose a practical coastal base.</p></div></a>
       <a class="image-card category-card category-food" href="/food-and-drink/"><div class="image-card-content"><h3>Food and drink</h3><p>Plan coffee, lunch and evenings.</p></div></a>
-      <article class="image-card category-card category-things inactive-card" aria-label="Things to do, coming soon"><div class="image-card-content"><span class="coming-soon">Coming soon</span><h3>Things to do</h3><p>More coastal ideas are being added.</p></div></article>
+      <article class="image-card category-card category-things inactive-card" aria-label="Things to do"><div class="image-card-content"><h3>Things to do</h3><p>More coastal ideas are being added.</p></div></article>
     </div>
   </section>
-  <!-- MAP -->
-  <section class="home-section map-section" id="surf-map-section">
-    <div class="map-toolbar">
-      <div class="toolbar-copy">
-        <h2>Find your next surf destination.</h2>
-        <p>Use the Surfbooker map to explore surf destinations around the UK, then open each destination to plan everything around your session.</p>
-      </div>
-      <div class="region-controls" role="group" aria-label="Zoom map to a region">
-        <button class="region-button active" type="button" data-region="uk" aria-pressed="true">United Kingdom</button>
-        <button class="region-button" type="button" data-region="wales" aria-pressed="false">Wales</button>
-        <button class="region-button" type="button" data-region="devon" aria-pressed="false">Devon</button>
-        <button class="region-button" type="button" data-region="cornwall" aria-pressed="false">Cornwall</button>
-      </div>
-    </div>
-
-    <div class="map-wrap">
-      <div class="vector-load-note" id="vector-load-note">Loading Surfbooker map…</div>
-      <div id="surf-map"></div>
-    </div>
-  </section>
-
-  <section class="home-section destination-finder" id="destination-finder" aria-labelledby="finder-title">
-    <div class="section-heading">
-      <h2 class="section-title" id="finder-title">Find the right surf destination</h2>
-      <p class="section-copy">Search every live guide by beach, town or region, then use the filters to narrow the options by the kind of trip you are planning.</p>
-    </div>
-    <label class="finder-search">
-      <span>Search destinations</span>
-      <input type="search" id="destination-search" placeholder="Search by beach, town or region" autocomplete="off">
-    </label>
-    <div class="finder-controls" role="group" aria-label="Filter destinations">
-      <button class="finder-filter is-active" type="button" data-destination-filter="all" aria-pressed="true">Show all</button>
-      <button class="finder-filter" type="button" data-destination-filter="beginner" aria-pressed="false">First surf trip</button>
-      <button class="finder-filter" type="button" data-destination-filter="family" aria-pressed="false">Family days</button>
-      <button class="finder-filter" type="button" data-destination-filter="space" aria-pressed="false">More space</button>
-      <button class="finder-filter" type="button" data-destination-filter="lively" aria-pressed="false">Lively base</button>
-    </div>
-    <div class="finder-grid" aria-live="polite">
-      <article class="finder-card finder-westward-ho" data-destination-tags="beginner family space lively">
-        <p class="finder-location">North Devon</p><h3>Westward Ho!</h3><p>Broad sandy beach, three listed surf schools and village facilities close to the water.</p>
-        <div class="finder-tags"><span>First lessons</span><span>Families</span></div><a href="/guides/westward-ho/">Plan Westward Ho! &#8594;</a>
-      </article>
-      <article class="finder-card finder-croyde" data-destination-tags="lively">
-        <p class="finder-location">North Devon</p><h3>Croyde</h3><p>A classic surf village known for powerful beach-break waves and a strong surf culture.</p>
-        <div class="finder-tags"><span>Surf village</span><span>Powerful waves</span></div><a href="/guides/croyde/">Explore Croyde &#8594;</a>
-      </article>
-      <article class="finder-card finder-saunton" data-destination-tags="beginner family space">
-        <p class="finder-location">North Devon</p><h3>Saunton Sands</h3><p>A long sandy beach with plenty of room and forgiving waves on suitable days.</p>
-        <div class="finder-tags"><span>Long beach</span><span>Room to practise</span></div><a href="/guides/saunton/">Explore Saunton &#8594;</a>
-      </article>
-      <article class="finder-card finder-woolacombe" data-destination-tags="family space lively">
-        <p class="finder-location">North Devon</p><h3>Woolacombe</h3><p>A huge beach with surf schools, village facilities and plenty to do nearby.</p>
-        <div class="finder-tags"><span>Families</span><span>Village base</span></div><a href="/guides/woolacombe/">Explore Woolacombe &#8594;</a>
-      </article>
-      <article class="finder-card finder-card-featured finder-llangennith" data-destination-tags="space lively">
-        <p class="finder-location">Gower, Wales</p><h3>Llangennith</h3><p>A vast Atlantic-facing beach with space, exposure and a proper surf-trip atmosphere.</p>
-        <div class="finder-tags"><span>Welsh surf classic</span><span>Open beach</span></div><a href="/guides/llangennith/">Explore Llangennith &#8594;</a>
-      </article>
-      <article class="finder-card finder-caswell-bay" data-destination-tags="beginner family">
-        <p class="finder-location">Gower, Wales</p><h3>Caswell Bay</h3><p>A compact, accessible sandy bay that can work well for coached first sessions.</p>
-        <div class="finder-tags"><span>Families</span><span>Lesson option</span></div><a href="/guides/caswell-bay/">Explore Caswell Bay &#8594;</a>
-      </article>
-      <article class="finder-card finder-newgale" data-destination-tags="beginner family space">
-        <p class="finder-location">Pembrokeshire, Wales</p><h3>Newgale</h3><p>A long, exposed beach with plenty of room and several options for lessons and equipment hire.</p>
-        <div class="finder-tags"><span>Open beach</span><span>Lessons</span></div><a href="/guides/newgale/">Explore Newgale &#8594;</a>
-      </article>
-      <article class="finder-card finder-fistral" data-destination-tags="lively">
-        <p class="finder-location">Cornwall</p><h3>Fistral Beach</h3><p>Newquay's best-known surf beach, with a lively setting and established surf services.</p>
-        <div class="finder-tags"><span>Surf culture</span><span>Lively base</span></div><a href="/guides/fistral/">Explore Fistral Beach &#8594;</a>
-      </article>
-    </div>
-    <p class="finder-empty" hidden>No destination matches that filter yet.</p>
-  </section>
-
   <!-- REGIONS -->
   <section class="home-section" id="region-explorer">
     <div class="section-heading">
-      <p class="section-label">Explore by region</p>
+      <h2 class="section-title">Explore by region</h2>
       <p class="section-copy">Start with the stretch of coast first, then drill into the best beach guides and surf schools inside it.</p>
     </div>
 
@@ -1062,8 +937,72 @@
     </div>
   </section>
 
+  <!-- MAP -->
+  <section class="home-section map-section" id="surf-map-section">
+    <div class="map-toolbar">
+      <div class="toolbar-copy">
+        <h2>Find your next surf destination.</h2>
+        <p>Use the Surfbooker map to explore surf destinations around the UK, then open each destination to plan everything around your session.</p>
+      </div>
+    </div>
+
+    <div class="map-wrap">
+      <div class="vector-load-note" id="vector-load-note">Loading Surfbooker map…</div>
+      <div id="surf-map"></div>
+    </div>
+  </section>
+
+  <section class="home-section destination-finder" id="destination-finder" aria-labelledby="finder-title">
+    <div class="section-heading">
+      <h2 class="section-title" id="finder-title">Find the right surf destination</h2>
+      <p class="section-copy">Search our beach guides by beach, town or region.</p>
+    </div>
+    <label class="finder-search">
+      <span>Search destinations</span>
+      <input type="search" id="destination-search" placeholder="Search by beach, town or region" autocomplete="off">
+    </label>
+    <div class="finder-grid" aria-live="polite">
+      <article class="finder-card finder-westward-ho" data-destination-tags="beginner family space lively" style="background-image:url('/img/guides-westwardho-beach-front-480.webp')">
+        <p class="finder-location">North Devon</p><h3>Westward Ho!</h3><p>Broad sandy beach, three listed surf schools and village facilities close to the water.</p>
+        <a href="/guides/westward-ho/">Plan Westward Ho! &#8594;</a>
+      </article>
+      <article class="finder-card finder-croyde" data-destination-tags="lively" style="background-image:url('/img/lic-uk-destinations-croyde-480.webp')">
+        <p class="finder-location">North Devon</p><h3>Croyde</h3><p>A classic surf village known for powerful beach-break waves and a strong surf culture.</p>
+        <a href="/guides/croyde/">Explore Croyde &#8594;</a>
+      </article>
+      <article class="finder-card finder-saunton" data-destination-tags="beginner family space" style="background-image:url('/img/lic-uk-destinations-saunton-480.webp')">
+        <p class="finder-location">North Devon</p><h3>Saunton Sands</h3><p>A long sandy beach with plenty of room and forgiving waves on suitable days.</p>
+        <a href="/guides/saunton/">Explore Saunton &#8594;</a>
+      </article>
+      <article class="finder-card finder-woolacombe" data-destination-tags="family space lively" style="background-image:url('/img/lic-uk-destinations-woolacombe-480.webp')">
+        <p class="finder-location">North Devon</p><h3>Woolacombe</h3><p>A huge beach with surf schools, village facilities and plenty to do nearby.</p>
+        <a href="/guides/woolacombe/">Explore Woolacombe &#8594;</a>
+      </article>
+      <article class="finder-card finder-card-featured finder-llangennith" data-destination-tags="space lively" style="background-image:url('/img/lic-uk-destinations-llangennith-480.webp')">
+        <p class="finder-location">Gower, Wales</p><h3>Llangennith</h3><p>A vast Atlantic-facing beach with space, exposure and a proper surf-trip atmosphere.</p>
+        <a href="/guides/llangennith/">Explore Llangennith &#8594;</a>
+      </article>
+      <article class="finder-card finder-caswell-bay" data-destination-tags="beginner family" style="background-image:url('/img/lic-uk-destinations-caswell-bay-480.webp')">
+        <p class="finder-location">Gower, Wales</p><h3>Caswell Bay</h3><p>A compact, accessible sandy bay that can work well for coached first sessions.</p>
+        <a href="/guides/caswell-bay/">Explore Caswell Bay &#8594;</a>
+      </article>
+      <article class="finder-card finder-newgale" data-destination-tags="beginner family space" style="background-image:url('/img/lic-uk-destinations-newgale-480.webp')">
+        <p class="finder-location">Pembrokeshire, Wales</p><h3>Newgale</h3><p>A long, exposed beach with plenty of room and several options for lessons and equipment hire.</p>
+        <a href="/guides/newgale/">Explore Newgale &#8594;</a>
+      </article>
+      <article class="finder-card finder-fistral" data-destination-tags="lively" style="background-image:url('/img/fistral-beach-surfers-sunset-480.webp')">
+        <p class="finder-location">Cornwall</p><h3>Fistral Beach</h3><p>Newquay's best-known surf beach, with a lively setting and established surf services.</p>
+        <a href="/guides/fistral/">Explore Fistral Beach &#8594;</a>
+      </article>
+    </div>
+    <p class="finder-empty" hidden>No beaches match that search. Try a different place name.</p>
+  </section>
+
+
+
   </main>
-  <script src="/trip-planning.js" defer></script>
+  <script src="/surf-destinations.js" defer></script>
+  <script src="/trip-planning.js?v=home-photos-20261212" defer></script>
 
   <footer class="sb-site-footer">
     <nav class="sb-footer-group" aria-label="Visitor links">
