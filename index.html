@@ -827,8 +827,8 @@
     .home-hero::before {content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,rgba(4,20,27,.53) 0%,rgba(4,20,27,.05) 40%,rgba(4,20,27,.05) 56%,rgba(4,20,27,.72) 100%);}
     body .home-header {padding:20px 16px 0;}
     body .home-logo img {width:clamp(245px,32vw,430px); height:auto; filter:drop-shadow(0 4px 14px rgba(0,0,0,.64));}
-    body .home-hero .hero-content {padding-bottom:clamp(30px,6vw,78px);}
-    body .home-hero h1 {font-size:clamp(3.25rem,7vw,6.15rem) !important; text-shadow:0 2px 18px rgba(0,0,0,.35); max-width:12ch !important;}
+    body .home-hero .hero-content {position:absolute; inset:36% 0 auto; padding:0;}
+    body .home-hero h1 {font-size:clamp(3.25rem,7vw,6.15rem) !important; color:#0b2531; text-shadow:0 1px 10px rgba(255,255,255,.18); max-width:12ch !important;}
     .image-card, .finder-grid .finder-card {border-radius:4px;}
     .finder-grid .finder-card {padding:20px; justify-content:flex-end;}
     .finder-grid .finder-card .finder-location {margin:0 0 8px;}
@@ -838,7 +838,7 @@
       body .home-hero {height:clamp(430px, 65svh, 540px) !important;}
       .home-hero-photo {object-position:55% 63%;}
       body .home-hero h1 {font-size:clamp(2.9rem,10.6vw,4.6rem) !important;}
-      body .home-hero .hero-content {padding-bottom:34px;}
+      body .home-hero .hero-content {top:35%;}
     }
   </style>
 </head>
@@ -855,7 +855,7 @@
         <img src="/images/brand/logo-transparent-fbs.png" alt="Surfbooker" width="1774" height="887">
       </a>
     </header>
-    <div class="hero-content"><h1 id="home-title">Plan your next surf trip.</h1></div>
+    <div class="hero-content"><h1 id="home-title">Book your next surf trip.</h1></div>
   </section>
 
   <main>
