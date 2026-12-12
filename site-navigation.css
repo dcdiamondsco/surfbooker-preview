@@ -456,3 +456,10 @@ header.hero > .sb-primary-nav {
 .coming-soon, .soon, .wave-chip {
   display: none !important;
 }
+
+/* Photo attribution is kept on the dedicated Image Credits page. */
+.dg-hero-credit,
+.dg-credits,
+.burrows-credit {
+  display: none !important;
+}
