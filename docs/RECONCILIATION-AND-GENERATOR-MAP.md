@@ -87,11 +87,13 @@ Do this on a production working branch. Do not push until the owner asks. Do not
 
 ## Headland Hotel, not a 404
 
-`/accommodation/stays/the-headland-hotel-and-spa/` is a real page in production source, in preview, and on the live site (HTTP 200, in the sitemap). Newquay cards that link there are internally consistent with the files on disk. They were not retargeted. The listing still disagrees with itself: preview title and breadcrumb say Mawgan Porth; the body and `data/stay-addresses.json` describe the Newquay headland hotel; `/accommodation/stays/the-headland-hotel/` is a second live URL for the same place. Choose one slug in `DUPLICATE_STAYS`, add a 301, and only then change the cards. That choice is editorial and was not made here.
+`/accommodation/stays/the-headland-hotel-and-spa/` is a real page in production source, in preview at the time of this inspection, and on the live site (HTTP 200, in the sitemap). Newquay cards that linked there were internally consistent with the files on disk. They were not retargeted in the P0 pass. The listing disagreed with itself: the preview title and breadcrumb said Mawgan Porth; the body and `data/stay-addresses.json` describe the Newquay headland hotel; `/accommodation/stays/the-headland-hotel/` is a second live URL for the same place.
+
+P1 decision, approved by David: keep `/accommodation/stays/the-headland-hotel/`. Preview now serves the `-and-spa` URL as a `noindex, nofollow` meta-refresh stub. Preview has no `_redirects` file, so the production 301 is specified in `docs/PRODUCTION-GENERATOR-PATCHES-2026-12-13.md` and is not applied here.
 
 ## Still blocked
 
 - Exact Netlify deploy commit. Not in response headers. Not proved by a byte compare.
 - Whether the live tree has commits after `76b9649d` that were never on the branch tip cloned for this note. The branch tip was that SHA. A Dec 10 sitemap date can be a rebuild of that SHA.
-- Headland slug merge, the 153 generator-truncated descriptions, and Search Console work stay on the P1 list.
-- Boringdon Hall and Budock Vean have no in-repo exclusion yet. The gap is the missing deny list, not a page that needs deleting.
+- The production Headland slug merge, the generator description cutter, and the Search Console copy port are specified in `docs/PRODUCTION-GENERATOR-PATCHES-2026-12-13.md`. They are not applied on `SurfbookerUK/Surfbooker`.
+- Boringdon Hall and Budock Vean have no production exclusion yet. The gap is the missing deny list in that patch guide, not a page that needs deleting.
