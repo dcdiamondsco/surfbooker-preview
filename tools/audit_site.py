@@ -16,22 +16,31 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.meta, self.links, self.assets, self.schemas = {}, [], [], []
         self.title, self.h1, self.canonical, self.lang = "", 0, "", ""
-        self.capture, self.buf, self.refresh, self.missing_alt = "", [], False, 0
+        self.capture, self.buf, self.refresh, self.refresh_content, self.missing_alt = "", [], False, "", 0
+        self.ids = []
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if a.get("id"): self.ids.append(a["id"])
         if tag == "html": self.lang = a.get("lang", "")
         if tag == "h1": self.h1 += 1
-        if tag == "title" or (tag == "script" and a.get("type") == "application/ld+json"):
+        if tag == "title" or (tag == "script" and "ld+json" in (a.get("type") or "").lower()):
             self.capture, self.buf = tag, []
         if tag == "meta":
             key = a.get("name") or a.get("property")
             if key: self.meta[key.lower()] = a.get("content", "")
-            if a.get("http-equiv", "").lower() == "refresh": self.refresh = True
+            if a.get("http-equiv", "").lower() == "refresh":
+                self.refresh, self.refresh_content = True, a.get("content", "")
         if tag == "link":
-            if "canonical" in a.get("rel", "").lower().split(): self.canonical = a.get("href", "")
-            if "stylesheet" in a.get("rel", "").lower().split(): self.assets.append(a.get("href", ""))
+            rel = a.get("rel", "").lower().split()
+            if "canonical" in rel: self.canonical = a.get("href", "")
+            if a.get("href") and ({"stylesheet", "icon", "apple-touch-icon", "preload"} & set(rel)):
+                self.assets.append(a.get("href", ""))
         if tag == "a": self.links.append(a.get("href", ""))
-        if tag in ("img", "script") and a.get("src"): self.assets.append(a["src"])
+        if tag in ("img", "script", "source") and a.get("src"): self.assets.append(a["src"])
+        if tag in ("img", "source") and a.get("srcset"):
+            for part in a["srcset"].split(","):
+                url = part.strip().split(" ")[0]
+                if url: self.assets.append(url)
         if tag == "img" and "alt" not in a: self.missing_alt += 1
     def handle_data(self, data):
         if self.capture: self.buf.append(data)
@@ -42,6 +51,12 @@ class Page(HTMLParser):
             else: self.schemas.append(value)
             self.capture, self.buf = "", []
 
+def div_delta(html):
+    stripped = re.sub(r"<!--.*?-->", "", html, flags=re.S)
+    stripped = re.sub(r"<script\b[^>]*>.*?</script>", "", stripped, flags=re.I | re.S)
+    stripped = re.sub(r"<style\b[^>]*>.*?</style>", "", stripped, flags=re.I | re.S)
+    return len(re.findall(r"<div\b", stripped, re.I)) - len(re.findall(r"</div>", stripped, re.I))
+
 def run(root, output, production):
     root = root.resolve()
     paths = sorted(p for p in root.rglob("*.html") if not any(x in {".git","node_modules","_preview","tools","docs"} for x in p.relative_to(root).parts))
@@ -49,9 +64,11 @@ def run(root, output, production):
     for path in paths:
         rel = path.relative_to(root).as_posix()
         url = ORIGIN + "/" + (rel[:-10] if rel.endswith("index.html") else rel)
+        text = path.read_text(encoding="utf-8-sig", errors="replace")
         page = Page()
-        page.feed(path.read_text(encoding="utf-8-sig", errors="replace"))
-        pages.append((rel,url,page))
+        page.feed(text)
+        page.close()
+        pages.append((rel,url,page,text))
         by_path[rel] = rel
     inbound = Counter()
     def resolve(url, href):
@@ -63,19 +80,19 @@ def run(root, output, production):
         if target.is_dir(): target = target / "index.html"
         try: return target.resolve().relative_to(root).as_posix()
         except ValueError: return None
-    for rel,url,p in pages:
+    for rel,url,p,_text in pages:
         for link in p.links:
             target = resolve(url,link)
             if target in by_path and target != rel: inbound[target] += 1
-    titles = Counter(p.title.casefold() for _,_,p in pages if p.title and not p.refresh)
-    descriptions = Counter(p.meta.get("description","").casefold() for _,_,p in pages if p.meta.get("description") and not p.refresh)
+    titles = Counter(p.title.casefold() for _,_,p,_ in pages if p.title and not p.refresh)
+    descriptions = Counter(p.meta.get("description","").casefold() for _,_,p,_ in pages if p.meta.get("description") and not p.refresh)
     rows=[]
     sitemap=set()
     sitemap_path=root/"sitemap.xml"
     if sitemap_path.exists():
         try: sitemap={n.text for n in ET.parse(sitemap_path).getroot().iter() if n.tag.split("}")[-1]=="loc"}
         except ET.ParseError: print("ERROR: invalid sitemap XML")
-    for rel,url,p in pages:
+    for rel,url,p,text in pages:
         d=p.meta.get("description",""); flags=[]
         robots=p.meta.get("robots","").lower()
         if not p.refresh and rel!="404.html":
@@ -92,8 +109,20 @@ def run(root, output, production):
             if production and "noindex" in robots: flags.append("production_noindex_review")
             if production and "noindex" not in robots and url not in sitemap: flags.append("not_in_sitemap_review")
             if not production and "noindex" not in robots: flags.append("preview_noindex_missing_review")
-        if p.refresh: flags.append("html_redirect_verify_production_http_status")
+        if p.refresh:
+            flags.append("html_redirect_verify_production_http_status")
+            match = re.search(r"url\s*=\s*(\S+)", p.refresh_content or "", re.I)
+            target_href = match.group(1).strip("'\"") if match else ""
+            dest = resolve(url, target_href) if target_href else None
+            if not dest or not (root / dest).exists(): flags.append("redirect_target_missing")
         if p.missing_alt: flags.append("missing_img_alt")
+        dupes = sorted(i for i, n in Counter(p.ids).items() if n > 1)
+        if dupes: flags.append("duplicate_id")
+        delta = div_delta(text)
+        if delta: flags.append("unclosed_div")
+        lowered = text.lower()
+        if "</html>" not in lowered or "</body>" not in lowered or "</head>" not in lowered:
+            flags.append("missing_document_close")
         for raw in p.schemas:
             try: json.loads(raw)
             except ValueError: flags.append("invalid_jsonld")
@@ -101,12 +130,30 @@ def run(root, output, production):
         broken_assets=sorted({t for h in p.assets if (t:=resolve(url,h)) is not None and not (root/t).exists()})
         if broken_links: flags.append("unresolved_local_links_review")
         if broken_assets: flags.append("unresolved_local_assets_review")
-        rows.append(dict(path=rel,url_candidate=url,title=p.title,description=d,h1_count=p.h1,canonical=p.canonical,robots=robots,inbound_static_links=inbound[rel],sitemap_member=url in sitemap,flags=";".join(sorted(set(flags))),broken_links=";".join(broken_links),broken_assets=";".join(broken_assets)))
+        rows.append(dict(path=rel,url_candidate=url,title=p.title,description=d,h1_count=p.h1,canonical=p.canonical,robots=robots,inbound_static_links=inbound[rel],sitemap_member=url in sitemap,flags=";".join(sorted(set(flags))),broken_links=";".join(broken_links),broken_assets=";".join(broken_assets),duplicate_ids=";".join(dupes),div_delta=delta))
     if not rows: raise SystemExit("No HTML files found")
     with output.open("w",encoding="utf-8",newline="") as f:
         w=csv.DictWriter(f,fieldnames=rows[0].keys());w.writeheader();w.writerows(rows)
     print(f"Audited {len(rows)} HTML files; {sum(bool(r['flags']) for r in rows)} with review flags. Output: {output}")
-    print("Static checks only: redirects, JS-generated links, HTTP status, external links and real-world facts require separate verification.")
+    counts = Counter(flag for row in rows for flag in row["flags"].split(";") if flag)
+    for name, count in counts.most_common():
+        print(f"  {count:5} {name}")
+    robots_txt = (root / "robots.txt").read_text(encoding="utf-8") if (root / "robots.txt").exists() else ""
+    print("robots.txt:", " ".join(robots_txt.split()))
+    if not production and "Disallow: /" not in robots_txt:
+        print("ERROR: preview robots.txt is missing Disallow: /")
+    css_missing = []
+    for css in root.rglob("*.css"):
+        if any(part in {".git", "node_modules"} for part in css.parts): continue
+        body = css.read_text(encoding="utf-8", errors="replace")
+        for match in re.finditer(r"url\(\s*['\"]?([^)'\"]+)['\"]?\s*\)", body):
+            ref = match.group(1).strip()
+            if ref.startswith(("data:", "http://", "https://", "//")): continue
+            target = root / unquote(ref.lstrip("/")) if ref.startswith("/") else (css.parent / unquote(ref)).resolve()
+            if not target.exists(): css_missing.append(f"{css.relative_to(root).as_posix()} -> {ref}")
+    print(f"CSS url() local references missing: {len(css_missing)}")
+    for item in css_missing[:20]: print(" ", item)
+    print("Static checks only: HTTP status, external links and real-world facts require separate verification.")
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root",type=Path)
