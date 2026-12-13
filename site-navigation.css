@@ -463,3 +463,27 @@ header.hero > .sb-primary-nav {
 .burrows-credit {
   display: none !important;
 }
+
+/* Shared keyboard navigation; visible on focus without shifting the page. */
+.sb-skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 10000;
+  padding: 12px 16px;
+  background: #fff;
+  color: #0f2a33;
+  border: 2px solid #0f2a33;
+  border-radius: 4px;
+  font-weight: 700;
+  text-decoration: underline;
+  transform: translateY(calc(-100% - 20px));
+}
+.sb-skip-link:focus { transform: none; outline: 3px solid #0f2a33; outline-offset: 3px; }
+.sb-primary-nav a:focus-visible, .home-header .sb-primary-nav a:focus-visible,
+.sb-site-footer a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  text-decoration: underline;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } }
