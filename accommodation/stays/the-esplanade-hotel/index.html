@@ -300,9 +300,6 @@
         <div class="rwts-title-row"><h1>The Esplanade Hotel</h1></div>
         <p class="section-label property-hero-address">Esplanade Road, Newquay, Cornwall</p>
       </div>
-      <div class="rwts-hero-nav">
-      <div class="rwts-top-actions"><div class="rwts-top-dates"><label class="rwts-top-field"><span>Check-in</span><input class="rwts-top-date" type="date" id="rwts-top-checkin"></label><label class="rwts-top-field"><span>Check-out</span><input class="rwts-top-date" type="date" id="rwts-top-checkout"></label></div></div>
-      </div>
     </section>
 
     <div class="accommodation-content">
@@ -466,14 +463,6 @@
     (() => {
       const form = document.getElementById("property-enquiry-the-esplanade-hotel");
       const status = document.getElementById("property-enquiry-the-esplanade-hotel-status");
-      const ci = document.getElementById("rwts-top-checkin");
-      const co = document.getElementById("rwts-top-checkout");
-      const sync = () => {
-        form.elements.checkin.value = ci.value;
-        form.elements.checkout.value = co.value;
-      };
-      ci.addEventListener("change", sync);
-      co.addEventListener("change", sync);
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
         status.textContent = "Sending your enquiry...";
