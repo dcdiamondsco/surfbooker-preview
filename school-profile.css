@@ -581,6 +581,15 @@
       border-color: var(--accent);
     }
 
+    a:focus-visible,
+    button:focus-visible,
+    .booking-form input:focus-visible,
+    .booking-form select:focus-visible,
+    .booking-form textarea:focus-visible {
+      outline: 3px solid #0d8ea6;
+      outline-offset: 3px;
+    }
+
     .booking-form textarea {
       resize: vertical;
     }
@@ -632,8 +641,8 @@
     }
 
     .party-counter-button {
-      width: 34px;
-      height: 34px;
+      width: 44px;
+      height: 44px;
       border: 1px solid var(--line);
       border-radius:4px;
       background: #fff;
