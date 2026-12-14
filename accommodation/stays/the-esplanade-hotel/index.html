@@ -297,6 +297,15 @@
 .rwts-property-page #facilities .ep-grid .ep-card{aspect-ratio:4/3;min-width:0;overflow:hidden}
 .rwts-property-page #facilities .ep-grid .ep-card>img{display:block!important;width:100%!important;height:100%!important;aspect-ratio:4/3!important;object-fit:cover!important;object-position:center!important;margin:0!important;border-radius:0!important}
 </style>
+<style>
+.rwts-property-page .ep-grid{align-items:start}
+.rwts-property-page .ep-grid .ep-card:has(>img:only-child){background:transparent;align-self:start;overflow:hidden}
+.rwts-property-page .ep-grid .ep-card:has(>img:only-child)>img{display:block!important;width:100%!important;height:auto!important;aspect-ratio:4/3!important;object-fit:cover!important;margin:0!important}
+.rwts-property-page .ep-single .ep-card:has(>img:only-child)>img{aspect-ratio:16/9!important}
+@media(max-width:700px){.rwts-property-page .ep-single .ep-card:has(>img:only-child)>img{aspect-ratio:4/3!important}}
+.rwts-property-page #roxy-room .ep-card:has(>img:only-child)>img{aspect-ratio:auto!important}
+.rwts-property-page #facilities .ep-grid .ep-card:has(>img:only-child)>img{height:100%!important}
+</style>
 </head>
 <body class="accommodation-page accommodation-property-page rwts-property-page">
   <main>
@@ -383,7 +392,7 @@
           <div class="ep-grid">
             <article class="ep-card"><img src="/accommodation/stays/the-esplanade-hotel/esplanade-games-room.jpg" alt="Games room with a pool table, foosball and soft-play area at The Esplanade Hotel" loading="lazy"></article>
             <article class="ep-card"><img src="/accommodation/stays/the-esplanade-hotel/esplanade-cinema.jpg" alt="Cinema screen with rows of seats at The Esplanade Hotel" loading="lazy"></article>
-            <article class="ep-card"><img src="/accommodation/stays/the-esplanade-hotel/esplanade-biscuit-decorating.webp" alt="Illustration of biscuit decorating during family holiday activities" width="400" height="300" loading="lazy" decoding="async"><p style="font-size:11px;padding:6px 10px;margin:0;line-height:1.4">AI-generated activity illustration</p></article>
+            
           </div>
         </section>
 
