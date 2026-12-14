@@ -1322,8 +1322,8 @@ a.property-card:hover {
 }
 @media (max-width: 700px) {
   .accommodation-property-page .accommodation-hero {
-    height: auto;
-    min-height: 310px;
+    height: 250px;
+    min-height: 0;
   }
   .accommodation-property-page .accommodation-hero h1 {
     font-size: clamp(1.9rem, 8.5vw, 2.5rem);
@@ -1343,4 +1343,19 @@ a.property-card:hover {
 }
 .accommodation-property-page .accommodation-hero .accommodation-hero-content > p:not(.property-hero-address) {
   display: none;
+}
+
+/* Keep the shared stay template aligned with the RWTS 340px / 250px hero.
+   Property-specific imagery may retain its own object-position. */
+.accommodation-property-page .accommodation-hero > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 700px) {
+  .accommodation-property-page .accommodation-hero .accommodation-hero-content {
+    max-height: 136px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
 }
