@@ -1344,3 +1344,11 @@ a.property-card:hover {
 .accommodation-property-page .accommodation-hero .accommodation-hero-content > p:not(.property-hero-address) {
   display: none;
 }
+
+/* Keep the shared stay template aligned with the RWTS 340px / 250px hero.
+   Property-specific imagery may retain its own object-position. */
+.accommodation-property-page .accommodation-hero > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

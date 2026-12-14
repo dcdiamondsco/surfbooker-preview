@@ -61,8 +61,36 @@
     }
   </style>
   <link rel="stylesheet" href="/site-navigation.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://surfbooker.com/"},
+          {"@type": "ListItem", "position": 2, "name": "Beach guides", "item": "https://surfbooker.com/guides/"}
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "name": "Beach guide regions",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Devon", "url": "https://surfbooker.com/guides/devon/"},
+          {"@type": "ListItem", "position": 2, "name": "Cornwall", "url": "https://surfbooker.com/guides/cornwall/"},
+          {"@type": "ListItem", "position": 3, "name": "Wales", "url": "https://surfbooker.com/guides/wales/"},
+          {"@type": "ListItem", "position": 4, "name": "Scotland", "url": "https://surfbooker.com/guides/scotland/"},
+          {"@type": "ListItem", "position": 5, "name": "Northeast England and Yorkshire", "url": "https://surfbooker.com/guides/northeast-england-yorkshire/"},
+          {"@type": "ListItem", "position": 6, "name": "Northern Ireland", "url": "https://surfbooker.com/guides/northern-ireland/"},
+          {"@type": "ListItem", "position": 7, "name": "Southern England", "url": "https://surfbooker.com/guides/southern-england/"}
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a class="sb-skip-link" href="#main">Skip to content</a>
   <header class="hero">
     <div class="shell">
       <div class="hero-top">
@@ -75,7 +103,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="section" aria-label="Beach guide regions">
       <div class="shell">
         <div class="grid">
@@ -128,6 +156,7 @@
       <a href="/surf-hire/">Surf Hire</a>
       <a href="/guides/">Beach Guides</a>
       <a href="/accommodation/">Accommodation</a>
+      <a href="/food-and-drink/">Food &amp; Drink</a>
       <a href="/contact/">Contact</a>
     </nav>
     <nav class="sb-footer-group sb-footer-business" aria-label="Business links">
@@ -138,6 +167,7 @@
       <a href="/privacy/">Privacy Policy</a>
       <a href="/terms/">Terms &amp; Conditions</a>
       <a href="/image-credits/">Image credits</a>
+      <a href="/how-we-list-businesses/">How we list businesses</a>
     </nav>
     <p class="sb-footer-meta">&copy; 2026 Surfbooker. All rights reserved. <a href="mailto:hello@surfbooker.com">hello@surfbooker.com</a></p>
   </footer>
