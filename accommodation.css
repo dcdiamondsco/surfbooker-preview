@@ -1322,8 +1322,8 @@ a.property-card:hover {
 }
 @media (max-width: 700px) {
   .accommodation-property-page .accommodation-hero {
-    height: auto;
-    min-height: 310px;
+    height: 250px;
+    min-height: 0;
   }
   .accommodation-property-page .accommodation-hero h1 {
     font-size: clamp(1.9rem, 8.5vw, 2.5rem);
