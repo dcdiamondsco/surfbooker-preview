@@ -1,7 +1,15 @@
 # Surfbooker master development backlog
 ## Operating rules
 Read this file and latest branch head before each batch. Complete multiple coherent tasks within execution limits, validate, commit without force, update this backlog. Preserve concurrent work. No production writes or deploys until reconciliation and release checks pass; avoid expenditure, destructive changes and pricing changes without approval. Never copy preview noindex/robots settings to production.
-Production reference: SurfbookerUK/Surfbooker, site-rebuild-2026-11-01, inspected head 76b9649d2f28f7a5057bdbb5b4b20833395d5133 (read-only, 13 Dec 2026). Development: dcdiamondsco/surfbooker-preview, seo-master-audit-2026-12-13, audit base cd705a908c11866174c7b0ba5c5e7c45c61bc92e.
+Production reference: SurfbookerUK/Surfbooker, site-rebuild-2026-11-01, inspected head 76b9649d2f28f7a5057bdbb5b4b20833395d5133 (read-only, 13 Dec 2026). Development: dcdiamondsco/surfbooker-preview, release-consolidation-2026-12-14, audit base cd705a908c11866174c7b0ba5c5e7c45c61bc92e.
+## Consolidated release · 14 December 2026
+Read [the release and rollback instructions](RELEASE-CANDIDATE.md) first. Current status is NOT READY. The audit branch is historical. Do not repeat the merge or run legacy generators.
+
+- [x] Merge cd2199e6 combines 6daa9e24 and 51d332b5 including Cursor 1490e9cb. Resolved 62 blocks across 42 files. Kept main's region navigation, restored links to category hubs, combined reviewed titles and locations with accessibility, metadata, link and hotel edits.
+- [x] Candidate 8d46d05b. Two builds with identical 4,696-file digest 68ac092157ae8969446679163b310df67b2823defec52d9900a266fb510585e5. Static audit 1,216 HTML, zero flags, zero missing CSS assets. 1,215 sitemap URLs, 99 stubs converted, ten shadowed routes removed. 704 form declarations including analytics. Three holds absent from dist, preview sources retained.
+- [x] Chromium 390×844 and 1280×844, 62 representative routes at both sizes, 124 renders, 20 simulated submissions, zero test failures. Local images, computed font stacks, hero dimensions, overflow, skip links and map markers checked. External requests intercepted.
+- [ ] Verify actual Netlify repository, deploy SHA and production build settings, real redirects, form routing, external map and ratings services, font downloads, keyboard and screen-reader journeys, attribution, performance and outstanding editorial research. No publishing without final approval.
+
 ## Queue
 - [x] Identify production repository and configured branch.
 - [x] Compare full repository inventories (3350 identical shared files, 1235 differing at initial comparison).
@@ -15,7 +23,7 @@ Production reference: SurfbookerUK/Surfbooker, site-rebuild-2026-11-01, inspecte
 - [ ] P1 Audit structured data, editorial attribution and AI-search answerability.
 - [ ] P2 Standardise templates, mobile layout, accessibility and navigation.
 - [ ] P2 Audit performance, images and enquiry conversion journeys.
-- [ ] P2 Validate build reproducibility and prevent generated changes being overwritten.
+- [x] P2 Validate build reproducibility and prevent generated changes being overwritten.
 - [ ] P3 Review international expansion readiness and ongoing monitoring.
 - [ ] Release: consolidated patch, browser QA, production safeguards, deployment verification and rollback plan.
 ## Progress
