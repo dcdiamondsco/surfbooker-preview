@@ -471,7 +471,7 @@ header.hero > .sb-primary-nav {
   --sb-font-body: "Space Grotesk", sans-serif;
   --sb-ink: #0f2a33;
   --sb-hero-title-size: clamp(2.2rem, 5vw, 3.4rem);
-  --sb-section-title-size: clamp(2rem, 3.2vw, 3rem);
+  --sb-section-title-size: clamp(2rem, 2.7vw, 2.1rem);
   --sb-body-size: 1.0625rem;
 }
 body {
