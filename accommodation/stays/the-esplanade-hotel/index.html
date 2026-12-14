@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://surfbooker.com/accommodation/stays/the-esplanade-hotel/#webpage", "url": "https://surfbooker.com/accommodation/stays/the-esplanade-hotel/", "name": "The Esplanade Hotel, Fistral Beach | Surfbooker", "description": "A guide to The Esplanade Hotel at Fistral Beach, Newquay: a family and dog-friendly hotel looking straight over the beach, a few minutes' walk from the sand.", "inLanguage": "en-GB", "primaryImageOfPage": {"@type": "ImageObject", "url": "https://surfbooker.com/images/commons/fistral/169957112.webp"}}, {"@type": "LodgingBusiness", "@id": "https://surfbooker.com/accommodation/stays/the-esplanade-hotel/#property", "name": "The Esplanade Hotel", "url": "https://surfbooker.com/accommodation/stays/the-esplanade-hotel/", "sameAs": ["https://esplanadehotelnewquay.co.uk/"], "description": "The Esplanade is a family-oriented hotel looking straight over Fistral Beach in Newquay, a few minutes' walk from the sand. Rooms include couples rooms.", "petsAllowed": true, "address": {"@type": "PostalAddress", "streetAddress": "Esplanade Road", "addressLocality": "Newquay", "addressRegion": "Cornwall", "addressCountry": "GB"}, "image": "https://surfbooker.com/images/commons/fistral/169957112.webp"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is The Esplanade Hotel right on Fistral Beach?", "acceptedAnswer": {"@type": "Answer", "text": "It overlooks Fistral Beach and is a few minutes' walk from the sand, so you can walk down for a session without needing a car."}}, {"@type": "Question", "name": "Does The Esplanade Hotel allow dogs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in selected rooms for a fee. Self-service dog washing is also available on site."}}, {"@type": "Question", "name": "Is there a surf school at The Esplanade Hotel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Quiksilver Surf School is right beside the hotel on Esplanade Road, with lessons for beginners to intermediates, families and children from seven. The hotel also has two surf-themed rooms, the Roxy and the Quiksilver."}}, {"@type": "Question", "name": "Is parking available?", "acceptedAnswer": {"@type": "Answer", "text": "There is on-site parking, but spaces are limited. Reserved parking costs extra, so enquire early if you are driving."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How close is the hotel to Fistral Beach?", "acceptedAnswer": {"@type": "Answer", "text": "The hotel overlooks Fistral Beach and is a few minutes' walk from the sand."}}, {"@type": "Question", "name": "Can I bring my dog?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in selected rooms for a fee. Self-service dog washing is also available on site."}}, {"@type": "Question", "name": "Is there a surf school nearby?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Quiksilver Surf School is next door and offers lessons for beginners, improvers, intermediates and families."}}, {"@type": "Question", "name": "Is parking available?", "acceptedAnswer": {"@type": "Answer", "text": "There is on-site parking, but spaces are limited. Reserved parking costs extra, so enquire early if you are driving."}}]}</script>
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/accommodation.css">
   <link rel="stylesheet" href="/site-navigation.css">
@@ -308,6 +308,44 @@
 .rwts-property-page #roxy-room .ep-card:has(>img:only-child)>img{aspect-ratio:auto!important}
 .rwts-property-page #facilities .ep-grid .ep-card:has(>img:only-child)>img{height:100%!important}
 </style>
+<style id="hotel-editorial-typography">
+  .rwts-property-page .accommodation-section > h2.section-label {
+    color: #0a5666 !important;
+    font: 700 .95rem/1.7 "Space Grotesk", sans-serif !important;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    margin: 0 0 1rem;
+  }
+  .rwts-property-page :is(#faq,#local-surf,#enquiry) h2 {
+    font: 400 clamp(1.75rem, 2.8vw, 2.1rem)/1.08 "Instrument Serif", Georgia, serif !important;
+    letter-spacing: -.01em;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .rwts-property-page :is(#faq,#local-surf) h3 {
+    font: 700 1.15rem/1.35 "Space Grotesk", sans-serif !important;
+    margin: 0 0 .42rem;
+    overflow-wrap: anywhere;
+  }
+  .rwts-property-page :is(#faq,#local-surf) .plan-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .rwts-property-page #faq .plan-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rwts-property-page :is(#faq,#local-surf) .plan-card-grid p {
+    font: 400 1rem/1.6 "Space Grotesk", sans-serif;
+    margin: 0;
+  }
+  .rwts-property-page #enquiry .consent-row span {
+    font: 400 .9375rem/1.5 "Space Grotesk", sans-serif;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+  @media (max-width: 700px) {
+    .rwts-property-page :is(#faq,#local-surf) .plan-card-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
 </head>
 <body class="accommodation-page accommodation-property-page rwts-property-page">
   <main>
@@ -326,8 +364,8 @@
       <div class="property-page-content">
 
         <section class="accommodation-section" id="stay">
-          <h2>Look straight out onto Fistral Beach.</h2>
-          <p>The Esplanade is a family and dog friendly hotel overlooking Fistral Beach, only a few minutes' walk from the sand. It suits families, couples and surf trips alike.</p>
+          <h2>A family hotel overlooking Fistral Beach</h2>
+          <p>The Esplanade overlooks Fistral Beach, a few minutes' walk from the sand. It's a family-friendly hotel with selected dog-friendly rooms.</p>
           
           
         </section>
@@ -344,32 +382,32 @@
 </style>
 <style>#roxy-room .ep-card img{aspect-ratio:auto;height:auto}</style>
 <section class="accommodation-section" id="roxy-room">
-          <p class="section-label">Rooms</p>
-          <p>There is a selection of room types to suit every stay, including two surf-themed rooms:</p>
+          <h2 class="section-label">Rooms</h2>
+          <p>The hotel has a range of rooms, including two surf-themed options: the Roxy and the Quiksilver.</p>
           <div class="ep-grid">
             <article class="ep-card"><img src="/accommodation/stays/the-esplanade-hotel/esplanade-roxy-room.jpg" width="854" height="570" alt="The Roxy surf-themed room at The Esplanade Hotel, Newquay, with a Roxy heart headboard, red surfboard and a sea view over Fistral" loading="lazy"></article>
             <article class="ep-card"><img src="/accommodation/stays/the-esplanade-hotel/esplanade-quiksilver-room.jpg" width="855" height="570" alt="The Quiksilver surf-themed room at The Esplanade Hotel, Newquay, with a surfboard on the wall and windows looking out to sea" loading="lazy"></article>
           </div>
         </section>
         <section class="accommodation-section">
-          <p class="section-label">Dogs</p>
-          <p>Dogs are welcome in selected rooms at The Esplanade for an additional fee, which should be checked when booking. A self-service dog wash is available on site.</p>
+          <h2 class="section-label">Dogs</h2>
+          <p>Dogs are welcome in selected rooms for an extra fee. Check the charge when you book. There’s a self-service dog wash on site.</p>
           <div class="ep-grid ep-single">
             <article class="ep-card"><img src="/accommodation/stays/the-esplanade-hotel/esplanade-dogs.jpg" alt="Two dogs relaxing on a grey bed at The Esplanade Hotel" loading="lazy"></article>
           </div>
         </section>
 
         <section class="accommodation-section">
-          <p class="section-label">Front seating area</p>
-          <p>A lovely spot to have a drink, play games and watch the waves roll in.</p>
+          <h2 class="section-label">Sea-view lounge</h2>
+          <p>Have a drink, play a game or watch the waves from the lounge.</p>
           <div class="ep-grid ep-single">
             <article class="ep-card"><img src="/accommodation/stays/the-esplanade-hotel/esplanade-front-seating.jpg" alt="Glass-roofed lounge with sofas and armchairs overlooking the sea at The Esplanade Hotel" loading="lazy"></article>
           </div>
         </section>
 
         <section class="accommodation-section">
-          <p class="section-label">Dining</p>
-          <p>Cove Restaurant has a sea-view dining room, with tables set beside the windows looking out over the beach. Elements Cocktail Bar opens onto a terrace. Afternoon tea is also served, including a festive version at Christmas.</p>
+          <h2 class="section-label">Dining</h2>
+          <p>Cove Restaurant looks out over the beach, and Elements Cocktail Bar opens onto a terrace. The hotel also serves afternoon tea, with a festive menu at Christmas.</p>
           <div class="ep-grid">
             <article class="ep-card"><img src="/accommodation/stays/the-esplanade-hotel/esplanade-sea-view-restaurant.jpg" alt="Restaurant table set with a view over the beach at The Esplanade Hotel" loading="lazy"></article>
             <article class="ep-card"><img src="/accommodation/stays/the-esplanade-hotel/esplanade-restaurant.jpg" alt="Restaurant dining room with rope pendants and a bar at The Esplanade Hotel" loading="lazy"></article>
@@ -378,14 +416,14 @@
         </section>
 
         <section class="accommodation-section" id="facilities">
-          <p class="section-label">Facilities</p>
-          <p>Between beach sessions, families can enjoy the hotel's heated 10-metre indoor pool with a splash area for younger children, hot tub and sauna. Pool access is included for hotel guests from 8am to 9pm daily; children must be supervised as there are no lifeguards. Outside, enjoy a game of pickleball or let the little ones explore the wooden pirate ship.</p>
+          <h2 class="section-label">Facilities</h2>
+          <p>The hotel has a heated 10-metre indoor pool, a children’s splash area, a hot tub and a sauna. Pool access is included for hotel guests from 8am to 9pm daily. Children must be supervised, as there are no lifeguards. Outside, there’s a pickleball court and a wooden pirate ship.</p>
           <div class="ep-grid">
             <article class="ep-card"><img src="/accommodation/stays/the-esplanade-hotel/esplanade-family-pool.webp" alt="Heated indoor family swimming pool and splash area at The Esplanade Hotel" width="400" height="267" loading="lazy" decoding="async"></article>
             <article class="ep-card"><img src="/accommodation/stays/the-esplanade-hotel/esplanade-pickleball.webp" alt="Outdoor pickleball court at The Esplanade Hotel" width="400" height="229" loading="lazy" decoding="async"></article>
             <article class="ep-card"><img src="/accommodation/stays/the-esplanade-hotel/esplanade-playground.jpg" alt="Wooden pirate-ship play area in the grounds of The Esplanade Hotel" loading="lazy"></article>
           </div>
-          <p>There is plenty to do indoors, too, with complimentary screenings in the 30-seat cinema, a games room with a pool table and table football, and a soft-play area. Free family entertainment runs during the school holidays, with weekend activities outside those periods. Check the hotel's programme for your stay.</p>
+          <p>Indoors, there are free screenings in the 30-seat cinema, a games room with pool and table football, and a soft-play area. Free family entertainment runs during school holidays, with weekend activities at other times. Check the hotel’s programme for your dates.</p>
           <div class="ep-grid">
             <article class="ep-card"><img src="/accommodation/stays/the-esplanade-hotel/esplanade-games-room.jpg" alt="Games room with a pool table, foosball and soft-play area at The Esplanade Hotel" loading="lazy"></article>
             <article class="ep-card"><img src="/accommodation/stays/the-esplanade-hotel/esplanade-cinema.jpg" alt="Cinema screen with rows of seats at The Esplanade Hotel" loading="lazy"></article>
@@ -400,7 +438,7 @@
 
         <style>#surf-school .ep-card img{height:auto}#surf-school .ep-card img.ep-top{object-position:center 25%}</style>
         <section class="accommodation-section" id="surf-school">
-          <p class="section-label">Surf</p>
+          <h2 class="section-label">Surf</h2>
           <p>Surfboard storage is available on site, alongside lockers, changing rooms and showers.</p>
           <p>Quiksilver Surf School is based at 9 Esplanade Road, right beside the hotel and less than 100 metres from South Fistral. It's a family-owned school run by local surfers in partnership with Quiksilver and Roxy, and a Surfing England Centre of Excellence. Instructors are International Surfing Association and Surfing England qualified, lifeguard trained and DBS checked.</p>
           <div class="ep-grid ep-single">
@@ -417,18 +455,18 @@
         </section>
 
         <section class="accommodation-section" id="faq">
-          <h2>The Esplanade Hotel, answered.</h2>
-          <div class="plan-card-grid"><article class="faq-item"><h3>Is The Esplanade Hotel right on Fistral Beach?</h3><p>It overlooks Fistral Beach and is a few minutes' walk from the sand, so you can walk down for a session without needing a car.</p></article><article class="faq-item"><h3>Does The Esplanade Hotel allow dogs?</h3><p>Yes, in selected rooms for a fee. Self-service dog washing is also available on site.</p></article><article class="faq-item"><h3>Is there a surf school at The Esplanade Hotel?</h3><p>Yes. Quiksilver Surf School is right beside the hotel on Esplanade Road, with lessons for beginners to intermediates, families and children from seven. The hotel also has two surf-themed rooms, the Roxy and the Quiksilver.</p></article><article class="faq-item"><h3>Is parking available?</h3><p>There is on-site parking, but spaces are limited. Reserved parking costs extra, so enquire early if you are driving.</p></article></div>
+          <h2>Frequently asked questions</h2>
+          <div class="plan-card-grid"><article class="faq-item"><h3>How close is the hotel to Fistral Beach?</h3><p>The hotel overlooks Fistral Beach and is a few minutes' walk from the sand.</p></article><article class="faq-item"><h3>Can I bring my dog?</h3><p>Yes, in selected rooms for a fee. Self-service dog washing is also available on site.</p></article><article class="faq-item"><h3>Is there a surf school nearby?</h3><p>Yes. Quiksilver Surf School is next door and offers lessons for beginners, improvers, intermediates and families.</p></article><article class="faq-item"><h3>Is parking available?</h3><p>There is on-site parking, but spaces are limited. Reserved parking costs extra, so enquire early if you are driving.</p></article></div>
         </section>
 
-        <section class="accommodation-section">
-          <h2>Connect the stay with the surf.</h2>
-          <div class="plan-card-grid"><a class="plan-card" href="/guides/fistral/"><span class="plan-card-arrow" aria-hidden="true">&#8599;</span><h3>Fistral Beach surf guide</h3><p>Plan a session at Newquay's best-known surf beach.</p></a><a class="plan-card" href="/guides/towan-newquay/"><span class="plan-card-arrow" aria-hidden="true">&#8599;</span><h3>Towan Beach surf guide</h3><p>Compare a central town-beach option.</p></a><a class="plan-card" href="/surf-lessons/fistral/"><span class="plan-card-arrow" aria-hidden="true">&#8599;</span><h3>Fistral surf lessons</h3><p>Compare published Fistral lesson providers.</p></a></div>
+        <section class="accommodation-section" id="local-surf">
+          <h2>Surf guides and lessons</h2>
+          <div class="plan-card-grid"><a class="plan-card" href="/guides/fistral/"><span class="plan-card-arrow" aria-hidden="true">&#8599;</span><h3>Fistral Beach surf guide</h3><p>Beach access, surf conditions and local tips.</p></a><a class="plan-card" href="/guides/towan-newquay/"><span class="plan-card-arrow" aria-hidden="true">&#8599;</span><h3>Towan Beach surf guide</h3><p>A surf guide to Newquay’s town beach.</p></a><a class="plan-card" href="/surf-lessons/fistral/"><span class="plan-card-arrow" aria-hidden="true">&#8599;</span><h3>Fistral surf lessons</h3><p>Find surf lessons near Fistral Beach.</p></a></div>
         </section>
 
         <section class="accommodation-section property-enquiry-section" id="enquiry">
           <div class="accommodation-section-heading">
-            <h2>Got a question about The Esplanade Hotel?</h2>
+            <h2>Enquire about The Esplanade Hotel</h2>
           </div>
           <form class="provider-form accommodation-form property-enquiry-form" id="property-enquiry-the-esplanade-hotel" name="accommodation-property-enquiry" method="POST" action="/accommodation/stays/the-esplanade-hotel/" data-netlify="true" netlify-honeypot="bot-field">
             <input type="hidden" name="form-name" value="accommodation-property-enquiry">

@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://surfbooker.com/accommodation/stays/fistral-beach-hotel-and-spa/#webpage", "url": "https://surfbooker.com/accommodation/stays/fistral-beach-hotel-and-spa/", "name": "Fistral Beach Hotel and Spa, Fistral Beach | Surfbooker", "description": "A guide to Fistral Beach Hotel and Spa at Fistral Beach, Newquay: an adults-only hotel with 71 rooms, two places to eat, an indoor pool, sauna, steam room and hot tub.", "inLanguage": "en-GB", "primaryImageOfPage": {"@type": "ImageObject", "url": "https://surfbooker.com/images/accommodation/properties/fistral-beach-hotel-and-spa/Fistral-Beach-Hotel-From-The-Headland.webp"}}, {"@type": "LodgingBusiness", "@id": "https://surfbooker.com/accommodation/stays/fistral-beach-hotel-and-spa/#property", "name": "Fistral Beach Hotel and Spa", "url": "https://surfbooker.com/accommodation/stays/fistral-beach-hotel-and-spa/", "sameAs": ["https://fistralbeachhotel.co.uk/"], "description": "Fistral Beach Hotel & Spa is an adults-only hotel on Esplanade Road in Newquay. It has 71 rooms, two places to eat, an indoor pool, sauna, steam room and hot tub.", "petsAllowed": true, "address": {"@type": "PostalAddress", "streetAddress": "Esplanade Road", "addressLocality": "Newquay", "addressRegion": "Cornwall", "addressCountry": "GB"}, "image": "https://surfbooker.com/images/accommodation/properties/fistral-beach-hotel-and-spa/Fistral-Beach-Hotel-From-The-Headland.webp"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Fistral Beach Hotel and Spa adults only?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The hotel is adults only (18+) and is not suitable for children."}}, {"@type": "Question", "name": "How far is it from Fistral Beach?", "acceptedAnswer": {"@type": "Answer", "text": "Fistral Beach is a 2-minute walk away."}}, {"@type": "Question", "name": "What spa facilities are there?", "acceptedAnswer": {"@type": "Answer", "text": "The spa includes an indoor pool, sauna, steam room and hot tub, plus a fitness suite with fitness and yoga classes. Hotel guests receive 10% off treatments."}}, {"@type": "Question", "name": "Can I bring my dog?", "acceptedAnswer": {"@type": "Answer", "text": "Dogs are welcome in a limited number of dog-friendly rooms for an extra charge. Listed rates apply to direct bookings."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the hotel adults only?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Guests must be 18 or over."}}, {"@type": "Question", "name": "How far is it from Fistral Beach?", "acceptedAnswer": {"@type": "Answer", "text": "Fistral Beach is a two-minute walk away."}}, {"@type": "Question", "name": "What spa facilities are there?", "acceptedAnswer": {"@type": "Answer", "text": "The spa includes an indoor pool, sauna, steam room and hot tub, plus a fitness suite with fitness and yoga classes. Hotel guests receive 10% off treatments."}}, {"@type": "Question", "name": "Can I bring my dog?", "acceptedAnswer": {"@type": "Answer", "text": "Dogs are welcome in a limited number of rooms for an extra fee. Ask about availability when booking directly."}}]}</script>
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/accommodation.css">
   <link rel="stylesheet" href="/site-navigation.css">
@@ -318,6 +318,44 @@
     text-wrap: balance;
   }
 </style>
+<style id="hotel-editorial-typography">
+  .rwts-property-page .accommodation-section > h2.section-label {
+    color: #0a5666 !important;
+    font: 700 .95rem/1.7 "Space Grotesk", sans-serif !important;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    margin: 0 0 1rem;
+  }
+  .rwts-property-page :is(#faq,#local-surf,#enquiry) h2 {
+    font: 400 clamp(1.75rem, 2.8vw, 2.1rem)/1.08 "Instrument Serif", Georgia, serif !important;
+    letter-spacing: -.01em;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .rwts-property-page :is(#faq,#local-surf) h3 {
+    font: 700 1.15rem/1.35 "Space Grotesk", sans-serif !important;
+    margin: 0 0 .42rem;
+    overflow-wrap: anywhere;
+  }
+  .rwts-property-page :is(#faq,#local-surf) .plan-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .rwts-property-page #faq .plan-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rwts-property-page :is(#faq,#local-surf) .plan-card-grid p {
+    font: 400 1rem/1.6 "Space Grotesk", sans-serif;
+    margin: 0;
+  }
+  .rwts-property-page #enquiry .consent-row span {
+    font: 400 .9375rem/1.5 "Space Grotesk", sans-serif;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+  @media (max-width: 700px) {
+    .rwts-property-page :is(#faq,#local-surf) .plan-card-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
 </head>
 <body class="accommodation-page accommodation-property-page rwts-property-page">
   <main>
@@ -337,9 +375,9 @@
         
 
         <section class="accommodation-section" id="stay">
-          <h2>An adults-only hotel above Fistral.</h2>
-          <p>Fistral Beach Hotel and Spa is a 2-minute walk to Fistral Beach. It has 71 rooms, a spa and two restaurants.</p>
-          <p>Dogs are welcome in a limited number of dog-friendly rooms for an extra charge. Listed rates apply to direct bookings.</p>
+          <h2>An adults-only hotel above Fistral Beach</h2>
+          <p>The hotel is a two-minute walk from Fistral Beach and has 71 rooms, a spa and places to eat and drink.</p>
+          <p>Dogs are welcome in a limited number of rooms for an extra fee. Ask about availability when booking directly.</p>
           
           
         </section>
@@ -360,28 +398,29 @@
 .fh-photo p{margin:0;line-height:1.55;font-size:.97rem}
 </style>
 <section class="accommodation-section" id="rooms">
-          <h2 class="section-label">Rooms with a view of the surf.</h2>
-          <p class="fh-intro">There are 71 rooms across four floors, in several categories that include sea-view rooms and suites. Ask which room category has the view you want when you enquire.</p>
+          <h2 class="section-label">Rooms and suites</h2>
+          <p class="fh-intro">The rooms and suites span four floors. If you want a sea view, ask which room types offer one.</p>
           <div class="fh-grid">
-            <figure class="fh-photo"><img src="/accommodation/stays/fistral-beach-hotel-and-spa/fistral-room.jpg" alt="Sea-view double room at Fistral Beach Hotel and Spa, with Fistral Beach through the balcony doors" loading="lazy"><figcaption><h3>Sea-view rooms</h3><p>Wake up to the swell. Check the waves from bed before you head down to the beach.</p></figcaption></figure>
-            <figure class="fh-photo"><img src="/accommodation/stays/fistral-beach-hotel-and-spa/fistral-suite.jpg" alt="Suite at Fistral Beach Hotel and Spa with a sofa, king-size bed and floor-to-ceiling windows over Fistral Beach" loading="lazy"><figcaption><h3>Suites</h3><p>More space to spread out, with a separate seating area looking over the bay.</p></figcaption></figure>
-            <figure class="fh-photo"><img src="/accommodation/stays/fistral-beach-hotel-and-spa/fistral-suite-bathroom.jpg" alt="Suite bathroom at Fistral Beach Hotel and Spa with a hot tub beside a window overlooking the sea" loading="lazy"><figcaption><h3>Suite bathrooms</h3><p>Some suites have a hot tub by the window, a warm finish to a cold session.</p></figcaption></figure>
+            <figure class="fh-photo"><img src="/accommodation/stays/fistral-beach-hotel-and-spa/fistral-room.jpg" alt="Sea-view double room at Fistral Beach Hotel and Spa, with Fistral Beach through the balcony doors" loading="lazy"><figcaption><h3>Sea-view rooms</h3><p>Look out over the waves before heading down to the beach.</p></figcaption></figure>
+            <figure class="fh-photo"><img src="/accommodation/stays/fistral-beach-hotel-and-spa/fistral-suite.jpg" alt="Suite at Fistral Beach Hotel and Spa with a sofa, king-size bed and floor-to-ceiling windows over Fistral Beach" loading="lazy"><figcaption><h3>Suites</h3><p>Suites have extra space and a separate seating area overlooking the bay.</p></figcaption></figure>
+            <figure class="fh-photo"><img src="/accommodation/stays/fistral-beach-hotel-and-spa/fistral-suite-bathroom.jpg" alt="Suite bathroom at Fistral Beach Hotel and Spa with a hot tub beside a window overlooking the sea" loading="lazy"><figcaption><h3>Suite bathrooms</h3><p>Some suites have a hot tub beside the window.</p></figcaption></figure>
           </div>
         </section>
 <section class="accommodation-section" id="spa-photos">
+          <h2 class="section-label">Surf, spa and gym</h2>
           <div class="fh-grid fh-photos">
-            <figure class="fh-photo"><img src="/accommodation/stays/fistral-beach-hotel-and-spa/fistral-spa-pool.jpg" alt="Surfers walking into the sea at Fistral Beach, Newquay, at sunset" loading="lazy"><figcaption><h3>Surf</h3><p>Instant access to one of the country's most popular surf beaches.</p></figcaption></figure>
-            <figure class="fh-photo"><img src="/accommodation/stays/fistral-beach-hotel-and-spa/fistral-spa.jpg" alt="Indoor pool at the spa at Fistral Beach Hotel and Spa, Newquay" loading="lazy"><figcaption><h3>Spa</h3><p>Facilities include the indoor pool, sauna, steam room and hot tub, so you can make a day of it. Treatments use GAIA products, and hotel guests receive 10% off treatments.</p></figcaption></figure>
-            <figure class="fh-photo"><img src="/accommodation/stays/fistral-beach-hotel-and-spa/fistral-gym.jpg" alt="Gym at Fistral Beach Hotel and Spa, Newquay" loading="lazy"><figcaption><h3>Gym</h3><p>A fitness suite with workout equipment, plus fitness and yoga classes.</p></figcaption></figure>
+            <figure class="fh-photo"><img src="/accommodation/stays/fistral-beach-hotel-and-spa/fistral-spa-pool.jpg" alt="Surfers walking into the sea at Fistral Beach, Newquay, at sunset" loading="lazy"><figcaption><h3>Surf</h3><p>Fistral Beach is a short walk away.</p></figcaption></figure>
+            <figure class="fh-photo"><img src="/accommodation/stays/fistral-beach-hotel-and-spa/fistral-spa.jpg" alt="Indoor pool at the spa at Fistral Beach Hotel and Spa, Newquay" loading="lazy"><figcaption><h3>Spa</h3><p>The spa has an indoor pool, sauna, steam room and hot tub. Treatments use GAIA products, and hotel guests receive 10% off.</p></figcaption></figure>
+            <figure class="fh-photo"><img src="/accommodation/stays/fistral-beach-hotel-and-spa/fistral-gym.jpg" alt="Gym at Fistral Beach Hotel and Spa, Newquay" loading="lazy"><figcaption><h3>Gym</h3><p>The gym has workout equipment and offers fitness and yoga classes.</p></figcaption></figure>
           </div>
         </section>
         <section class="accommodation-section" id="dining">
-          <h2 class="section-label">Eat and drink</h2>
-          <div class="fh-grid"><article class="fh-card"><img src="/accommodation/stays/fistral-beach-hotel-and-spa/fistral-dune-restaurant.jpg" alt="Dish served in Dune Restaurant at Fistral Beach Hotel and Spa, Newquay" loading="lazy"><div class="fh-card-body"><h3>Dune Restaurant</h3><p>Dinner with views across Fistral Beach, with dishes built around local produce.</p></div></article><article class="fh-card"><img src="/accommodation/stays/fistral-beach-hotel-and-spa/fistral-bay-bar.jpg" alt="Bay Bar at Fistral Beach Hotel and Spa, Newquay" loading="lazy"><div class="fh-card-body"><h3>Bay Bar</h3><p>Drinks and cocktails, a good stop before or after dinner.</p></div></article><article class="fh-card"><img style="object-position:50% 100%" src="/accommodation/stays/fistral-beach-hotel-and-spa/fistral-afternoon-tea.jpg" alt="Afternoon tea served at Fistral Beach Hotel and Spa, Newquay" loading="lazy"><div class="fh-card-body"><h3>Afternoon tea</h3><p>Classic sweet and savoury treats with sweeping sea views of Fistral Beach.</p></div></article></div>
+          <h2 class="section-label">Dining</h2>
+          <div class="fh-grid"><article class="fh-card"><img src="/accommodation/stays/fistral-beach-hotel-and-spa/fistral-dune-restaurant.jpg" alt="Dish served in Dune Restaurant at Fistral Beach Hotel and Spa, Newquay" loading="lazy"><div class="fh-card-body"><h3>Dune Restaurant</h3><p>Dinner with views across Fistral Beach, with dishes built around local produce.</p></div></article><article class="fh-card"><img src="/accommodation/stays/fistral-beach-hotel-and-spa/fistral-bay-bar.jpg" alt="Bay Bar at Fistral Beach Hotel and Spa, Newquay" loading="lazy"><div class="fh-card-body"><h3>Bay Bar</h3><p>Cocktails and other drinks before or after dinner.</p></div></article><article class="fh-card"><img style="object-position:50% 100%" src="/accommodation/stays/fistral-beach-hotel-and-spa/fistral-afternoon-tea.jpg" alt="Afternoon tea served at Fistral Beach Hotel and Spa, Newquay" loading="lazy"><div class="fh-card-body"><h3>Afternoon tea</h3><p>Classic sweet and savoury treats with sweeping sea views of Fistral Beach.</p></div></article></div>
         </section>
         <section class="accommodation-section" id="festive">
           <h2 class="section-label">Christmas and New Year</h2>
-          <p class="fh-intro">The Christmas season is a magical time to stay here. Guests can book a Christmas Day lunch in Dune Restaurant, a New Year's Eve dinner and party, and live music in Bay Bar during the holidays. Send an enquiry below and we'll check festive dates and availability for you.</p>
+          <p class="fh-intro">The festive programme includes Christmas Day lunch at Dune Restaurant, a New Year’s Eve dinner and party, and live music in Bay Bar. Enquire below to check dates and availability.</p>
           <div class="fh-grid fh-photos">
             <figure class="fh-photo"><img src="/accommodation/stays/fistral-beach-hotel-and-spa/fistral-christmas.jpg" alt="Christmas decorations at Fistral Beach Hotel and Spa, Newquay" loading="lazy"></figure>
             <figure class="fh-photo"><img src="/accommodation/stays/fistral-beach-hotel-and-spa/fistral-hotel-exterior.jpg" alt="Fistral Beach Hotel and Spa, Newquay, seen from the beach" loading="lazy"></figure>
@@ -389,18 +428,18 @@
         </section>
 
         <section class="accommodation-section" id="faq">
-          <h2>Fistral Beach Hotel and Spa, answered.</h2>
-          <div class="plan-card-grid"><article class="faq-item"><h3>Is Fistral Beach Hotel and Spa adults only?</h3><p>Yes. The hotel is adults only (18+) and is not suitable for children.</p></article><article class="faq-item"><h3>How far is it from Fistral Beach?</h3><p>Fistral Beach is a 2-minute walk away.</p></article><article class="faq-item"><h3>What spa facilities are there?</h3><p>The spa includes an indoor pool, sauna, steam room and hot tub, plus a fitness suite with fitness and yoga classes. Hotel guests receive 10% off treatments.</p></article><article class="faq-item"><h3>Can I bring my dog?</h3><p>Dogs are welcome in a limited number of dog-friendly rooms for an extra charge. Listed rates apply to direct bookings.</p></article></div>
+          <h2>Frequently asked questions</h2>
+          <div class="plan-card-grid"><article class="faq-item"><h3>Is the hotel adults only?</h3><p>Yes. Guests must be 18 or over.</p></article><article class="faq-item"><h3>How far is it from Fistral Beach?</h3><p>Fistral Beach is a two-minute walk away.</p></article><article class="faq-item"><h3>What spa facilities are there?</h3><p>The spa includes an indoor pool, sauna, steam room and hot tub, plus a fitness suite with fitness and yoga classes. Hotel guests receive 10% off treatments.</p></article><article class="faq-item"><h3>Can I bring my dog?</h3><p>Dogs are welcome in a limited number of rooms for an extra fee. Ask about availability when booking directly.</p></article></div>
         </section>
 
-        <section class="accommodation-section">
-          <h2>Connect the stay with the surf.</h2>
-          <div class="plan-card-grid"><a class="plan-card" href="/guides/fistral/"><span class="plan-card-arrow" aria-hidden="true">&#8599;</span><h3>Fistral Beach surf guide</h3><p>Plan a session at Newquay's best-known surf beach.</p></a><a class="plan-card" href="/guides/towan-newquay/"><span class="plan-card-arrow" aria-hidden="true">&#8599;</span><h3>Towan Beach surf guide</h3><p>Compare a central town-beach option.</p></a><a class="plan-card" href="/surf-lessons/fistral/"><span class="plan-card-arrow" aria-hidden="true">&#8599;</span><h3>Fistral surf lessons</h3><p>Compare published Fistral lesson providers.</p></a></div>
+        <section class="accommodation-section" id="local-surf">
+          <h2>Surf guides and lessons</h2>
+          <div class="plan-card-grid"><a class="plan-card" href="/guides/fistral/"><span class="plan-card-arrow" aria-hidden="true">&#8599;</span><h3>Fistral Beach surf guide</h3><p>Beach access, surf conditions and local tips.</p></a><a class="plan-card" href="/guides/towan-newquay/"><span class="plan-card-arrow" aria-hidden="true">&#8599;</span><h3>Towan Beach surf guide</h3><p>A surf guide to Newquay’s town beach.</p></a><a class="plan-card" href="/surf-lessons/fistral/"><span class="plan-card-arrow" aria-hidden="true">&#8599;</span><h3>Fistral surf lessons</h3><p>Find surf lessons near Fistral Beach.</p></a></div>
         </section>
 
         <section class="accommodation-section property-enquiry-section" id="enquiry">
           <div class="accommodation-section-heading">
-            <h2>Got a question about Fistral Beach Hotel &amp; Spa?</h2>
+            <h2>Enquire about Fistral Beach Hotel &amp; Spa</h2>
           </div>
           <form class="provider-form accommodation-form property-enquiry-form" id="property-enquiry-fistral-beach-hotel-and-spa" name="accommodation-property-enquiry" method="POST" action="/accommodation/stays/fistral-beach-hotel-and-spa/" data-netlify="true" netlify-honeypot="bot-field">
             <input type="hidden" name="form-name" value="accommodation-property-enquiry">
