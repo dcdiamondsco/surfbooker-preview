@@ -36,3 +36,6 @@ Updated 14 December 2026. Working branch: `seo-master-audit-2026-12-13`. Product
 ## Location subtitle cleanup — 14 December 2026
 
 Reviewed all 1,314 category and place `index.html` files in the audit branch (335 guide/accommodation hub pages and 979 other pages). Thirteen guide hero subtitles repeated the exact H1 as their first comma-separated component; removed that component and retained the wider verified location. No business street addresses were changed. Commit: `37cce2cc59b6039e41bbb1477f326953939c0392`. Static source verification only; preview main and production were not changed by this batch.
+
+## North Devon service category subtitles — 14 December 2026
+Added geographic subtitles immediately after the single H1 on 6 service category pages: surf-lessons/croyde/index.html, surf-hire/croyde/index.html, surf-lessons/saunton/index.html, surf-hire/saunton/index.html, surf-lessons/woolacombe/index.html, surf-hire/woolacombe/index.html. Checked existing shared stylesheet, noindex, absence of redirect and duplicate subtitle, and unchanged head. Geographic locations are North Devon, England. Rendered checks remain pending; no production deployment.
