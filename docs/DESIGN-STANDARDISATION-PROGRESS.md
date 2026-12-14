@@ -27,3 +27,7 @@ Updated 14 December 2026. This document tracks implementation, not a claim of fi
 - Preserve the preview noindex/robots restrictions, live URLs, and the separate production source. Do not publish the Esplanade or Fistral hotel listings or production changes without release review.
 
 Publication readiness: **not ready**. No full-page visual or functionality audit has been completed.
+
+## Batch: guide locations on main — 14 December 2026
+
+Ported 106 reviewed `sb-hero-address` lines from the audit branch to preview main by inserting only the line after each existing H1; no page content was replaced. The 13 previously repeated title prefixes had already been removed on audit, so Woolacombe now reads `North Devon, England`. Commit `60398683613b893fb34b715b6bfd856de3c6cc9a`. Spot-checked Woolacombe, Broad Haven and Bantham source; preview noindex and robots remain. Served preview currently does not expose the latest main typography token, so its rendered pages cannot validate this commit yet.
