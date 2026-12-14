@@ -1,0 +1,45 @@
+"""Independent post-build checks and reproducible output digest."""
+from hashlib import sha256
+from pathlib import Path
+from xml.etree import ElementTree
+import re
+from urllib.parse import unquote
+from html import unescape
+root = Path('dist')
+site = 'https://surfbooker.com'
+blocked = re.compile('newdawn|esplanadehotel|fistralbeachhotel|previewsurfbooker|boringdonhall|budockvean')
+def verify(text, path):
+    normalized = re.sub('[^a-z]', '', unquote(unescape(text)).lower())
+    if blocked.search(normalized):
+        raise ValueError(path)
+urls = set()
+digest = sha256()
+count = forms = 0
+for p in sorted(root.rglob('*')):
+    if not p.is_file(): continue
+    name = p.relative_to(root).as_posix()
+    verify(name,p)
+    digest.update(name.encode()+b'\0'+sha256(p.read_bytes()).digest())
+    count += 1
+    if p.suffix not in ('.js','.css','.xml','.html','.txt',''): continue
+    text = p.read_text()
+    verify(text,p)
+    if p.suffix != '.html': continue
+    if name == '404.html':
+        assert 'noindex' in text
+        continue
+    assert 'noindex' not in text.lower() and 'nofollow' not in text.lower(), p
+    assert text.count('id="main"') == 1 and 'href="#main"' in text, p
+    url = site+'/'+name.removesuffix('index.html')
+    assert url not in urls and text.count('rel="canonical"') == 1, p
+    urls.add(url)
+    for attrs,body in re.findall(r'<form\b([^>]*)>(.*?)</form>',text,re.S|re.I):
+        if 'data-netlify' not in attrs: continue
+        form = re.search(r'\bname="([^"]+)"',attrs)[1]
+        assert 'name="form-name" value="'+form+'"' in body, p
+        forms += 1
+locs = [el.text for el in ElementTree.parse(root/'sitemap.xml').iterfind('.//{*}loc')]
+assert sorted(urls) == sorted(locs) and len(urls)>1200
+assert not (root/'CNAME').exists()
+assert (root/'robots.txt').read_text().splitlines() == ['User-agent: *','Allow: /','Disallow: /scripts/','Disallow: /data/','Disallow: /docs/', 'Sitemap: '+site+'/sitemap.xml']
+print(count,'files',len(urls),'indexable URLs',forms,'Netlify forms including analytics',digest.hexdigest())

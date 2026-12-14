@@ -348,7 +348,7 @@ header.hero > .sb-primary-nav {
 .food-hero-intro, header.hero .intro, .clevedon-hero-intro,
 .hire-hero .hero-copy p, .area-hero .hero-copy p, .lesson-hero .hero-copy p,
 .school-hero .hero-rating,
-.accommodation-hero .accommodation-hero-content > p:not(.property-hero-address) { display: none !important; }
+.accommodation-hero .accommodation-hero-content > p:not(.property-hero-address,.sb-hero-address) { display: none !important; }
 
 /* Header photo height, same as Rwts (340px desktop; 250px on phones) */
 .dg-hero, .photo-hero, .lesson-hero, .school-hero, .hire-hero, .destination-hero,
@@ -548,3 +548,45 @@ body :is(.sb-hero-address, .property-hero-address, .school-hero .hero-location, 
 /* Explicit geographic line supersedes the abbreviated visual breadcrumb. */
 .dg-hero-inner:has(> .sb-hero-address) > .dg-crumbs { display: none !important; }
 .dg-hero-inner > .sb-hero-address { order: 2; }
+
+/* Final shared scale, including nested template rules and compact phones. */
+html body :is(.accommodation-hero-content,.hero-copy,.simple-hero,.dg-hero-inner,.photo-hero-copy,.food-hero-content,.destination-hero) p.sb-hero-address,
+html body .school-hero .hero-location, html body .accommodation-hero .property-hero-address {
+  display:block !important; font:700 .8125rem/1.35 var(--sb-font-body) !important;
+  text-transform:none !important; letter-spacing:.035em !important;
+  color:white !important; margin:.4rem 0 0 !important; overflow-wrap:anywhere;
+}
+html body :is(.accommodation-hero,.dg-hero,.hero-copy,.school-hero,.food-hero,.simple-hero,.photo-hero,.destination-hero,.home-hero,.sfc-hero,.explore-hero) h1 {
+  font:400 var(--sb-hero-title-size)/1 var(--sb-font-display) !important;
+  letter-spacing:-.01em !important; overflow-wrap:anywhere;
+}
+html body :is(.section-head,.accommodation-section,.dg-section,.food-section,.school-section,.sb-about-business,.sb-hub-table,.section-heading,.food-section-heading) h2 {
+  font:400 var(--sb-section-title-size)/1.08 var(--sb-font-display) !important;
+}
+html body .sfc-hero { height:340px; min-height:0; }
+html body .sfc-hero-inner {padding-bottom:24px}
+html body .sfc-hero-sub, html body .rwts-hero-nav {display:none !important}
+body :is(input,select,textarea,button) {font-family:var(--sb-font-body)}
+body :is(input:not([type=checkbox],[type=radio],[type=hidden]),select,textarea,button[type=submit],.button,.btn) {min-height:44px;max-width:100%;box-sizing:border-box}
+body :is(.property-card,.location-card,.listing-card,.plan-card,.coverage-card) {border-radius:14px;overflow-wrap:anywhere}
+body :is(.accommodation-content,.food-shell,.dg-shell,.school-shell) {max-width: min(1180px,100%);box-sizing:border-box}
+body :is(a,button,input,select,textarea,summary):focus-visible {outline:3px solid #076c76;outline-offset:3px;box-shadow:0 0 0 3px white}
+@media(max-width:700px){
+  html body .sfc-hero {height:250px}
+  body :is(input,textarea,select) {font-size:1rem}
+}
+html body .home-hero,html body.rwts-property-page .accommodation-hero {height:340px!important;min-height:0!important}
+html body .home-hero .home-logo img {width:190px}
+html body .home-hero .hero-content {inset:auto max(16px,calc((100% - 1180px)/2)) 28px!important;text-align:left}
+html body .home-hero #home-title {max-width:100%!important;color:white;text-shadow:0 2px 9px #06212b}
+html body .photo-hero .photo-hero-inner {min-height:0;height:100%;box-sizing:border-box;justify-content:space-between;padding:16px 0 24px}
+html body .accommodation-hero .accommodation-hero-content {top:auto!important;bottom:24px!important;padding-bottom:0!important}
+html body .accommodation-hero .accommodation-hero-content > p.sb-hero-address {display:block!important}
+html body .sfc-wrap > * {min-width:0;overflow-wrap:anywhere}
+@media(max-width:700px){
+  html body .home-hero,html body.rwts-property-page .accommodation-hero {height:250px!important;min-height:0!important}
+  html body .sfc-wrap {grid-template-columns:minmax(0,1fr)}
+}
+html body main#main > h1 {font:400 var(--sb-hero-title-size)/1.08 var(--sb-font-display)!important}
+html body .simple-hero:not(.simple-hero-image) p.sb-hero-address {color:inherit!important}
+html body .sfc-hero .sb-hero-address {font:700 .8125rem/1.35 var(--sb-font-body)!important}

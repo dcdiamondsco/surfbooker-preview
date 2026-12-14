@@ -1,0 +1,99 @@
+"""Build solely from reviewed, tracked static sources. Never run legacy generators."""
+import re, subprocess, shutil, tempfile, os
+from pathlib import Path
+from html import unescape
+from xml.sax.saxutils import escape
+from urllib.parse import unquote
+
+os.chdir(Path(__file__).resolve().parents[1])
+origin = 'https://surfbooker.com'
+hold = re.compile(r'fistral[\W_]*beach[\W_]*hotel|esplanade[\W_]*hotel|new[\W_]*dawn|boringdon[\W_]*hall|budock[\W_]*vean', re.I)
+photo = '/img/lic-cornwall-fistral-beach-1200.webp'
+def check(name, value):
+    match = hold.search(unquote(unescape(value)))
+    if match or 'preview.surfbooker.com' in value.lower():
+        raise ValueError((name, value[max(0,match.start()-30):match.end()+50] if match else 'preview domain'))
+
+def render(name, s, route):
+    s = re.sub(r'<a\b[^>]*href="[^"]*"[^>]*>.*?</a>',lambda m: '' if hold.search(m[0].split('>')[0]) else m[0],s,flags=re.S|re.I)
+    s = re.sub(r'<img [^>]*src="/accommodation/stays/(?:fistral-beach-hotel-and-spa|the-esplanade-hotel)/[^>]+>',f'<img src="{photo}" alt="Fistral Beach, Cornwall" fetchpriority="high">',s)
+    s = s.replace('fistral-beach-surfers-sunset-', 'lic-cornwall-fistral-beach-')
+    s = re.sub(r'<p class="dg-(?:hero-credit|credits)">[^\n]*?The Esplanade Hotel.*?</p>','<p class="dg-credits"><a href="/image-credits/">Image credits</a></p>',s)
+    s = re.sub(r'<meta\s+name="robots"[^>]+>', '', s,flags=re.I)
+    if name=='404.html':
+        s=s.replace('</head>','<meta name="robots" content="noindex, follow"></head>')
+    elif 'noindex' in s.lower() or 'nofollow' in s.lower():
+        raise ValueError(name)
+    s = re.sub(r'<link rel="canonical"[^>]+>',f'<link rel="canonical" href="{origin}{route}">',s)
+    s = re.sub(r'(<meta property="og:url" content=")[^"]*',rf'\g<1>{origin}{route}',s)
+    if name == 'accommodation/stays/rwts-rooms-and-resto/index.html':
+        s = s.replace('Organic <span>New Dawn products.</span>', 'organic products.')
+        s = re.sub(r'^.*(?:newdawnorganic|rwts-newdawn-link).*$', '', s, flags=re.M)
+    # Keep the text and attribution, applying the existing outbound-link rule.
+    s = re.sub(r'<a\b[^>]*href="(?:https?:)?//(?!surfbooker\.com/)[^"]+"[^>]*>(.*?)</a>',r'\1',s,flags=re.S|re.I)
+    return s
+
+def build(out):
+    urls, moves = [], {}
+    rules=Path('release/redirects').read_text()
+    aliases={a+'/':b for a,b in re.findall(r'^(/surf-[^ *]+) +(/[^ ]+) 301!',rules,re.M)}
+    for path in Path('guides').glob('*/index.html'):
+        text=path.read_text()
+        if 'http-equiv="refresh"' in text:
+            aliases['/'+str(path.parent)+'/']=re.search(r'url=([^"]+)',text,re.I)[1]
+    for name in sorted(subprocess.check_output(['git','ls-files','-z']).decode().split('\0')):
+        src=Path(name)
+        if src.suffix.lower() not in '.html .css .js .webp .jpg .jpeg .avif .png .ico'.split(): continue
+        if hold.search(unquote(name)) or 'fistral-beach-surfers-sunset-' in name: continue
+        dest=out/name
+        dest.parent.mkdir(exist_ok=True,parents=True)
+        if src.is_symlink(): raise ValueError(name)
+        if src.suffix!='.html':
+            if src.suffix in ('.js','.css'): check(name,src.read_text())
+            if src.suffix in ('.css','.js'):
+                dest.write_text(src.read_text().replace('fistral-beach-surfers-sunset-', 'lic-cornwall-fistral-beach-'))
+            else: shutil.copyfile(src,dest)
+            continue
+        route='/'+name.removesuffix('index.html')
+        s=src.read_text()
+        if re.search('http-equiv="refresh"',s,re.I):
+            moves[route]=re.search(r'url=([^"]+)',s,re.I)[1]
+            continue
+        if route in aliases: continue
+        if name!='404.html': urls.append(route)
+        for old,new in aliases.items():
+            if old in s: s=s.replace(old,new)
+        s=render(name,s,route)
+        check(name,s)
+        dest.write_text(s)
+    rules=Path('release/redirects').read_text()
+    for old,new in sorted(moves.items()):
+        if new not in urls or old in urls: raise ValueError((old,new))
+        rules+=f'{old} {new} 301!\n'
+    check('redirects',rules)
+    (out/'_redirects').write_text(rules)
+    robots=Path('release/robots').read_text()
+    check('robots.txt',robots)
+    if 'Allow: /' not in robots.splitlines() or 'Disallow: /' in robots.splitlines():
+        raise ValueError('Unexpected robots policy')
+    (out/'robots.txt').write_text(robots)
+    for rule in rules.splitlines():
+        if rule.startswith('/') and '301' in rule:
+            old,new,status=rule.split()
+            if not (out/new.lstrip('/')).exists() or old.rstrip('/*')+'/' in urls:
+                raise ValueError(rule)
+    shutil.copyfile('vendor/leaflet/LICENSE',out/'vendor/leaflet/LICENSE')
+    xml='<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{origin}{escape(u)}</loc></url>\n' for u in urls)+'</urlset>\n'
+    check('sitemap',xml)
+    (out/'sitemap.xml').write_text(xml)
+    print(len(urls),'URLs,',len(moves),'converted redirects')
+
+if __name__=='__main__':
+    if os.getenv('NETLIFY') and (os.getenv('CONTEXT'), os.getenv('BRANCH')) != ('production','main'):
+        raise SystemExit('Refusing indexable output outside the production main context')
+    with tempfile.TemporaryDirectory(dir='.') as tmp:
+        from audit_site import run
+        build(Path(tmp))
+        run(Path(tmp),Path('dist-audit.csv'),True)
+        if Path('dist').exists(): shutil.rmtree('dist')
+        Path(tmp).rename('dist')

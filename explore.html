@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
 
   <style>
     * { box-sizing: border-box; }
@@ -486,6 +486,7 @@
 </head>
 
 <body>
+  <a class="sb-skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <a class="brand" href="/" aria-label="Surfbooker home">
@@ -502,7 +503,7 @@
     </p>
   </section>
 
-  <main class="explore-shell">
+  <main id="main" tabindex="-1" class="explore-shell">
 
     <div class="map-toolbar">
       <div class="toolbar-copy">
@@ -546,13 +547,11 @@
     <p class="sb-footer-meta">&copy; 2026 Surfbooker. All rights reserved. <a href="mailto:hello@surfbooker.com">hello@surfbooker.com</a></p>
   </footer>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="https://unpkg.com/topojson-client@3/dist/topojson-client.min.js"></script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
   <script src="/scotland-destinations.js"></script>
   <script src="/northeast-destinations.js"></script>
   <script src="/northern-ireland-destinations.js"></script>
   <script src="/southern-england-destinations.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7.2.0/turf.min.js"></script>
 
   <script>
     /* =========================

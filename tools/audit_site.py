@@ -30,11 +30,13 @@ class Page(HTMLParser):
             if key: self.meta[key.lower()] = a.get("content", "")
             if a.get("http-equiv", "").lower() == "refresh":
                 self.refresh, self.refresh_content = True, a.get("content", "")
+            if key in ("og:image","twitter:image"): self.assets.append(a.get("content",""))
         if tag == "link":
             rel = a.get("rel", "").lower().split()
             if "canonical" in rel: self.canonical = a.get("href", "")
             if a.get("href") and ({"stylesheet", "icon", "apple-touch-icon", "preload"} & set(rel)):
                 self.assets.append(a.get("href", ""))
+        if tag == "form" and a.get("action"): self.links.append(a["action"])
         if tag == "a": self.links.append(a.get("href", ""))
         if tag in ("img", "script", "source") and a.get("src"): self.assets.append(a["src"])
         if tag in ("img", "source") and a.get("srcset"):
@@ -59,7 +61,7 @@ def div_delta(html):
 
 def run(root, output, production):
     root = root.resolve()
-    paths = sorted(p for p in root.rglob("*.html") if not any(x in {".git","node_modules","_preview","tools","docs"} for x in p.relative_to(root).parts))
+    paths = sorted(p for p in root.rglob("*.html") if not any(x in {".git","node_modules","dist","_preview","tools","docs"} for x in p.relative_to(root).parts))
     pages, by_path = [], {}
     for path in paths:
         rel = path.relative_to(root).as_posix()
@@ -70,6 +72,7 @@ def run(root, output, production):
         page.close()
         pages.append((rel,url,page,text))
         by_path[rel] = rel
+    ids = {rel:set(p.ids) for rel,_,p,_ in pages}
     inbound = Counter()
     def resolve(url, href):
         if not href: return None
@@ -128,6 +131,12 @@ def run(root, output, production):
             except ValueError: flags.append("invalid_jsonld")
         broken_links=sorted({t for h in p.links if (t:=resolve(url,h)) is not None and not (root/t).exists()})
         broken_assets=sorted({t for h in p.assets if (t:=resolve(url,h)) is not None and not (root/t).exists()})
+        for href in p.links:
+            if "#" not in href: continue
+            target=resolve(url,href)
+            fragment=unquote(urlsplit(href).fragment)
+            if fragment and target in ids and fragment not in ids[target]:
+                broken_links.append(href)
         if broken_links: flags.append("unresolved_local_links_review")
         if broken_assets: flags.append("unresolved_local_assets_review")
         rows.append(dict(path=rel,url_candidate=url,title=p.title,description=d,h1_count=p.h1,canonical=p.canonical,robots=robots,inbound_static_links=inbound[rel],sitemap_member=url in sitemap,flags=";".join(sorted(set(flags))),broken_links=";".join(broken_links),broken_assets=";".join(broken_assets),duplicate_ids=";".join(dupes),div_delta=delta))
@@ -148,12 +157,14 @@ def run(root, output, production):
         body = css.read_text(encoding="utf-8", errors="replace")
         for match in re.finditer(r"url\(\s*['\"]?([^)'\"]+)['\"]?\s*\)", body):
             ref = match.group(1).strip()
-            if ref.startswith(("data:", "http://", "https://", "//")): continue
+            if ref.startswith(("#","data:", "http://", "https://", "//")): continue
             target = root / unquote(ref.lstrip("/")) if ref.startswith("/") else (css.parent / unquote(ref)).resolve()
             if not target.exists(): css_missing.append(f"{css.relative_to(root).as_posix()} -> {ref}")
     print(f"CSS url() local references missing: {len(css_missing)}")
     for item in css_missing[:20]: print(" ", item)
     print("Static checks only: HTTP status, external links and real-world facts require separate verification.")
+    if production and (css_missing or any(row["flags"] for row in rows)):
+        raise ValueError("Release audit failed")
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root",type=Path)
