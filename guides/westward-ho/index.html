@@ -990,25 +990,101 @@
     <link rel="stylesheet" href="/trip-planning.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Westward Ho! good for beginner surfers?","acceptedAnswer":{"@type":"Answer","text":"Yes. Its sandy bottom, long beach and choice of established surf schools make it one of North Devon's most practical places for a first lesson. Conditions still matter, so beginners should choose suitable days or book with a local school."}},{"@type":"Question","name":"How many main surf schools are there in Westward Ho!?","acceptedAnswer":{"@type":"Answer","text":"Surfbooker currently lists three main schools serving Westward Ho!: Surf SUP Academy, North Devon Surf School and Westward Waves Surf School."}},{"@type":"Question","name":"Are there surf shops in Westward Ho!?","acceptedAnswer":{"@type":"Answer","text":"Yes. Ho! Surf and SOS Surf are the two local surf shops Surfbooker is currently including in this destination guide."}},{"@type":"Question","name":"Can dogs go on Westward Ho! Beach?","acceptedAnswer":{"@type":"Answer","text":"Yes. Dogs are permitted on part of the beach all year. From 1 May to 30 September, dogs are prohibited south of Sandymere Bridge, while the northern beach between Sandymere Bridge and the Taw/Torridge estuary remains available. Dogs must be kept on leads on the promenade during the restriction period."}},{"@type":"Question","name":"Does Westward Ho! have lifeguards?","acceptedAnswer":{"@type":"Answer","text":"RNLI lifeguard cover operates seasonally. Always check current patrol dates and use the designated lifeguarded areas when they are in operation."}},{"@type":"Question","name":"What happens to the beach at high tide?","acceptedAnswer":{"@type":"Answer","text":"The large sandy area reduces substantially as the tide comes in, and access to the water can involve the pebble ridge in places. Check tide times before planning a long beach day."}},{"@type":"Question","name":"Why does Westward Ho! have an exclamation mark?","acceptedAnswer":{"@type":"Answer","text":"The resort was named after Charles Kingsley's 1855 novel Westward Ho! . The punctuation came with the title and remains part of the official place name."}},{"@type":"Question","name":"When is the best time for a sunset over the sea?","acceptedAnswer":{"@type":"Answer","text":"For the classic Westward Ho! sea sunset, roughly late April through early August is the period to look at. Exact sunset position changes through the year, and cloud can obviously make or break the view."}},{"@type":"Question","name":"Is there anything to do besides surfing?","acceptedAnswer":{"@type":"Answer","text":"Yes. The main alternatives are Northam Burrows, the sea pool and rock pools, golf, amusements and coastal walks. See the Things to do section above for the short version."}}]}</script>
 <style id="sb-interaction-preview">
-/* Westward Ho! review: title hierarchy and restrained interaction states. */
-.westward-ho-page h1{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(3rem,6vw,5rem);font-weight:400;line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
-.westward-ho-page main h2{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(2.1rem,3.6vw,3rem);font-weight:400;line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
-.westward-ho-page main h3{font-family:"Space Grotesk",sans-serif;font-size:clamp(1.05rem,1.7vw,1.35rem);font-weight:600;line-height:1.3;text-wrap:pretty}
-.westward-ho-page :is(a,button,summary,input,select,textarea):focus-visible{outline:3px solid #f6c47b;outline-offset:3px}
-.westward-ho-page :is(a,button,summary){-webkit-tap-highlight-color:transparent}
-@media(hover:hover) and (pointer:fine){
- .westward-ho-page :is(.listing-card,.tip-card,.info-card){transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
- .westward-ho-page :is(.listing-card,.tip-card,.info-card):hover{transform:translateY(-3px);border-color:rgba(255,255,255,.46);box-shadow:0 14px 30px rgba(7,28,35,.13)}
- .westward-ho-page .school-listing-card:focus-within{transform:translateY(-3px);box-shadow:0 14px 30px rgba(7,28,35,.13)}
- /* The image and content are one card: move the parent, not its image. */
- .westward-ho-page .school-listing-card img{transform:none}
- .westward-ho-page :is(.sb-primary-nav a,.beach-guide a,.listing-card a,main a[class*="button"],main a[class*="cta"]){transition:color .16s ease,background-color .16s ease,border-color .16s ease,transform .16s ease}
- .westward-ho-page :is(.sb-primary-nav a,.beach-guide a,.listing-card a,main a[class*="button"],main a[class*="cta"]):hover{filter:brightness(1.08)}
+/* Westward Ho! only: the candidate guide template. */
+.westward-ho-page {
+  --guide-display: "Instrument Serif", Georgia, serif;
+  --guide-text: "Space Grotesk", sans-serif;
+  --guide-ink: #0f2a33;
 }
-.westward-ho-page :is(button,summary,main a[class*="button"],main a[class*="cta"]):active{transform:scale(.985)}
-.westward-ho-page details[open] > summary{color:#fff}
-.westward-ho-page main a:not([class]){text-underline-offset:.18em}
-@media(prefers-reduced-motion:reduce){.westward-ho-page *, .westward-ho-page *::before,.westward-ho-page *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.westward-ho-page .destination-hero .hero-inner {
+  margin-block: auto 0;
+  padding: 18px 0 clamp(1.5rem, 5vw, 2.75rem);
+}
+.westward-ho-page .destination-hero .hero-inner h1 {
+  font-family: var(--guide-display) !important;
+  font-size: clamp(2.25rem, 4.8vw, 3.4rem) !important;
+  line-height: 1.04 !important;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.westward-ho-page .destination-hero .hero-inner .sb-hero-address {
+  font-family: var(--guide-text);
+  font-size: .8125rem !important;
+  line-height: 1.4 !important;
+  letter-spacing: .04em !important;
+  margin-top: .5rem !important;
+  color: #fff !important;
+}
+.westward-ho-page main .section h2 {
+  font-family: var(--guide-display) !important;
+  font-size: clamp(1.875rem, 1.35rem + 1.35vw, 2.125rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.14 !important;
+  letter-spacing: -.012em;
+  text-wrap: balance;
+}
+.westward-ho-page main .section h3 {
+  font-family: var(--guide-text);
+  font-size: clamp(1.05rem, 1rem + .35vw, 1.25rem) !important;
+  font-weight: 600;
+  line-height: 1.3 !important;
+}
+.westward-ho-page :is(a,button,summary,input,select,textarea):focus-visible {
+  outline: 2px solid var(--guide-ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 6px #fff;
+}
+.westward-ho-page :is(a,button,summary,input,select,textarea):focus:not(:focus-visible) {
+  scroll-margin-block: 1rem;
+}
+.westward-ho-page main .school-listing-card .school-listing-image {
+  transform: none !important;
+}
+.westward-ho-page .faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  color: var(--guide-ink);
+}
+.westward-ho-page .faq summary::after {
+  content: "";
+  width: .55rem;
+  height: .55rem;
+  flex: 0 0 .55rem;
+  margin-right: .25rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.westward-ho-page .faq details[open] > summary::after { transform: rotate(225deg); }
+.westward-ho-page .faq details[open] { border-color: #9bb1b7; }
+.westward-ho-page main a:not([class]) { text-underline-offset: .18em; }
+@media (max-width: 700px) {
+  .westward-ho-page header.destination-hero { height: auto !important; min-height: 250px !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .westward-ho-page .faq summary::after { transition: transform .18s ease; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .westward-ho-page :is(a.listing-card,.listing-card:has(a)) {
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .westward-ho-page :is(a.listing-card,.listing-card:has(a)):is(:hover,:focus-within) {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(7,28,35,.13);
+  }
+  .westward-ho-page .faq summary:hover { background-color: #f4f8f8; border-radius: inherit; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .westward-ho-page *, .westward-ho-page *::before, .westward-ho-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+  .westward-ho-page .listing-card { transform: none !important; }
+}
 </style>
 </head>
   <body class="westward-ho-page">
@@ -1034,19 +1110,6 @@
         </div>
       </div>
     </header>
-
-    <div class="jumpbar-wrap">
-      <span class="jumpbar-arrow left" aria-hidden="true">&#10094;</span>
-      <nav class="shell jumpbar" aria-label="Westward Ho! page sections">
-        <a href="#surf-lessons">Surf lessons</a
-        ><a href="#surf-hire">Surf hire</a><a href="#stay">Where to stay</a
-        ><a href="#food-drink">Food &amp; drink</a
-        ><a href="#beach-guide">Beach guide</a
-        ><a href="#things-to-do">Things to do</a
-        ><a href="#parking">Know before you go</a><a href="#faq">FAQs</a>
-      </nav>
-      <span class="jumpbar-arrow right" aria-hidden="true">&#10095;</span>
-    </div>
 
     <main id="main" tabindex="-1">
       <section class="section" id="beach-guide">
