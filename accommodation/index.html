@@ -44,7 +44,7 @@
   <link rel="stylesheet" href="/site-navigation.css">
   <style id="accommodation-regional-tiles">
     .accommodation-region-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-    .accommodation-region-card{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;min-height:240px;padding:24px;border-radius:18px;overflow:hidden;background-color:#0f2a33;background-position:center;background-size:cover;color:#fff;text-decoration:none;box-shadow:0 16px 45px rgba(7,28,35,.09);transition:transform .22s ease,box-shadow .22s ease}
+    .accommodation-region-card{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:240px;padding:24px;border-radius:18px;overflow:hidden;background-color:#0f2a33;background-position:center;background-size:cover;color:#fff;text-decoration:none;box-shadow:0 16px 45px rgba(7,28,35,.09);transition:transform .22s ease,box-shadow .22s ease}
     .accommodation-region-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,42,51,.22),rgba(15,42,51,.72))}
     .accommodation-region-card h3{margin:0;font-family:"Instrument Serif",Georgia,serif;font-size:clamp(2rem,3vw,2.5rem);font-weight:400;line-height:1.05;color:#fff}
     .accommodation-region-card span{font-size:14px;font-weight:600;color:#fff}
@@ -75,7 +75,7 @@
       <section class="accommodation-section accommodation-region-section" aria-labelledby="accommodation-regions-title">
         <div class="accommodation-section-heading"><h2 id="accommodation-regions-title">Choose a region.</h2></div>
         <div class="accommodation-region-grid">
-          <a class="accommodation-region-card" href="/accommodation/devon/" style="background-image:url('/img/guides-croyde-croyde-clifftop-800.webp')"><h3>Devon</h3><span>Explore stays <span aria-hidden="true">↗</span></span></a>
+          <a class="accommodation-region-card" href="/accommodation/devon/" style="background-image:url('/images/commons/westward-ho/112761047.webp')"><h3>Devon</h3><span>Explore stays <span aria-hidden="true">↗</span></span></a>
           <a class="accommodation-region-card" href="/accommodation/north-devon/" style="background-image:url('/img/guides-croyde-croyde-clifftop-800.webp')"><h3>North Devon</h3><span>Explore stays <span aria-hidden="true">↗</span></span></a>
           <a class="accommodation-region-card" href="/accommodation/south-devon/" style="background-image:url('/guides/bantham/Sunset%20waves.jpeg')"><h3>South Devon</h3><span>Explore stays <span aria-hidden="true">↗</span></span></a>
           <a class="accommodation-region-card" href="/accommodation/cornwall/" style="background-image:url('/img/fistral-beach-surfers-sunset-800.webp')"><h3>Cornwall</h3><span>Explore stays <span aria-hidden="true">↗</span></span></a>
