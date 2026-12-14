@@ -999,8 +999,9 @@
 @media(hover:hover) and (pointer:fine){
  .westward-ho-page :is(.listing-card,.tip-card,.info-card){transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
  .westward-ho-page :is(.listing-card,.tip-card,.info-card):hover{transform:translateY(-3px);border-color:rgba(255,255,255,.46);box-shadow:0 14px 30px rgba(7,28,35,.13)}
- .westward-ho-page :is(.listing-card,.food-drink-card) img{transition:transform .28s ease}
- .westward-ho-page :is(.listing-card,.food-drink-card):hover img{transform:scale(1.025)}
+ .westward-ho-page .school-listing-card:focus-within{transform:translateY(-3px);box-shadow:0 14px 30px rgba(7,28,35,.13)}
+ /* The image and content are one card: move the parent, not its image. */
+ .westward-ho-page .school-listing-card img{transform:none}
  .westward-ho-page :is(.sb-primary-nav a,.beach-guide a,.listing-card a,main a[class*="button"],main a[class*="cta"]){transition:color .16s ease,background-color .16s ease,border-color .16s ease,transform .16s ease}
  .westward-ho-page :is(.sb-primary-nav a,.beach-guide a,.listing-card a,main a[class*="button"],main a[class*="cta"]):hover{filter:brightness(1.08)}
 }
