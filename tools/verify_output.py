@@ -40,6 +40,10 @@ for p in sorted(root.rglob('*')):
         assert 'noindex' in text
         continue
     html_pages.append((p,text))
+    lang = re.search(r'<html\\b[^>]*\\blang="([^"]+)"', text, re.I)
+    assert lang and lang.group(1).lower() == 'en-gb', (p, lang.group(1) if lang else None)
+    page_ids = re.findall(r'\\bid="([^"]+)"', text, re.I)
+    assert len(page_ids) == len(set(page_ids)), p
     for img in re.findall(r'<img\b[^>]*>', text, re.I):
         assert re.search(r'\balt="[^"]*"', img, re.I), (p, img[:160])
     assert 'noindex' not in text.lower() and 'nofollow' not in text.lower(), p
