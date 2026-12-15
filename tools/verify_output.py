@@ -40,6 +40,9 @@ for p in sorted(root.rglob('*')):
         if 'data-netlify' not in attrs: continue
         form = re.search(r'\bname="([^"]+)"',attrs)[1]
         assert 'name="form-name" value="'+form+'"' in body, p
+        if re.search(r'\\b(enquiry|provider-form)\\b', attrs, re.I):
+            assert not re.search(r'>\\s*Your enquiry\\s*<', body, re.I), p
+            assert not re.search(r'<button\\b[^>]*type=["\\\']submit["\\\'][^>]*>\\s*Send enquiry\\s*</button>', body, re.I), p
         forms += 1
 locs = [el.text for el in ElementTree.parse(root/'sitemap.xml').iterfind('.//{*}loc')]
 assert sorted(urls) == sorted(locs) and len(urls)>1200
