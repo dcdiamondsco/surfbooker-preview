@@ -236,12 +236,21 @@ body{background:var(--sb-cream);color:var(--sb-ink)}
             syncPlans();
           }));
           syncPlans();
-          const paymentState = new URLSearchParams(window.location.search).get("payment");
+          const paymentParams = new URLSearchParams(window.location.search);
+          const paymentState = paymentParams.get("payment");
           if (paymentState === "success") {
-            status.textContent = "Payment received. Thanks — your Featured profile is now awaiting Surfbooker review.";
-            track("featured_listing_payment_return");
+            status.textContent = "Checking your payment...";
+            const sessionId = paymentParams.get("session_id") || "";
+            fetch("/.netlify/functions/verify-listing-checkout?session_id=" + encodeURIComponent(sessionId))
+              .then((response) => response.ok ? response.json() : Promise.reject(new Error("Verification failed")))
+              .then((result) => {
+                if (!result.verified) throw new Error("Verification failed");
+                status.textContent = "Payment confirmed. Thanks — your Featured profile is now awaiting Surfbooker review.";
+                track("featured_listing_payment_confirmed");
+              })
+              .catch(() => { status.textContent = "Thanks. We’re checking your Stripe payment before activating your Featured profile."; });
           } else if (paymentState === "cancelled") {
-            status.textContent = "Payment was cancelled. Your details have not been lost; you can try again when ready.";
+            status.textContent = "Payment was cancelled. Your submitted details are still with Surfbooker; you can try checkout again when ready.";
           }
           form.addEventListener("submit", async (event) => {
             event.preventDefault();
