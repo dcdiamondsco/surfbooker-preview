@@ -29,7 +29,10 @@ for p in sorted(root.rglob('*')):
         assert 'noindex' in text
         continue
     assert 'noindex' not in text.lower() and 'nofollow' not in text.lower(), p
-    assert text.count('id="main"') == 1 and 'href="#main"' in text, p
+    assert text.count('id="main"') == 1 and text.count('href="#main"') == 1, p
+    if name.startswith(('guides/','surf-lessons/','surf-hire/','surf-shops/')):
+        assert not re.search(r'class=["\\\'][^"\\\']*\\b(?:dg-nav|dg-jump|dg-hero-intro|dg-hero-actions)\\b', text, re.I), p
+        assert not re.search(r'\\bcompare (?:surf schools|schools|surf shops|surf hire|surf lessons)\\b', text, re.I), p
     url = site+'/'+name.removesuffix('index.html')
     assert url not in urls and text.count('rel="canonical"') == 1, p
     urls.add(url)
