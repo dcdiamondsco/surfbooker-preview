@@ -108,7 +108,7 @@ body{background:var(--sb-cream);color:var(--sb-ink)}
         <h2 id="listing-title">Be there when the trip takes shape.</h2>
         <p class="listing-lead">Surfbooker helps surfers plan the whole trip in one place. Choose a straightforward listing or build a richer Featured profile designed to earn more attention.</p>
         <div class="plan-toolbar">
-          <div><strong>Choose your listing</strong><div class="saving" id="savingText">Pay yearly and save £20.88</div></div>
+          <div><strong>Choose your listing</strong><div class="saving" id="savingText">Pay yearly and save 17%</div></div>
           <div class="billing-toggle" role="group" aria-label="Billing frequency">
             <button type="button" data-billing="monthly" aria-pressed="true">Monthly</button>
             <button type="button" data-billing="yearly" aria-pressed="false">Yearly</button>
@@ -118,7 +118,7 @@ body{background:var(--sb-cream);color:var(--sb-ink)}
           <article class="plan-card" data-plan="standard" tabindex="0" aria-label="Choose Standard listing">
             <span class="plan-tag">Simple &amp; useful</span>
             <h3>Standard listing</h3>
-            <p class="plan-price"><strong>Get listed</strong></p>
+            <p class="plan-price"><strong>Free</strong></p>
             <ul>
               <li>Business name, location and short description</li>
               <li>Your website or booking link</li>
@@ -128,8 +128,8 @@ body{background:var(--sb-cream);color:var(--sb-ink)}
             </ul>
             <button class="plan-action" type="button" data-select="standard"><span>Choose Standard</span><span aria-hidden="true">→</span></button>
           </article>
-          <article class="plan-card featured" data-plan="featured" tabindex="0" aria-label="Choose Featured profile">
-            <span class="plan-tag">Most popular</span>
+          <article class="plan-card featured" data-plan="featured" tabindex="0" aria-label="Register interest in a Featured profile">
+            <span class="plan-tag">Register interest</span>
             <h3>Featured profile</h3>
             <p class="plan-price"><strong id="featuredPrice">£9.99</strong> <span id="featuredTerm">per month</span></p>
             <ul>
@@ -140,7 +140,7 @@ body{background:var(--sb-cream);color:var(--sb-ink)}
               <li>Direct enquiries and booking clicks sent straight to your business</li>
               <li>Stand out from standard listings with Featured styling</li>
             </ul>
-            <button class="plan-action" type="button" data-select="featured"><span>Choose Featured</span><span aria-hidden="true">→</span></button>
+            <button class="plan-action" type="button" data-select="featured"><span>Register interest</span><span aria-hidden="true">→</span></button>
           </article>
         </div>
         <div class="listing-proof" aria-label="Surfbooker listing benefits">
@@ -167,7 +167,7 @@ body{background:var(--sb-cream);color:var(--sb-ink)}
           <input type="hidden" name="billing_frequency" id="billingFrequency" value="monthly">
           <p class="sr-only"><label>Do not fill this out if you're human: <input name="bot-field"></label></p>
           <label><span>Name</span><input type="text" name="name" autocomplete="name" required></label>
-          <label><span>School name</span><input type="text" name="school_name" required></label>
+          <label><span>Business name</span><input type="text" name="school_name" required></label>
           <label><span>Email address</span><input type="email" name="email" autocomplete="email" required></label>
           <label><span>Phone number <small>(optional)</small></span><input type="tel" name="phone" autocomplete="tel"></label>
           <label><span>Website <small>(optional)</small></span><input type="url" name="website" autocomplete="url"></label>
@@ -177,33 +177,11 @@ body{background:var(--sb-cream);color:var(--sb-ink)}
         </form>
       </section>
       
-    <form name="site-activity" hidden data-netlify="true">
-      <input type="hidden" name="form-name" value="site-activity">
-      <input type="text" name="event_type">
-      <input type="text" name="event_target">
-      <input type="text" name="event_detail">
-      <input type="text" name="page_url">
-      <input type="text" name="timestamp">
-    </form>
-  
       <script>
         (() => {
           const form = document.getElementById("school-listing-enquiry-form");
           const status = document.getElementById("school-listing-enquiry-status");
           const encode = (data) => Object.keys(data).map((key) => encodeURIComponent(key) + "=" + encodeURIComponent(data[key])).join("&");
-          const track = (eventType) => {
-            const payload = encode({
-              "form-name": "site-activity",
-              event_type: eventType,
-              event_target: "school-listing-enquiry",
-              event_detail: "",
-              page_url: window.location.pathname,
-              timestamp: new Date().toISOString()
-            });
-            if (navigator.sendBeacon) navigator.sendBeacon("/", new Blob([payload], { type: "application/x-www-form-urlencoded" }));
-            else fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: payload, keepalive: true }).catch(() => {});
-          };
-          track("listing_view");
           const cards = Array.from(document.querySelectorAll(".plan-card"));
           const billingButtons = Array.from(document.querySelectorAll("[data-billing]"));
           const planInput = document.getElementById("listingPlan");
@@ -220,9 +198,9 @@ body{background:var(--sb-cream);color:var(--sb-ink)}
             billingInput.value = billing;
             price.textContent = billing === "yearly" ? "£99" : "£9.99";
             term.textContent = billing === "yearly" ? "per year" : "per month";
-            saving.textContent = billing === "yearly" ? "You save £20.88 versus monthly" : "Pay yearly and save £20.88";
+            saving.textContent = billing === "yearly" ? "You save 17% versus monthly" : "Pay yearly and save 17%";
             note.innerHTML = selectedPlan === "featured"
-              ? "<strong>Featured profile selected — " + (billing === "yearly" ? "£99 per year" : "£9.99 per month") + ".</strong> Tell us about your business below. After you submit your details, you’ll continue to secure Stripe Checkout."
+              ? "<strong>Featured profile selected — " + (billing === "yearly" ? "£99 per year" : "£9.99 per month") + ".</strong> Tell us about your business below. Online payments are paused. Leave your details to register interest without paying."
               : "<strong>Standard listing selected.</strong> Tell us about your business below.";
           };
           const choose = (plan) => {
@@ -241,45 +219,23 @@ body{background:var(--sb-cream);color:var(--sb-ink)}
             syncPlans();
           }));
           syncPlans();
-          const paymentParams = new URLSearchParams(window.location.search);
-          const paymentState = paymentParams.get("payment");
-          if (paymentState === "success") {
-            status.textContent = "Checking your payment...";
-            const sessionId = paymentParams.get("session_id") || "";
-            fetch("/.netlify/functions/verify-listing-checkout?session_id=" + encodeURIComponent(sessionId))
-              .then((response) => response.ok ? response.json() : Promise.reject(new Error("Verification failed")))
-              .then((result) => {
-                if (!result.verified) throw new Error("Verification failed");
-                status.textContent = "Payment confirmed. Thanks — your Featured profile is now awaiting Surfbooker review.";
-                track("featured_listing_payment_confirmed");
-              })
-              .catch(() => { status.textContent = "Thanks. We’re checking your Stripe payment before activating your Featured profile."; });
-          } else if (paymentState === "cancelled") {
-            status.textContent = "Payment was cancelled. Your submitted details are still with Surfbooker; you can try checkout again when ready.";
-          }
           form.addEventListener("submit", async (event) => {
             event.preventDefault();
             const submitButton = form.querySelector('button[type="submit"]');
             submitButton.disabled = true;
-            status.textContent = selectedPlan === "featured" ? "Saving your details and opening secure checkout..." : "Sending your listing...";
+            status.textContent = selectedPlan === "featured" ? "Registering your interest..." : "Sending your listing...";
             const data = Object.fromEntries(new FormData(form).entries());
             try {
               const response = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: encode(data) });
               if (!response.ok) throw new Error("Submission failed");
-              track(selectedPlan === "featured" ? "featured_listing_started" : "standard_listing_enquiry");
-              if (selectedPlan === "featured") {
-                const checkout = await fetch("/.netlify/functions/create-listing-checkout", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({ billing, email: data.email, businessName: data.school_name })
-                });
-                const checkoutData = await checkout.json().catch(() => ({}));
-                if (!checkout.ok || !checkoutData.url) throw new Error(checkoutData.error || "Checkout could not be started");
-                window.location.assign(checkoutData.url);
-                return;
-              }
-              status.textContent = "Thanks. Your Standard listing has been received for review.";
+              status.textContent = selectedPlan === "featured"
+                ? "Thanks. We’ve received your interest in a Featured profile. No payment was taken."
+                : "Thanks. Your free listing has been received for review.";
+              selectedPlan = "standard";
+              billing = "monthly";
               form.reset();
+              billingButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.billing === billing)));
+              syncPlans();
             } catch (error) {
               status.textContent = error?.message || "Your listing could not be sent just now. Please try again or email hello@surfbooker.com.";
             } finally {
