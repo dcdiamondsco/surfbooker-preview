@@ -826,11 +826,11 @@
       height:clamp(500px, 68svh, 700px) !important; min-height:0 !important;
       background:#122e35; justify-content:space-between;
     }
-    .home-hero-photo {position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; object-position:50% 64%;}
+    .home-hero-photo {position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; object-position:50% 72%;}
     .home-hero::before {content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,rgba(4,20,27,.53) 0%,rgba(4,20,27,.05) 40%,rgba(4,20,27,.05) 56%,rgba(4,20,27,.72) 100%);}
     body .home-header {padding:20px 16px 0;}
     body .home-logo img {width:clamp(150px,20vw,270px); height:auto; filter:drop-shadow(0 4px 14px rgba(0,0,0,.64));}
-    body .home-hero .hero-content {position:absolute; inset:36% 0 auto; padding:0;}
+    body .home-hero .hero-content {position:absolute; inset:28% 0 auto; padding:0;}
     body .home-hero h1 {font-size:clamp(2rem,4.15vw,3.1rem) !important; color:#0b2531; text-shadow:0 1px 10px rgba(255,255,255,.18); max-width:100% !important; white-space:nowrap; overflow-wrap:normal;}
     .home-hero .home-list-business {position:absolute;z-index:2;inset:auto clamp(16px,3vw,56px) 8px auto;min-height:44px;display:inline-flex;align-items:center;color:var(--sb-logo-cyan,#40c1c8) !important;text-decoration:none;font:400 var(--sb-body-size,1.0625rem)/1.7 "Space Grotesk",sans-serif}
     .home-hero .home-list-business:hover {text-decoration:underline;text-underline-offset:3px}
@@ -840,7 +840,7 @@
     .finder-grid .finder-card .finder-location {margin:0 0 8px;}
     .finder-grid .finder-card > a {margin-top:6px;}
     .finder-grid .finder-card > p:not(.finder-location) {margin:0 0 8px;}
-    @media(max-width:700px) {
+    @media(min-width:701px) { body .home-hero {height:clamp(610px,78svh,790px) !important;} .home-hero-photo {object-position:50% 72%;} body .home-header {padding-top:8px;} body .home-hero .hero-content {top:27%;} } @media(max-width:700px) {
       body .home-hero {height:clamp(430px, 65svh, 540px) !important;}
       .home-hero-photo {object-position:55% 63%;}
       body .home-logo img {width:clamp(120px,37vw,190px);}
