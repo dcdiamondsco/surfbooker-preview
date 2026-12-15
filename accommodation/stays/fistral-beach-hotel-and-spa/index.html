@@ -333,9 +333,6 @@ body.rwts-property-page .sb-site-footer{margin-top:0!important;padding-top:14px!
         <div class="rwts-title-row"><h1>Fistral Beach Hotel &amp; Spa</h1></div>
         <p class="section-label property-hero-address">Esplanade Road, Newquay, Cornwall</p>
       </div>
-      <div class="rwts-hero-nav">
-      <div class="rwts-top-actions"><div class="rwts-top-dates"><label class="rwts-top-field"><span>Check-in</span><input class="rwts-top-date" type="date" id="rwts-top-checkin"></label><label class="rwts-top-field"><span>Check-out</span><input class="rwts-top-date" type="date" id="rwts-top-checkout"></label></div><a class="rwts-avail-btn" id="rwts-top-go" href="#enquiry">Enquire about dates</a></div>
-      </div>
       <p class="property-official-link"><a href="https://fistralbeachhotel.co.uk/" target="_blank" rel="noopener sponsored">Visit the official Fistral Beach Hotel website<span aria-hidden="true"> &#8599;</span></a></p>
     </section>
 
@@ -456,22 +453,11 @@ body.rwts-property-page .sb-site-footer{margin-top:0!important;padding-top:14px!
     (() => {
       const form = document.getElementById("property-enquiry-fistral-beach-hotel-and-spa");
       const status = document.getElementById("property-enquiry-fistral-beach-hotel-and-spa-status");
-      const ci = document.getElementById("rwts-top-checkin");
-      const co = document.getElementById("rwts-top-checkout");
       const isPreview = location.hostname === "preview.surfbooker.com" || location.hostname.endsWith(".github.io");
       if (isPreview) form.querySelector(".preview-enquiry-note").hidden = false;
-      const sync = () => {
-        form.elements.checkin.value = ci.value;
-        form.elements.checkout.value = co.value;
-      };
-      ci.addEventListener("change", sync);
-      co.addEventListener("change", sync);
-      document.getElementById("rwts-top-go").addEventListener("click", sync);
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
         if (isPreview) { status.textContent = "Preview only — no enquiry has been sent."; return; }
-        sync();
-        if (ci.value && co.value && co.value <= ci.value) { status.textContent = "Check-out must be after check-in."; return; }
         status.textContent = "Sending your enquiry...";
         try {
           const response = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(form)).toString() });
