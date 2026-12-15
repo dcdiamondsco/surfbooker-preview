@@ -840,10 +840,58 @@
       body .home-hero h1 {font-size:clamp(2.9rem,10.6vw,4.6rem) !important;}
       body .home-hero .hero-content {top:35%;}
     }
+
+    /* Homepage trial of the accommodation design rules. */
+    body.home-page #plan-title {
+      color: var(--ink);
+      font: 400 clamp(1.5rem,3vw,2.1rem)/1.08 "Instrument Serif",serif;
+      letter-spacing: -.01em;
+    }
+    body.home-page #region-explorer .section-title,
+    body.home-page #surf-map-section .toolbar-copy h2 {
+      color: var(--sb-editorial-teal,#0a5666);
+      font: 700 .95rem/1.35 "Space Grotesk",sans-serif;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    body.home-page .section-copy + .section-copy { margin-top: .65rem; }
+    body.home-page .section-copy a[href] {
+      color: #06788a;
+      font-weight: 400;
+      text-decoration: none;
+    }
+    body.home-page :is(.section-copy a[href],a.image-card,.popup-link):focus-visible {
+      outline: 2px solid #0a2e42;
+      outline-offset: 3px;
+    }
+    body.home-page :is(.category-grid,.region-strip) .image-card { align-items: flex-start; }
+    body.home-page :is(.category-grid,.region-strip) .image-card::before {
+      background: linear-gradient(to bottom,rgba(5,22,29,.83),rgba(5,22,29,.4) 35%,rgba(5,22,29,.03) 70%);
+    }
+    body.home-page :is(.category-grid,.region-strip) .image-card h3 {
+      color: white;
+      font: 700 1rem/1.25 "Space Grotesk",sans-serif;
+      margin: 0;
+      text-shadow: 0 1px 4px rgba(0,0,0,.65);
+      overflow-wrap: break-word;
+    }
+    body.home-page #surf-map a.popup-link {
+      background: var(--sb-logo-cyan,#40c1c8);
+      color: #0a2e42 !important;
+    }
+    body.home-page .sb-site-footer a[href] {
+      color: var(--sb-logo-cyan,#40c1c8) !important;
+      font-weight: 400;
+      text-decoration: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body.home-page a.image-card { transition: none; }
+      body.home-page a.image-card:hover { transform: none; }
+    }
   </style>
 </head>
 
-<body>
+<body class="home-page">
 
   <!-- HERO -->
   <section class="home-hero" aria-labelledby="home-title">
@@ -866,12 +914,12 @@
       <p class="section-copy">For a weekend in Newquay, start with <a href="/surf-lessons/fistral/">surf lessons at Fistral Beach</a>. For a longer family break, compare the beach guides for <a href="/guides/north-devon/">North Devon</a> and <a href="/guides/wales/pembrokeshire/">Pembrokeshire</a>.</p>
     </div>
     <div class="category-grid">
-      <a class="image-card category-card category-lessons" href="/surf-lessons/"><div class="image-card-content"><h3>Lessons</h3><p>Find instruction by coast and beach.</p></div></a>
-      <a class="image-card category-card category-hire" href="/surf-hire/"><div class="image-card-content"><h3>Surfboard Hire</h3><p>Compare board and wetsuit hire.</p></div></a>
-      <a class="image-card category-card category-guides" href="/guides/"><div class="image-card-content"><h3>Beach Guides</h3><p>Understand access, conditions and suitability.</p></div></a>
-      <a class="image-card category-card category-accommodation" href="/accommodation/"><div class="image-card-content"><h3>Accommodation</h3><p>Choose a practical coastal base.</p></div></a>
-      <a class="image-card category-card category-food" href="/food-and-drink/"><div class="image-card-content"><h3>Food and Drink</h3><p>Plan coffee, lunch and evenings.</p></div></a>
-      <article class="image-card category-card category-things inactive-card" aria-label="Things to do"><div class="image-card-content"><h3>Things to Do</h3><p>More coastal ideas are being added.</p></div></article>
+      <a class="image-card category-card category-lessons" href="/surf-lessons/"><div class="image-card-content"><h3>Lessons</h3></div></a>
+      <a class="image-card category-card category-hire" href="/surf-hire/"><div class="image-card-content"><h3>Surfboard Hire</h3></div></a>
+      <a class="image-card category-card category-guides" href="/guides/"><div class="image-card-content"><h3>Beach Guides</h3></div></a>
+      <a class="image-card category-card category-accommodation" href="/accommodation/"><div class="image-card-content"><h3>Accommodation</h3></div></a>
+      <a class="image-card category-card category-food" href="/food-and-drink/"><div class="image-card-content"><h3>Food and Drink</h3></div></a>
+      <article class="image-card category-card category-things inactive-card" aria-label="Things to do"><div class="image-card-content"><h3>Things to Do</h3></div></article>
     </div>
   </section>
   <!-- REGIONS -->
@@ -1128,7 +1176,7 @@
     surfSpots.filter(spot => spot.url).forEach(spot => {
       const marker = L.marker([spot.lat, spot.lng], { icon: markerIcon }).addTo(map);
       const destinationAction = spot.url
-        ? `<a class="popup-link" href="${escapeMapText(spot.url)}">View destination &#8594;</a>`
+        ? `<a class="popup-link" href="${escapeMapText(spot.url)}">View destination</a>`
         : `<span class="popup-coming-soon">Destination page coming soon</span>`;
       marker.bindPopup(`
         <div class="surf-popup">
