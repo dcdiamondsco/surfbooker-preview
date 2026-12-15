@@ -3,8 +3,9 @@ from hashlib import sha256
 from pathlib import Path
 from xml.etree import ElementTree
 import re, json
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote
 from html import unescape
+from release_validation import local_target, page_references, unlabelled_form_controls
 root = Path('dist')
 site = 'https://surfbooker.com'
 blocked = re.compile('newdawn|esplanadehotel|fistralbeachhotel|previewsurfbooker|boringdonhall|budockvean')
@@ -12,14 +13,6 @@ def verify(text, path):
     normalized = re.sub('[^a-z]', '', unquote(unescape(text)).lower())
     if blocked.search(normalized):
         raise ValueError(path)
-def local_target(href):
-    u = urlsplit(unescape(href))
-    if u.scheme and u.scheme not in ('http','https'): return None
-    if u.netloc and u.netloc not in ('surfbooker.com','www.surfbooker.com'): return None
-    path = unquote(u.path).lstrip('/')
-    target = root / path
-    if not target.suffix: target = target / 'index.html'
-    return target, unquote(u.fragment)
 urls = set()
 titles = {}
 descriptions = {}
@@ -94,28 +87,31 @@ for p in sorted(root.rglob('*')):
         if re.search(r'\b(enquiry|provider-form)\b', attrs, re.I):
             assert not re.search(r'>\s*Your enquiry\s*<', body, re.I), p
             assert not re.search(r'<button\b[^>]*type="submit"[^>]*>\s*Send enquiry\s*</button>', body, re.I), p
-        for control in re.findall(r'<(?:input|textarea|select)\b[^>]*>', body, re.I):
-            if re.search(r'\btype="(?:hidden|submit|button|reset)"', control, re.I): continue
-            if re.search(r'\btype="checkbox"', control, re.I): continue
-            cid = re.search(r'\bid="([^"]+)"', control, re.I)
-            named = re.search(r'\b(?:aria-label|aria-labelledby)="[^"]+"', control, re.I)
-            labelled = bool(cid and re.search(r'<label\b[^>]*\bfor="'+re.escape(cid.group(1))+r'"', body, re.I))
-            assert labelled or named, (p, control[:180])
+        # Only the intentionally hidden analytics collector has no human labels.
+        hidden_analytics = form == 'site-activity' and re.search(r'(?:^|\s)hidden(?:\s|=|$)', attrs, re.I)
+        if not hidden_analytics:
+            unlabelled = unlabelled_form_controls(body)
+            assert not unlabelled, (p, unlabelled[:6])
         forms += 1
-for p,text in html_pages:
-    for asset in re.findall(r'<(?:img|script|source)\b[^>]*\bsrc="([^"]+)"', text, re.I):
-        target = local_target(asset)
+references = {p: page_references(text) for p,text in html_pages}
+for p, page in references.items():
+    for asset in page.assets:
+        target = local_target(root, site, p, asset)
         if target is not None:
             dest, _ = target
-            assert dest.exists(), (p, asset)
-    for href in re.findall(r'<a\b[^>]*\bhref="([^"]+)"', text, re.I):
-        target = local_target(href)
-        if target is None: continue
+            assert dest.is_file(), (p, asset)
+    for href in page.links:
+        target = local_target(root, site, p, href)
+        if target is None:
+            continue
         dest, fragment = target
-        assert dest.exists(), (p, href)
+        assert dest.is_file(), (p, href)
         if fragment and dest.suffix == '.html':
-            dest_text = dest.read_text()
-            assert re.search(r'\bid="'+re.escape(fragment)+r'"', dest_text, re.I), (p, href)
+            if dest not in references:
+                target_ids = page_references(dest.read_text()).ids
+            else:
+                target_ids = references[dest].ids
+            assert fragment in target_ids, (p, href)
 locs = [el.text for el in ElementTree.parse(root/'sitemap.xml').iterfind('.//{*}loc')]
 assert sorted(urls) == sorted(locs) and len(urls)>1200
 assert not (root/'CNAME').exists()

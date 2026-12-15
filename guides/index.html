@@ -45,7 +45,7 @@
     .card.active::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,42,51,.18),rgba(15,42,51,.68));z-index:0}
     .card.active > *{position:relative;z-index:1}
     .card.inactive{background:linear-gradient(180deg,#f1f4f2 0%,#e9eeeb 100%);color:#4f6166}
-    .card h3{margin:16px 0 8px;font-family:"Instrument Serif",serif;font-size:34px;font-weight:400;line-height:1}
+    .card :is(h2,h3){margin:16px 0 8px;font-family:"Instrument Serif",serif;font-size:34px;font-weight:400;line-height:1}
     .card.active h3{color:#fff}
     .card p{margin:0;color:rgba(255,255,255,.92);font-size:15px;line-height:1.55}
     .soon{position:absolute;top:16px;right:16px;padding:7px 10px;border-radius:4px;background:rgba(15,42,51,.10);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
@@ -57,7 +57,7 @@
       .hero-copy{padding-top:40px}
       .grid{grid-template-columns:1fr}
       .card{min-height:210px}
-      .card h3{font-size:30px}
+      .card :is(h2,h3){font-size:30px}
     }
   </style>
   <link rel="stylesheet" href="/site-navigation.css">
@@ -109,25 +109,25 @@
       <div class="shell">
         <div class="grid">
           <a class="card active" href="/guides/devon/" style="background-image:url('/img/guides-croyde-croyde-clifftop-800.webp');background-size:cover;background-position:center;">
-            <div><h3>Devon</h3><p>Explore North and South Devon from one county-wide guide.</p></div>
+            <div><h2>Devon</h2><p>Explore North and South Devon from one county-wide guide.</p></div>
           </a>
           <a class="card active" href="/guides/cornwall/" style="background-image:url('/img/fistral-beach-surfers-sunset-800.webp');background-size:cover;background-position:center;">
-            <div><h3>Cornwall</h3><p>Practical surf and beach guides from Bude to Praa Sands.</p></div>
+            <div><h2>Cornwall</h2><p>Practical surf and beach guides from Bude to Praa Sands.</p></div>
           </a>
           <a class="card active" href="/guides/wales/" style="background-image:url('/images/commons/rhossili/152207093.webp');background-size:cover;background-position:center;">
-            <div><h3>Wales</h3><p>Guides across Gower, Pembrokeshire, Porthcawl, Anglesey and the Llŷn Peninsula.</p></div>
+            <div><h2>Wales</h2><p>Guides across Gower, Pembrokeshire, Porthcawl, Anglesey and the Llŷn Peninsula.</p></div>
           </a>
           <a class="card active" href="/guides/scotland/" style="background-image:url('/images/commons/generic-beach/175528842.webp');background-size:cover;background-position:center;">
-            <div><h3>Scotland</h3><p>Cold-water surf guides across the north coast, east coast, Kintyre and the islands.</p></div>
+            <div><h2>Scotland</h2><p>Cold-water surf guides across the north coast, east coast, Kintyre and the islands.</p></div>
           </a>
           <a class="card active" href="/guides/northeast-england-yorkshire/" style="background-image:url('/images/commons/generic-beach/176051053.webp');background-size:cover;background-position:center;">
-            <div><h3>Northeast England &amp; Yorkshire</h3><p>North Sea destinations from Northumberland and Tynemouth to Scarborough and Whitby.</p></div>
+            <div><h2>Northeast England &amp; Yorkshire</h2><p>North Sea destinations from Northumberland and Tynemouth to Scarborough and Whitby.</p></div>
           </a>
           <a class="card active" href="/guides/northern-ireland/" style="background-image:url('/images/commons/whiterocks/158386074.webp');background-size:cover;background-position:center;">
-            <div><h3>Northern Ireland</h3><p>Causeway Coast destinations from Benone and Portrush to White Park Bay.</p></div>
+            <div><h2>Northern Ireland</h2><p>Causeway Coast destinations from Benone and Portrush to White Park Bay.</p></div>
           </a>
           <a class="card active" href="/guides/southern-england/" style="background-image:url('/images/commons/generic-beach/176537820.webp');background-size:cover;background-position:center;">
-            <div><h3>Southern England &amp; Isle of Wight</h3><p>Dorset, Sussex, Kent and island surf destinations.</p></div>
+            <div><h2>Southern England &amp; Isle of Wight</h2><p>Dorset, Sussex, Kent and island surf destinations.</p></div>
           </a>
         </div>
       </div>
