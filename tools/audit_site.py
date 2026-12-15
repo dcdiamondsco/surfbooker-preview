@@ -119,6 +119,14 @@ def run(root, output, production):
             dest = resolve(url, target_href) if target_href else None
             if not dest or not (root / dest).exists(): flags.append("redirect_target_missing")
         if p.missing_alt: flags.append("missing_img_alt")
+        # Editorial trust: accommodation pages marked review-pending must not
+        # present themselves as Surfbooker reviews in search-facing metadata.
+        # Food/drink editorial reviews are assessed separately because a venue
+        # can be genuinely visited without an accommodation stay.
+        if rel.startswith("accommodation/stays/") and re.search(r'\\bReview pending\\b', text, re.I):
+            search_copy = " ".join([p.title, p.meta.get("description",""), p.meta.get("og:title",""), p.meta.get("og:description",""), p.meta.get("twitter:title",""), p.meta.get("twitter:description","")])
+            if re.search(r'\\b(?:our review|reviewed by Surfbooker|Surfbooker review|reviews?\\b)', search_copy, re.I):
+                flags.append("review_claim_conflicts_with_pending_status")
         if re.search(r'<form\\b[^>]*(?:data-netlify|class=["\\\'][^"\\\']*(?:enquiry|provider-form))[^>]*>[\\s\\S]*?</form>', text, re.I):
             if re.search(r'>\\s*Your enquiry\\s*<', text, re.I): flags.append("legacy_enquiry_label")
             if re.search(r'<button\\b[^>]*type=["\\\']submit["\\\'][^>]*>\\s*Send enquiry\\s*</button>', text, re.I): flags.append("legacy_submit_label")
