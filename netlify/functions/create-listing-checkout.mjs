@@ -12,6 +12,11 @@ const ALLOWED_ORIGINS = new Set([
 export async function handler(event) {
   if (event.httpMethod !== "POST") return json(405, { error: "Method not allowed" });
 
+  // The public listing launch is enquiry-only. Setting a key alone must not enable checkout.
+  if (process.env.SURFBOOKER_STRIPE_CHECKOUT_ENABLED !== "true") {
+    return json(503, { error: "Online payments are paused." });
+  }
+
   const secret = process.env.STRIPE_SECRET_KEY || "";
   if (!secret.startsWith("sk_")) {
     return json(503, { error: "Stripe checkout is not configured yet." });
