@@ -30,7 +30,7 @@ for p in sorted(root.rglob('*')):
     if not p.is_file(): continue
     name = p.relative_to(root).as_posix()
     verify(name,p)
-    digest.update(name.encode()+b'\\0'+sha256(p.read_bytes()).digest())
+    digest.update(name.encode()+b'\0'+sha256(p.read_bytes()).digest())
     count += 1
     if p.suffix not in ('.js','.css','.xml','.html','.txt',''): continue
     text = p.read_text()
@@ -41,21 +41,21 @@ for p in sorted(root.rglob('*')):
         continue
     html_pages.append((p,text))
     assert 'noindex' not in text.lower() and 'nofollow' not in text.lower(), p
-    desc_match = re.search(r'<meta\\s+name=["\\\']description["\\\']\\s+content=["\\\']([^"\\\']*)', text, re.I)
+    desc_match = re.search(r'<meta\s+name=["\\']description["\\']\s+content=["\\']([^"\\']*)', text, re.I)
     assert desc_match and desc_match.group(1).strip(), p
-    assert not re.search(r'\\b(?:and|with|including|or|the|to|for|its|a|an|across|from|near|beside|between|into|over|under|around|about|at|by|in|on|of)\\.$', desc_match.group(1), re.I), p
-    if name.startswith('accommodation/stays/') and re.search(r'\\bReview pending\\b', text, re.I):
+    assert not re.search(r'\b(?:and|with|including|or|the|to|for|its|a|an|across|from|near|beside|between|into|over|under|around|about|at|by|in|on|of)\.$', desc_match.group(1), re.I), p
+    if name.startswith('accommodation/stays/') and re.search(r'\bReview pending\b', text, re.I):
         head = text.split('</head>',1)[0]
-        assert not re.search(r'\\b(?:our review|reviewed by Surfbooker|Surfbooker review|reviews?\\b)', head, re.I), p
+        assert not re.search(r'\b(?:our review|reviewed by Surfbooker|Surfbooker review|reviews?\b)', head, re.I), p
     assert text.count('id="main"') == 1 and text.count('href="#main"') == 1, p
     if name.startswith(('guides/','surf-lessons/','surf-hire/','surf-shops/')):
-        assert not re.search(r'class=["\\\'][^"\\\']*\\b(?:dg-nav|dg-jump|dg-hero-intro|dg-hero-actions)\\b', text, re.I), p
-        assert not re.search(r'\\bcompare (?:surf schools|schools|surf shops|surf hire|surf lessons)\\b', text, re.I), p
+        assert not re.search(r'class=["\\'][^"\\']*\b(?:dg-nav|dg-jump|dg-hero-intro|dg-hero-actions)\b', text, re.I), p
+        assert not re.search(r'\bcompare (?:surf schools|schools|surf shops|surf hire|surf lessons)\b', text, re.I), p
     url = site+'/'+name.removesuffix('index.html')
     assert url not in urls and text.count('rel="canonical"') == 1, p
-    canonical = re.search(r'<link\\s+rel=["\\\']canonical["\\\']\\s+href=["\\\']([^"\\\']+)', text, re.I)
+    canonical = re.search(r'<link\s+rel=["\\']canonical["\\']\s+href=["\\']([^"\\']+)', text, re.I)
     assert canonical and canonical.group(1) == url, p
-    assert len(re.findall(r'<h1\\b', text, re.I)) == 1, p
+    assert len(re.findall(r'<h1\b', text, re.I)) == 1, p
     title_match = re.search(r'<title>(.*?)</title>', text, re.I|re.S)
     assert title_match and title_match.group(1).strip(), p
     title_key = unescape(title_match.group(1)).strip().casefold()
@@ -65,25 +65,25 @@ for p in sorted(root.rglob('*')):
     titles[title_key] = p
     descriptions[desc_key] = p
     urls.add(url)
-    for attrs,body in re.findall(r'<form\\b([^>]*)>(.*?)</form>',text,re.S|re.I):
+    for attrs,body in re.findall(r'<form\b([^>]*)>(.*?)</form>',text,re.S|re.I):
         if 'data-netlify' not in attrs: continue
-        form_match = re.search(r'\\bname="([^"]+)"',attrs)
+        form_match = re.search(r'\bname="([^"]+)"',attrs)
         assert form_match, p
         form = form_match[1]
         assert 'name="form-name" value="'+form+'"' in body, p
-        if re.search(r'\\b(enquiry|provider-form)\\b', attrs, re.I):
-            assert not re.search(r'>\\s*Your enquiry\\s*<', body, re.I), p
-            assert not re.search(r'<button\\b[^>]*type=["\\\']submit["\\\'][^>]*>\\s*Send enquiry\\s*</button>', body, re.I), p
+        if re.search(r'\b(enquiry|provider-form)\b', attrs, re.I):
+            assert not re.search(r'>\s*Your enquiry\s*<', body, re.I), p
+            assert not re.search(r'<button\b[^>]*type=["\\']submit["\\'][^>]*>\s*Send enquiry\s*</button>', body, re.I), p
         forms += 1
 for p,text in html_pages:
-    for href in re.findall(r'<a\\b[^>]*\\bhref=["\\\']([^"\\\']+)["\\\']', text, re.I):
+    for href in re.findall(r'<a\b[^>]*\bhref=["\\']([^"\\']+)["\\']', text, re.I):
         target = local_target(href)
         if target is None: continue
         dest, fragment = target
         assert dest.exists(), (p, href)
         if fragment and dest.suffix == '.html':
             dest_text = dest.read_text()
-            assert re.search(r'\\bid=["\\\']'+re.escape(fragment)+r'["\\\']', dest_text, re.I), (p, href)
+            assert re.search(r'\bid=["\\']'+re.escape(fragment)+r'["\\']', dest_text, re.I), (p, href)
 locs = [el.text for el in ElementTree.parse(root/'sitemap.xml').iterfind('.//{*}loc')]
 assert sorted(urls) == sorted(locs) and len(urls)>1200
 assert not (root/'CNAME').exists()
