@@ -55,7 +55,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* AT A GLANCE */
 .dg-glance-wrap { margin-top: -54px; position: relative; z-index: 3; }
-.dg-glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); background: #fff; border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; margin: 0; }
+.dg-glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); background: #fff; border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; margin: 0; }
 .dg-glance div { padding: 18px 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .dg-glance dt { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; margin-bottom: 6px; }
 .dg-glance dd { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.35; }
@@ -81,7 +81,7 @@ img { display: block; max-width: 100%; height: auto; }
 .prose p { margin: 0 0 1em; }
 .prose strong { color: var(--ink); }
 .intro-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 34px; align-items: start; }
-.note-card { background: #fff; border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); }
+.note-card { background: #fff; border-radius: 14px; padding: 26px; box-shadow: var(--shadow); }
 .note-card h3 { margin: 0 0 12px; font-size: 20px; }
 .note-card p, .note-card li { color: var(--muted); line-height: 1.6; }
 .note-card ul { padding-left: 18px; margin: 0; }
