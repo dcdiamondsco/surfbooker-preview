@@ -518,13 +518,15 @@ body :is(.section-head, .section-heading) > p {
 /* In-text links. Navigation, buttons, tiles and dark hero treatments stay separate. */
 :root {
   --sb-editorial-teal: #0a5666;
+  --sb-logo-cyan: #40c1c8;
+  --sb-link-cyan: #06788a;
 }
 main :is(p, li, dd) a[href]:where(:not([class]):not([role]):not(:has(img, picture, svg)), .text-link, .inline-link):not(:where(
   nav, header, footer, form, .breadcrumbs, .dg-crumbs, .dg-jump, .hero, .photo-hero, .dg-hero, .school-hero, .food-hero,
   .area-hero, .lesson-hero, .hire-hero, .home-hero, .accommodation-hero, .property-hero, .destination-hero,
   .accommodation-cta, .dg-cta, .site-footer, .sb-site-footer, [data-theme="dark"]
 ) *) {
-  color: var(--sb-editorial-teal);
+  color: var(--sb-link-cyan);
   font-weight: 700;
   text-decoration: underline;
   text-decoration-thickness: .065em;
