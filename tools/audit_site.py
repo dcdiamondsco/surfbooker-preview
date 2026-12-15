@@ -103,7 +103,7 @@ def run(root, output, production):
             elif titles[p.title.casefold()]>1: flags.append("duplicate_title")
             if not d: flags.append("missing_description")
             elif descriptions[d.casefold()]>1: flags.append("duplicate_description")
-            if re.search(r"\b(?:and|with|including|or|the|to|for|its|a|an)\.$",d,re.I): flags.append("possibly_truncated_description")
+            if re.search(r"\b(?:and|with|including|or|the|to|for|its|a|an|across|from|near|beside|between|into|over|under|around|about|at|by|in|on|of)\.$",d,re.I): flags.append("possibly_truncated_description")
             if p.h1!=1: flags.append("h1_count")
             if not p.canonical: flags.append("missing_canonical")
             elif p.canonical!=url: flags.append("canonical_differs_from_path_review")
