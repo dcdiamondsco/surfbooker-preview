@@ -67,11 +67,11 @@ for p in sorted(root.rglob('*')):
     titles[title_key] = p
     descriptions[desc_key] = p
     urls.add(url)
-    for raw_schema in re.findall(r'<script\\b[^>]*type="application/ld\\+json"[^>]*>(.*?)</script>', text, re.I|re.S):
+    for raw_schema in re.findall(r'<script\b[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', text, re.I|re.S):
         schema = json.loads(raw_schema)
         schema_text = json.dumps(schema, ensure_ascii=False)
         verify(schema_text, p)
-        for schema_url in re.findall(r'https://surfbooker\\.com/[^"\\s<>]*', schema_text):
+        for schema_url in re.findall(r'https://surfbooker\.com/[^"\s<>]*', schema_text):
             assert 'preview.surfbooker.com' not in schema_url.lower(), (p, schema_url)
     for attrs,body in re.findall(r'<form\b([^>]*)>(.*?)</form>',text,re.S|re.I):
         if 'data-netlify' not in attrs: continue
