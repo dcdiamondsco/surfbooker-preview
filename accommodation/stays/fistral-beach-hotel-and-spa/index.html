@@ -35,7 +35,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Fistral Beach Hotel and Spa adults only?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The hotel is adults only (18+) and is not suitable for children."}}, {"@type": "Question", "name": "How far is it from Fistral Beach?", "acceptedAnswer": {"@type": "Answer", "text": "The hotel overlooks South Fistral, a short walk from the beach."}}, {"@type": "Question", "name": "What spa facilities are there?", "acceptedAnswer": {"@type": "Answer", "text": "Hotel stays include access to the indoor pool, sauna, steam room, hot tub and fitness suite. Treatments are separate."}}, {"@type": "Question", "name": "Can I bring my dog?", "acceptedAnswer": {"@type": "Answer", "text": "A limited number of rooms allow one dog per room, with a nightly fee. Dog-friendly stays must be arranged directly with the hotel in advance."}}]}</script>
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/accommodation.css">
-  <link rel="stylesheet" href="/site-navigation.css?v=form-title-20261215">
+  <link rel="stylesheet" href="/site-navigation.css?v=cyan-footer-20261215">
   <style>
     .rwts-property-page .property-page-content{max-width:1080px;margin-inline:auto}
     .rwts-property-page .accommodation-section{margin-block:clamp(2rem,5vw,3.5rem)}
@@ -324,7 +324,7 @@ body.rwts-property-page .sb-site-footer{margin-top:0!important;padding-top:14px!
 <style>
 body.rwts-property-page #enquiry .provider-form button[type="submit"]{background:var(--sb-logo-cyan,#40c1c8)!important;color:#0a2e42!important}
 body.rwts-property-page #enquiry .provider-form button[type="submit"]:hover{background:#65d2d8!important}
-body.rwts-property-page .sb-site-footer a[href]{color:var(--sb-link-cyan,#06788a)!important}
+body.rwts-property-page .sb-site-footer a[href]{color:var(--sb-logo-cyan,#40c1c8)!important;-webkit-text-stroke:.8px #0a2e42;paint-order:stroke fill;text-shadow:0 1px 1px rgb(10 46 66 / .55)}
 </style>
 <style>
 body.rwts-property-page .accommodation-section :is(.fh-photo,.ep-card,.faq-item) h3{color:var(--sb-editorial-teal,#0a5666)!important}
@@ -354,7 +354,7 @@ body.rwts-property-page .accommodation-section :is(.fh-photo,.ep-card,.faq-item)
         <div class="rwts-title-row"><h1>Fistral Beach Hotel &amp; Spa</h1></div>
         <p class="section-label property-hero-address">Esplanade Road, Newquay, Cornwall</p>
       </div>
-      <p class="property-official-link"><a href="https://fistralbeachhotel.co.uk/" target="_blank" rel="noopener sponsored">Visit the official Fistral Beach Hotel website<span aria-hidden="true"> &#8599;</span></a></p>
+      <p class="property-official-link"><a href="https://fistralbeachhotel.co.uk/" target="_blank" rel="noopener sponsored">Visit the official Fistral Beach Hotel website</a></p>
     </section>
 
     <div class="accommodation-content">
@@ -443,7 +443,7 @@ body.rwts-property-page .accommodation-section :is(.fh-photo,.ep-card,.faq-item)
             <label class="form-wide"><span>Phone number <small>(optional)</small></span><input type="tel" name="phone" autocomplete="tel"></label>
             <label class="form-wide"><span>Message</span><textarea name="message" rows="6" required></textarea></label>
             <label class="consent-row form-wide"><input type="checkbox" name="consent" value="yes" required><span>I agree that Surfbooker may use these details to handle this property enquiry and contact me. Read our <a href="/privacy/">privacy information</a>.</span></label>
-            <div class="form-wide form-submit-row"><button type="submit">Submit</button><p class="preview-enquiry-note" hidden>This is a preview page. Enquiries are not sent from the preview.</p><p class="form-status" id="property-enquiry-fistral-beach-hotel-and-spa-status" aria-live="polite"></p></div>
+            <div class="form-wide form-submit-row"><button type="submit">Submit</button><p class="form-status" id="property-enquiry-fistral-beach-hotel-and-spa-status" aria-live="polite"></p></div>
           </form>
         </section>
 
@@ -475,7 +475,6 @@ body.rwts-property-page .accommodation-section :is(.fh-photo,.ep-card,.faq-item)
       const form = document.getElementById("property-enquiry-fistral-beach-hotel-and-spa");
       const status = document.getElementById("property-enquiry-fistral-beach-hotel-and-spa-status");
       const isPreview = location.hostname === "preview.surfbooker.com" || location.hostname.endsWith(".github.io");
-      if (isPreview) form.querySelector(".preview-enquiry-note").hidden = false;
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
         if (isPreview) { status.textContent = "Preview only - no enquiry has been sent."; return; }
