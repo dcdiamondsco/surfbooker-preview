@@ -42,6 +42,14 @@ with sync_playwright() as pw:
               if(document.documentElement.scrollWidth>innerWidth+1) result.push('overflow');
               if(!getComputedStyle(h).fontFamily.includes("Instrument Serif"))result.push("heading font");
               if(!getComputedStyle(document.body).fontFamily.includes("Space Grotesk"))result.push("body font");
+              if(['/guides/fistral/','/guides/towan-newquay/','/surf-lessons/fistral/'].includes(location.pathname)){
+                if(document.querySelector('.dg-nav,.dg-jump,.dg-hero-intro,.dg-hero-actions'))result.push('legacy header ui');
+                if(document.body.innerText.includes('Compare schools'))result.push('compare schools');
+                const h2=document.querySelector('.section-head h2');
+                if(h2){const s=getComputedStyle(h2);if(s.fontFamily.includes('Instrument Serif')||s.textTransform!=='uppercase')result.push('section heading style')}
+                const card=document.querySelector('.listing-card');
+                if(card&&parseFloat(getComputedStyle(card).borderRadius)<13)result.push('card radius');
+              }
               if(!box.width || box.right>innerWidth+1)result.push('title');
               if(hero){
                 const r=hero.getBoundingClientRect(),loc=hero.querySelector('.sb-hero-address,.property-hero-address,.hero-location');
