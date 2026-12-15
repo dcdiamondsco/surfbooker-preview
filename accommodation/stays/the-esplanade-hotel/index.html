@@ -342,6 +342,20 @@ body.rwts-property-page .sb-site-footer a[href]{color:var(--sb-link-cyan,#06788a
 <style>
 body.rwts-property-page .accommodation-section :is(.fh-photo,.ep-card,.faq-item) h3{color:var(--sb-editorial-teal,#0a5666)!important}
 </style>
+<style>
+.rwts-property-page #stay a.sister-hotel-link{
+  color:var(--sb-logo-cyan,#40c1c8)!important;
+  font-weight:700;
+  text-decoration:none!important;
+  -webkit-text-stroke:.8px #0a2e42;
+  paint-order:stroke fill;
+  text-shadow:0 1px 1px rgb(10 46 66 / .55);
+}
+.rwts-property-page #stay a.sister-hotel-link:focus-visible{
+  outline:2px solid #0a2e42;
+  outline-offset:3px;
+}
+</style>
 </head>
 <body class="accommodation-page accommodation-property-page rwts-property-page">
   <main>
@@ -362,7 +376,7 @@ body.rwts-property-page .accommodation-section :is(.fh-photo,.ep-card,.faq-item)
         <section class="accommodation-section" id="stay">
           <h2>Look straight out onto Fistral Beach.</h2>
           <p>The Esplanade is a family-friendly hotel overlooking Fistral Beach, with selected dog-friendly rooms and the Quiksilver Surf School next door. It is a short walk from South Fistral and a useful base for a family surf holiday or a coastal break.</p>
-          <p id="adults-only-alternative">Travelling without children? You might prefer the adults-only <a href="/accommodation/stays/fistral-beach-hotel-and-spa/">Fistral Beach Hotel &amp; Spa</a>, a short walk away.</p>
+          <p id="adults-only-alternative">Travelling without children? You might prefer the adults-only <a class="inline-link sister-hotel-link" href="/accommodation/stays/fistral-beach-hotel-and-spa/">Fistral Beach Hotel &amp; Spa</a>, a short walk away.</p>
           
           
         </section>
