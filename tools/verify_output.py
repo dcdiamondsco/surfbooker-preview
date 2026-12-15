@@ -67,6 +67,9 @@ for p in sorted(root.rglob('*')):
         social = re.search(r'<meta\s+(?:property|name)="'+re.escape(social_key)+r'"\s+content="([^"]*)"', text, re.I)
         if social: assert social.group(1).strip(), (p, social_key)
     assert len(re.findall(r'<h1\b', text, re.I)) == 1, p
+    headings = [int(n) for n in re.findall(r'<h([1-6])\\b', text, re.I)]
+    for previous, current in zip(headings, headings[1:]):
+        assert current <= previous + 1, (p, previous, current)
     title_match = re.search(r'<title>(.*?)</title>', text, re.I|re.S)
     assert title_match and title_match.group(1).strip(), p
     title_key = unescape(title_match.group(1)).strip().casefold()
