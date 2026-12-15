@@ -127,16 +127,16 @@ def run(root, output, production):
             search_copy = " ".join([p.title, p.meta.get("description",""), p.meta.get("og:title",""), p.meta.get("og:description",""), p.meta.get("twitter:title",""), p.meta.get("twitter:description","")])
             if re.search(r'\b(?:our review|reviewed by Surfbooker|Surfbooker review|reviews?\b)', search_copy, re.I):
                 flags.append("review_claim_conflicts_with_pending_status")
-        if re.search(r'<form\b[^>]*(?:data-netlify|class=["\\'][^"\\']*(?:enquiry|provider-form))[^>]*>[\s\S]*?</form>', text, re.I):
+        if re.search(r'<form\b[^>]*(?:data-netlify|class=["\'][^"\']*(?:enquiry|provider-form))[^>]*>[\s\S]*?</form>', text, re.I):
             if re.search(r'>\s*Your enquiry\s*<', text, re.I): flags.append("legacy_enquiry_label")
-            if re.search(r'<button\b[^>]*type=["\\']submit["\\'][^>]*>\s*Send enquiry\s*</button>', text, re.I): flags.append("legacy_submit_label")
+            if re.search(r'<button\b[^>]*type=["\']submit["\'][^>]*>\s*Send enquiry\s*</button>', text, re.I): flags.append("legacy_submit_label")
         # Destination/location pages must not regress to the retired hidden UI or
         # marketplace-style comparison positioning. The release branch exports
         # reviewed static sources, so enforce this at the release gate.
         destination_page = rel.startswith(("guides/", "surf-lessons/", "surf-hire/", "surf-shops/"))
-        if destination_page and re.search(r'class=["\\'][^"\\']*\b(?:dg-nav|dg-jump|dg-hero-intro|dg-hero-actions)\b', text, re.I):
+        if destination_page and re.search(r'class=["\'][^"\']*\b(?:dg-nav|dg-jump|dg-hero-intro|dg-hero-actions)\b', text, re.I):
             flags.append("legacy_destination_ui")
-        if destination_page and len(re.findall(r'href=["\\']#main["\\']', text, re.I)) != 1:
+        if destination_page and len(re.findall(r'href=["\']#main["\']', text, re.I)) != 1:
             flags.append("skip_link_count")
         if destination_page and re.search(r'\bcompare (?:surf schools|schools|surf shops|surf hire|surf lessons)\b', text, re.I):
             flags.append("comparison_positioning_review")
