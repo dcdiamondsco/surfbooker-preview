@@ -57,6 +57,11 @@ for p in sorted(root.rglob('*')):
     assert url not in urls and text.count('rel="canonical"') == 1, p
     canonical = re.search(r'<link\s+rel="canonical"\s+href="([^"]+)"', text, re.I)
     assert canonical and canonical.group(1) == url, p
+    og_url = re.search(r'<meta\\s+property="og:url"\\s+content="([^"]*)"', text, re.I)
+    if og_url: assert og_url.group(1) == url, (p, og_url.group(1), url)
+    for social_key in ('og:title','og:description','twitter:title','twitter:description'):
+        social = re.search(r'<meta\\s+(?:property|name)="'+re.escape(social_key)+r'"\\s+content="([^"]*)"', text, re.I)
+        if social: assert social.group(1).strip(), (p, social_key)
     assert len(re.findall(r'<h1\b', text, re.I)) == 1, p
     title_match = re.search(r'<title>(.*?)</title>', text, re.I|re.S)
     assert title_match and title_match.group(1).strip(), p
