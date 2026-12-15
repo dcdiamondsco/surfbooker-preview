@@ -892,6 +892,17 @@
       font-weight: 400;
       text-decoration: none;
     }
+    .map-directory { margin-top: .8rem; }
+    .surf-popup .popup-photo {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2.3 / 1;
+      object-fit: cover;
+      border-radius: 4px;
+      margin-bottom: .65rem;
+    }
+    .surf-popup .popup-label { color: #0a5666; }
+    #surf-map .leaflet-popup-content { min-width: 0; }
     @media (prefers-reduced-motion: reduce) {
       body.home-page a.image-card { transition: none; }
       body.home-page a.image-card:hover { transform: none; }
@@ -999,14 +1010,15 @@
     <div class="map-toolbar">
       <div class="toolbar-copy">
         <h2>Find your next surf destination.</h2>
-        <p>Use the Surfbooker map to explore surf destinations around the UK, then open each destination to plan everything around your session.</p>
+        <p>Select a pin to see the beach, where it is and what to expect, then open the full surf guide.</p>
       </div>
     </div>
 
     <div class="map-wrap">
       <div class="vector-load-note" id="vector-load-note">Loading Surfbooker map…</div>
-      <div id="surf-map"></div>
+      <div id="surf-map" aria-label="Map of UK surf destinations"></div>
     </div>
+    <p class="section-copy map-directory"><a href="#region-explorer">Browse destinations by region</a></p>
   </section>
 
 
@@ -1109,6 +1121,20 @@
       { title: "Kimmeridge Bay", region: "dorset", lat: 50.611, lng: -2.130, description: "Reef and point-style waves on Dorset's Jurassic Coast.", url: "/guides/kimmeridge-bay/" }
     ];
 
+    const guideKey = url => url.replace(/\/$/, "");
+    const guideCatalog = Array.isArray(window.surfbookerAllDestinations) ? window.surfbookerAllDestinations : [];
+    const destinationsByGuide = new Map();
+    [...surfSpots, ...guideCatalog].forEach(spot => {
+      if (!spot.url || !Number.isFinite(spot.lat) || !Number.isFinite(spot.lng)) return;
+      const key = guideKey(spot.url);
+      destinationsByGuide.set(key, { ...destinationsByGuide.get(key), ...spot });
+    });
+    const regionNames = {
+      devon: "Devon", cornwall: "Cornwall", wales: "Wales", scotland: "Scotland",
+      northeast: "Northeast & Yorkshire", "northern-ireland": "Northern Ireland",
+      "southern-england": "Southern England", dorset: "Dorset"
+    };
+
     const isMobileMap = window.matchMedia("(max-width: 850px)").matches;
     const initialMapView = isMobileMap
       ? { center: [54.6, -3.8], zoom: 5 }
@@ -1181,19 +1207,24 @@
     const mapMarkers = [];
 
     const escapeMapText = value => String(value).replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
-    surfSpots.filter(spot => spot.url).forEach(spot => {
-      const marker = L.marker([spot.lat, spot.lng], { icon: markerIcon }).addTo(map);
-      const destinationAction = spot.url
-        ? `<a class="popup-link" href="${escapeMapText(spot.url)}">View destination</a>`
-        : `<span class="popup-coming-soon">Destination page coming soon</span>`;
-      marker.bindPopup(`
-        <div class="surf-popup">
-          <span class="popup-label">Surf destination</span>
-          <h3>${escapeMapText(spot.title)}</h3>
-          <p>${escapeMapText(spot.description)}</p>
-          ${destinationAction}
-        </div>
-      `);
+    destinationsByGuide.forEach(spot => {
+      const region = regionNames[spot.region] || "UK coast";
+      const marker = L.marker([spot.lat, spot.lng], {
+        icon: markerIcon, title: spot.title, alt: spot.title
+      }).addTo(map);
+      const content = document.createElement("div");
+      content.className = "surf-popup";
+      content.innerHTML = `
+        ${spot.image ? `<img class="popup-photo" alt="" width="480" height="210" decoding="async">` : ""}
+        <span class="popup-label">${escapeMapText(region)}</span>
+        <h3>${escapeMapText(spot.title)}</h3>
+        <p>${escapeMapText(spot.description || "See the guide for beach access and local surf information.")}</p>
+        <a class="popup-link" href="${escapeMapText(spot.url)}">Read the surf guide</a>
+      `;
+      const photo = content.querySelector(".popup-photo");
+      marker.bindPopup(content, { minWidth: 190, maxWidth: 270 });
+      marker.on("popupopen", () => { if (photo && !photo.hasAttribute("src")) photo.src = spot.image; });
+      if (photo) photo.addEventListener("error", () => { photo.remove(); const popup = marker.getPopup(); if (popup?.isOpen()) popup.update(); }, { once: true });
       mapMarkers.push({ marker, spot });
     });
 
@@ -1227,7 +1258,7 @@
       leafletScript.onload = initialiseSurfMap;
       leafletScript.onerror = () => {
         const note = document.getElementById("vector-load-note");
-        if (note) note.textContent = "The interactive map could not load. Use the destination finder above instead.";
+        if (note) note.textContent = "The interactive map could not load. Browse destinations by region below.";
       };
       document.head.appendChild(leafletScript);
     };
