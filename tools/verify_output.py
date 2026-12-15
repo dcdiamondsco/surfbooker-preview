@@ -41,6 +41,13 @@ for p in sorted(root.rglob('*')):
         assert not re.search(r'\\bcompare (?:surf schools|schools|surf shops|surf hire|surf lessons)\\b', text, re.I), p
     url = site+'/'+name.removesuffix('index.html')
     assert url not in urls and text.count('rel="canonical"') == 1, p
+    canonical = re.search(r'<link\\s+rel=["\\\']canonical["\\\']\\s+href=["\\\']([^"\\\']+)', text, re.I)
+    assert canonical and canonical.group(1) == url, p
+    assert len(re.findall(r'<h1\\b', text, re.I)) == 1, p
+    title_match = re.search(r'<title>(.*?)</title>', text, re.I|re.S)
+    assert title_match and title_match.group(1).strip(), p
+    desc_match = re.search(r'<meta\\s+name=["\\\']description["\\\']\\s+content=["\\\']([^"\\\']*)', text, re.I)
+    assert desc_match and desc_match.group(1).strip(), p
     urls.add(url)
     for attrs,body in re.findall(r'<form\b([^>]*)>(.*?)</form>',text,re.S|re.I):
         if 'data-netlify' not in attrs: continue
