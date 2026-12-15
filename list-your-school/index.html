@@ -13,8 +13,8 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>List or upgrade your surf school | Surfbooker</title>
-  <meta name="description" content="Keep your Surfbooker surf school listing accurate or ask about a more detailed profile.">
+  <title>List your business | Surfbooker</title>
+  <meta name="description" content="Run a surf school, hire shop, place to stay or another coastal business? Ask for a Surfbooker listing or update an existing one.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://surfbooker.com/list-your-school/">
   <link rel="alternate" hreflang="en-GB" href="https://surfbooker.com/list-your-school/">
@@ -22,14 +22,14 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Surfbooker">
-  <meta property="og:title" content="List or upgrade your surf school | Surfbooker">
-  <meta property="og:description" content="Keep your Surfbooker surf school listing accurate or ask about a more detailed profile.">
+  <meta property="og:title" content="List your business | Surfbooker">
+  <meta property="og:description" content="Run a surf school, hire shop, place to stay or another coastal business? Ask for a Surfbooker listing or update an existing one.">
   <meta property="og:url" content="https://surfbooker.com/list-your-school/">
   <meta property="og:image" content="https://surfbooker.com/images/Surf%20lessons.jpg">
-  <meta property="og:image:alt" content="Surfbooker branding for Devon surf lessons">
+  <meta property="og:image:alt" content="Surfers taking a lesson">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="List or upgrade your surf school | Surfbooker">
-  <meta name="twitter:description" content="Keep your Surfbooker surf school listing accurate or ask about a more detailed profile.">
+  <meta name="twitter:title" content="List your business | Surfbooker">
+  <meta name="twitter:description" content="Run a surf school, hire shop, place to stay or another coastal business? Ask for a Surfbooker listing or update an existing one.">
   <meta name="twitter:image" content="https://surfbooker.com/images/Surf%20lessons.jpg">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
@@ -38,9 +38,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <!-- Optional analytics: add Google Analytics 4 or Microsoft Clarity here when ready. -->
-  <script src="/google-ratings.js" defer></script>
-  <script type="application/ld+json">{
+    <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -55,7 +53,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "List or upgrade your surf school",
+          "name": "List your business",
           "item": "https://surfbooker.com/list-your-school/"
         }
       ]
@@ -64,9 +62,39 @@
 }</script>
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/site-navigation.css">
+  <style>
+    .sb-business-page { background:#fff; }
+    .business-main { width:min(1120px, calc(100% - 40px)); margin-inline:auto; padding:clamp(34px,6vw,76px) 0; }
+    .business-grid { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:clamp(36px,7vw,96px); align-items:start; }
+    .business-main h2 { margin:0 0 12px; color:var(--sb-ink); font:400 var(--sb-section-title-size)/1.08 var(--sb-font-display); }
+    .business-main p { margin:0 0 15px; font-size:var(--sb-body-size); line-height:1.65; }
+    .business-main .business-kicker { margin:0 0 8px; color:var(--sb-editorial-teal); font-size:.74rem; font-weight:700; letter-spacing:.11em; text-transform:uppercase; }
+    .business-benefits { padding:0; margin:22px 0 0; list-style:none; }
+    .business-benefits li { border-top:1px solid #d9e4e6; padding:13px 0; line-height:1.55; }
+    .business-benefits li strong { display:block; }
+    .business-faq { margin-top:32px; }
+    .business-faq dt { margin:16px 0 4px; font-weight:700; }
+    .business-faq dd { margin:0; line-height:1.6; }
+    .business-form-area { padding:clamp(20px,3vw,32px); border:1px solid #cfdee0; border-radius:10px; background:#f6fafb; }
+    .business-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .business-fields label { display:grid; gap:6px; align-content:start; min-width:0; font-weight:700; font-size:.94rem; }
+    .business-fields small { font-size:.82em; font-weight:400; }
+    .business-wide { grid-column:1/-1; }
+    .business-fields input, .business-fields select, .business-fields textarea { box-sizing:border-box; width:100%; min-height:46px; color:var(--sb-ink); background:#fff; border:1px solid #81999e; border-radius:5px; padding:10px 12px; font:400 1rem var(--sb-font-body); }
+    .business-fields textarea { min-height:88px; resize:vertical; }
+    .business-fields ::placeholder { color:#536a71; }
+    .business-main .business-privacy, .business-main .business-status { font-size:.875rem; line-height:1.5; margin:14px 0 0; }
+    .business-main a { color:var(--sb-link-cyan); }
+    .business-main :focus-visible { outline:3px solid var(--sb-link-cyan); outline-offset:3px; }
+    .business-submit { margin-top:16px; padding:12px 25px; border:0; border-radius:5px; color:var(--sb-ink); background:var(--sb-logo-cyan); min-height:46px; font:700 1rem var(--sb-font-body); cursor:pointer; }
+    .business-submit:hover:not(:disabled) { background:#66d1d6; }
+    .business-submit:disabled { opacity:.6; cursor:default; }
+    .business-status:empty { display:none; }
+    @media (max-width:780px) { .business-grid { grid-template-columns:1fr; gap:28px; } .business-form-area { grid-row:2; } }
+    @media (max-width:480px) { .business-fields { grid-template-columns:1fr; } .business-submit { width:100%; } }
+  </style>
 </head>
-<body>
-  
+<body class="sb-business-page">
   <header class="photo-hero" style="--photo-hero-image: url('/images/Surf%20lessons.jpg')">
     <div class="photo-hero-inner">
       <div class="photo-hero-top">
@@ -76,88 +104,94 @@
         </nav>
       </div>
       <div class="photo-hero-copy">
-  
-        <h1>List or upgrade your surf school</h1>
-        <p class="photo-hero-intro">Keep your Surfbooker listing accurate and explore options for a more detailed profile.</p>
-        
+
+        <h1 id="business-title">List your business</h1>
+
       </div>
     </div>
   </header>
-  <div class="simple-shell has-photo-hero">
-    
-    <main>
-      
-      
-      
-      <section class="simple-card simple-copy">
-        <h2>How we can help</h2>
-        <ul class="simple-list">
-          <li>Update your school details</li>
-          <li>Correct lesson prices and availability information</li>
-          <li>Add photos and useful local information</li>
-          <li>Ask about a premium Surfbooker profile</li>
+
+  <div class="business-shell">
+  <main class="business-main">
+    <div class="business-grid">
+      <section aria-labelledby="business-intro">
+        <p class="business-kicker">For coastal businesses</p>
+        <h2 id="business-intro">Help surfers find you</h2>
+        <p>Run a surf school, hire shop, place to stay or another business near the coast? Tell us what you do and where you’re based. We’ll see where your business fits on Surfbooker.</p>
+        <ul class="business-benefits">
+          <li><strong>Be found while people plan their trip.</strong> Show visitors what you offer and where to find you.</li>
+          <li><strong>Keep enquiries direct.</strong> Visitors can go straight to you to ask a question or book.</li>
+          <li><strong>Already listed?</strong> Tell us what needs updating, from opening hours and prices to contact details and photos.</li>
         </ul>
       </section>
-      <section class="simple-card">
-        <form class="provider-form" id="school-listing-enquiry-form" name="school-listing-enquiry" method="POST" action="/list-your-school/" data-netlify="true" netlify-honeypot="bot-field">
+      <section class="business-form-area" aria-labelledby="business-form-title">
+        <h2 id="business-form-title">Tell us about your business</h2>
+        <form id="school-listing-enquiry-form" name="school-listing-enquiry" method="POST" action="/list-your-school/" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="school-listing-enquiry">
-          <p class="sr-only"><label>Do not fill this out if you're human: <input name="bot-field"></label></p>
-          <label><span>Name</span><input type="text" name="name" autocomplete="name" required></label>
-          <label><span>School name</span><input type="text" name="school_name" required></label>
-          <label><span>Email address</span><input type="email" name="email" autocomplete="email" required></label>
-          <label><span>Phone number <small>(optional)</small></span><input type="tel" name="phone" autocomplete="tel"></label>
-          <label><span>Website <small>(optional)</small></span><input type="url" name="website" autocomplete="url"></label>
-          <label><span>Message</span><textarea name="message" rows="6" required></textarea></label>
-          <button type="submit">Send listing enquiry</button>
-          <p class="form-status" id="school-listing-enquiry-status" aria-live="polite"></p>
+          <p hidden><label>Leave this blank <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="business-fields">
+            <label><span>Business type</span><select name="business_type" id="business-type" required>
+              <option value="">Select a type</option><option value="surf-school">Surf school</option><option value="surf-hire">Surf hire or surf shop</option><option value="accommodation">Accommodation</option><option value="food-drink">Food and drink</option><option value="activity">Attraction or activity</option><option value="other">Other coastal business</option>
+            </select></label>
+            <label><span>What would you like to do?</span><select name="listing_request" required>
+              <option value="new">Request a new listing</option><option value="update">Update an existing listing</option><option value="options">Ask about listing options</option>
+            </select></label>
+            <label><span>Business name</span><input type="text" name="school_name" autocomplete="organization" maxlength="120" required></label>
+            <label><span>Town or nearest beach</span><input type="text" name="location" maxlength="120" required></label>
+            <label><span>Region</span><select name="region" id="business-region" required>
+              <option value="">Select a region</option><option value="cornwall">Cornwall</option><option value="devon">Devon</option><option value="pembrokeshire">Pembrokeshire</option><option value="wales">Wales (other areas)</option><option value="southern-england">Southern England</option><option value="northern-england">Northern England</option><option value="scotland">Scotland</option><option value="northern-ireland">Northern Ireland</option><option value="other">Somewhere else</option>
+            </select></label>
+            <label><span>Your name</span><input type="text" name="name" autocomplete="name" maxlength="120" required></label>
+            <label><span>Email address</span><input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+            <label><span>Business website <small>(optional)</small></span><input type="url" name="website" autocomplete="url" placeholder="https://" maxlength="500"></label>
+            <label class="business-wide"><span>Anything we should know? <small>(optional)</small></span><textarea name="message" rows="3" maxlength="2000" placeholder="What you offer, or what you’d like us to update"></textarea></label>
+          </div>
+          <p class="business-privacy">We’ll use your details to respond to this enquiry. See our <a href="/privacy/">privacy policy</a>.</p>
+          <button class="business-submit" type="submit" disabled>Submit</button>
+          <noscript><p>Enable JavaScript to try this form.</p></noscript>
+          <p class="business-status" id="school-listing-enquiry-status" role="status"></p>
         </form>
       </section>
-      
-    <form name="site-activity" hidden data-netlify="true">
-      <input type="hidden" name="form-name" value="site-activity">
-      <input type="text" name="event_type">
-      <input type="text" name="event_target">
-      <input type="text" name="event_detail">
-      <input type="text" name="page_url">
-      <input type="text" name="timestamp">
-    </form>
-  
-      <script>
-        (() => {
-          const form = document.getElementById("school-listing-enquiry-form");
-          const status = document.getElementById("school-listing-enquiry-status");
-          const encode = (data) => Object.keys(data).map((key) => encodeURIComponent(key) + "=" + encodeURIComponent(data[key])).join("&");
-          const track = (eventType) => {
-            const payload = encode({
-              "form-name": "site-activity",
-              event_type: eventType,
-              event_target: "school-listing-enquiry",
-              event_detail: "",
-              page_url: window.location.pathname,
-              timestamp: new Date().toISOString()
-            });
-            if (navigator.sendBeacon) navigator.sendBeacon("/", new Blob([payload], { type: "application/x-www-form-urlencoded" }));
-            else fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: payload, keepalive: true }).catch(() => {});
-          };
-          track("listing_view");
-          form.addEventListener("submit", async (event) => {
-            event.preventDefault();
-            status.textContent = "Sending your enquiry...";
-            try {
-              const response = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: encode(Object.fromEntries(new FormData(form).entries())) });
-              if (!response.ok) throw new Error("Submission failed");
-              status.textContent = "Thanks. Your listing enquiry has been received.";
-              track("school_listing_enquiry");
-              form.reset();
-            } catch (error) {
-              status.textContent = "Your enquiry could not be sent just now. Please try again or email hello@surfbooker.com.";
-            }
-          });
-        })();
-      </script>
-    
-    </main>
-    
+    </div>
+    <section class="business-faq" aria-labelledby="business-faq-heading">
+      <p class="business-kicker">Frequently asked questions</p>
+      <h2 id="business-faq-heading">A few things to know</h2>
+      <dl>
+        <dt>What happens after I enquire?</dt>
+        <dd>We’ll review the details and get in touch about the listing. Nothing is published automatically.</dd>
+        <dt>Am I signing up to a paid listing?</dt>
+        <dd>No. Sending an enquiry doesn’t commit you to anything. If a paid option is relevant, we’ll explain what’s included and what it costs first.</dd>
+      </dl>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const query = new URLSearchParams(window.location.search);
+      const slug = (value) => (value || "").toLowerCase().trim().replace(/\s+/g, "-");
+      const title = document.querySelector("#business-title");
+      const region = document.querySelector("#business-region");
+      const type = document.querySelector("#business-type");
+      const form = document.querySelector("#school-listing-enquiry-form");
+      const submit = form.querySelector("button[type=submit]");
+      const status = document.querySelector("#school-listing-enquiry-status");
+      const regionValue = slug(query.get("region"));
+      const typeValue = slug(query.get("type"));
+      const regionOption = Array.from(region.options).find(o => o.value && o.value === regionValue);
+      const typeOption = Array.from(type.options).find(o => o.value && o.value === typeValue);
+      if (regionOption) {
+        region.value = regionOption.value;
+        if (regionOption.value !== "other") {
+          title.textContent = "List your business in " + regionOption.textContent.replace(" (other areas)", "");
+        }
+      }
+      if (typeOption) type.value = typeOption.value;
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        status.textContent = "This is a preview. No enquiry was sent.";
+      });
+      submit.disabled = false;
+    })();
+  </script>
     <footer class="sb-site-footer">
     <nav class="sb-footer-group" aria-label="Visitor links">
       <a href="/explore.html">Explore</a>
@@ -168,8 +202,7 @@
       <a href="/contact/">Contact</a>
     </nav>
     <nav class="sb-footer-group sb-footer-business" aria-label="Business links">
-      <a href="/list-your-school/">List or upgrade your surf school</a>
-      <a href="/list-your-accommodation/">List your accommodation</a>
+      <a href="/list-your-school/" aria-current="page">List your business</a>
     </nav>
     <nav class="sb-footer-group" aria-label="Legal links">
       <a href="/privacy/">Privacy Policy</a>
@@ -178,7 +211,7 @@
     </nav>
     <p class="sb-footer-meta">&copy; 2026 Surfbooker. All rights reserved. <a href="mailto:hello@surfbooker.com">hello@surfbooker.com</a></p>
   </footer>
-  
+
   </div>
 </body>
 </html>
