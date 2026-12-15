@@ -31,12 +31,53 @@ def normalise_enquiry(match):
     fragment = enquiry_label.sub(r'\g<1>Message\g<2>', match[0])
     return enquiry_submit.sub(r'\g<1>Submit\g<2>', fragment)
 
+
+destination_prefixes = ('guides/', 'surf-lessons/', 'surf-hire/', 'surf-shops/')
+# These four blocks are already hidden by the shared editorial CSS. Keep the
+# modern footer, hero media/heading and body planning links untouched.
+retired_destination_blocks = tuple(
+    re.compile(rf'<{tag}\b[^>]*\bclass=["\x27]{css_class}["\x27][^>]*>.*?</{tag}\s*>', re.I | re.S)
+    for tag, css_class in (
+        ('nav', 'dg-nav'), ('nav', 'dg-jump'),
+        ('p', 'dg-hero-intro'), ('div', 'dg-hero-actions'),
+    )
+)
+comparison = re.compile(r'\bcompare (surf schools|schools|surf shops|surf hire|surf lessons)\b', re.I)
+comparison_terms = {
+    'schools': 'surf schools',
+    'surf schools': 'surf schools',
+    'surf shops': 'surf shops',
+    'surf hire': 'surf hire',
+    'surf lessons': 'surf lessons',
+}
+anchor_copy = re.compile(r'(<a\b[^>]*>)([^<]*)(</a\s*>)', re.I)
+description_meta = re.compile(
+    r'<meta\b(?=[^>]*\b(?:name|property)=["\x27](?:description|og:description|twitter:description)["\x27])[^>]*>',
+    re.I,
+)
+meta_content = re.compile(r'(\bcontent=)(["\x27])(.*?)\2', re.I)
+
+def update_comparison_copy(text):
+    def replace(match):
+        verb = 'Find' if match[0][0].isupper() else 'find'
+        return f'{verb} {comparison_terms[match[1].lower()]}'
+    return comparison.sub(replace, text)
+
+def normalise_destination(content):
+    for block in retired_destination_blocks:
+        content = block.sub('', content)
+    content = anchor_copy.sub(lambda m: m[1] + update_comparison_copy(m[2]) + m[3], content)
+    return description_meta.sub(
+        lambda tag: meta_content.sub(lambda m: m[1] + m[2] + update_comparison_copy(m[3]) + m[2], tag[0]),
+        content,
+    )
+
 def normalise_editorial_markup(name, content):
     content = enquiry_form.sub(normalise_enquiry, content)
-    if (name.startswith(('guides/', 'surf-lessons/', 'surf-hire/', 'surf-shops/'))
-            and shared_skip_link in content
-            and re.search(r'<main\b[^>]*\bid="main"', content, re.I)):
-        content = content.replace(legacy_skip_link, '')
+    if name.startswith(destination_prefixes):
+        if shared_skip_link in content and re.search(r'<main\b[^>]*\bid="main"', content, re.I):
+            content = content.replace(legacy_skip_link, '')
+        content = normalise_destination(content)
     return content
 
 def render(name, s, route):
