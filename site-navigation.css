@@ -555,3 +555,26 @@ main .food-callout > #enquiry-heading {
   text-transform: none !important;
   white-space: normal !important;
 }
+
+/* Dec 2026 (David): no in-page index bars anywhere (Overview / Surf / FAQs ...),
+   and every page title has its place line underneath in the Rwts format. */
+.dg-jump, .jumpbar, .shell.jumpbar, .rwts-jump, nav[aria-label$="page sections"], nav[aria-label="Page sections"] { display: none !important; }
+.sb-hero-address {
+  display: block !important;
+  margin: .6rem 0 0 !important;
+  font-family: var(--sb-font-body, inherit);
+  font-size: .74rem !important;
+  font-weight: 700 !important;
+  line-height: 1.3;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+  color: inherit;
+  max-width: none !important;
+}
+@media (max-width: 640px) { .sb-hero-address { font-size: .6rem !important; letter-spacing: .1em !important; } }
+.dg-hero-inner:has(.sb-hero-address) .dg-crumbs { display: none !important; }
+.dg-hero-inner > h1 { order: 1; }
+.dg-hero-inner > .sb-hero-address { order: 2; }
+p.sb-hero-address:not(#sb-x):not(#sb-y) { display: block !important; }
+header.area-hero.wales-hero { background-image: linear-gradient(180deg, rgba(15,42,51,.55), rgba(15,42,51,.85)), var(--hero-image); background-size: cover; color: #fff; }
+header.area-hero.wales-hero h1 { color: #fff; }
