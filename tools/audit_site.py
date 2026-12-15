@@ -119,6 +119,9 @@ def run(root, output, production):
             dest = resolve(url, target_href) if target_href else None
             if not dest or not (root / dest).exists(): flags.append("redirect_target_missing")
         if p.missing_alt: flags.append("missing_img_alt")
+        if re.search(r'<form\\b[^>]*(?:data-netlify|class=["\\\'][^"\\\']*(?:enquiry|provider-form))[^>]*>[\\s\\S]*?</form>', text, re.I):
+            if re.search(r'>\\s*Your enquiry\\s*<', text, re.I): flags.append("legacy_enquiry_label")
+            if re.search(r'<button\\b[^>]*type=["\\\']submit["\\\'][^>]*>\\s*Send enquiry\\s*</button>', text, re.I): flags.append("legacy_submit_label")
         # Destination/location pages must not regress to the retired hidden UI or
         # marketplace-style comparison positioning. The release branch exports
         # reviewed static sources, so enforce this at the release gate.
