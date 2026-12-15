@@ -40,6 +40,8 @@ for p in sorted(root.rglob('*')):
         assert 'noindex' in text
         continue
     html_pages.append((p,text))
+    for img in re.findall(r'<img\b[^>]*>', text, re.I):
+        assert re.search(r'\balt="[^"]*"', img, re.I), (p, img[:160])
     assert 'noindex' not in text.lower() and 'nofollow' not in text.lower(), p
     desc_match = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', text, re.I)
     assert desc_match and desc_match.group(1).strip(), p
@@ -76,6 +78,11 @@ for p in sorted(root.rglob('*')):
             assert not re.search(r'<button\b[^>]*type="submit"[^>]*>\s*Send enquiry\s*</button>', body, re.I), p
         forms += 1
 for p,text in html_pages:
+    for asset in re.findall(r'<(?:img|script|source)\\b[^>]*\\bsrc="([^"]+)"', text, re.I):
+        target = local_target(asset)
+        if target is not None:
+            dest, _ = target
+            assert dest.exists(), (p, asset)
     for href in re.findall(r'<a\b[^>]*\bhref="([^"]+)"', text, re.I):
         target = local_target(href)
         if target is None: continue
