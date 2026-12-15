@@ -78,7 +78,7 @@ for p in sorted(root.rglob('*')):
             assert not re.search(r'<button\b[^>]*type="submit"[^>]*>\s*Send enquiry\s*</button>', body, re.I), p
         forms += 1
 for p,text in html_pages:
-    for asset in re.findall(r'<(?:img|script|source)\\b[^>]*\\bsrc="([^"]+)"', text, re.I):
+    for asset in re.findall(r'<(?:img|script|source)\b[^>]*\bsrc="([^"]+)"', text, re.I):
         target = local_target(asset)
         if target is not None:
             dest, _ = target
