@@ -217,7 +217,7 @@ body{background:var(--sb-cream);color:var(--sb-ink)}
             term.textContent = billing === "yearly" ? "per year" : "per month";
             saving.textContent = billing === "yearly" ? "You save £20.88 versus monthly" : "Pay yearly and save £20.88";
             note.innerHTML = selectedPlan === "featured"
-              ? "<strong>Featured profile selected — " + (billing === "yearly" ? "£99 per year" : "£9.99 per month") + ".</strong> Tell us about your business below. Payment will be completed securely once Stripe checkout is connected."
+              ? "<strong>Featured profile selected — " + (billing === "yearly" ? "£99 per year" : "£9.99 per month") + ".</strong> Tell us about your business below. We’ll review your details and contact you about the next steps and payment."
               : "<strong>Standard listing selected.</strong> Tell us about your business below.";
           };
           const choose = (plan) => {
