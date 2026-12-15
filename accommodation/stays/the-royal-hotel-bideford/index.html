@@ -137,7 +137,7 @@
         try {
           const response = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(form)).toString() });
           if (!response.ok) throw new Error("Submission failed");
-          status.textContent = "Thanks — your property enquiry has been sent to Surfbooker.";
+          status.textContent = "Thanks - your property enquiry has been sent to Surfbooker.";
           form.reset();
         } catch (error) {
           status.textContent = "Your enquiry could not be sent just now. Please try again or email hello@surfbooker.com.";

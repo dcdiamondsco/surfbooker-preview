@@ -11,7 +11,7 @@
 </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Esplanade Hotel Newquay – Family Surf &amp; Beach Stays | Surfbooker</title>
+  <title>The Esplanade Hotel Newquay - Family Surf &amp; Beach Stays | Surfbooker</title>
   <meta name="description" content="Discover The Esplanade Hotel in Newquay: family and dog-friendly rooms, cinema, surf-themed rooms and Quiksilver Surf School beside Fistral Beach.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://surfbooker.com/accommodation/stays/the-esplanade-hotel/">
@@ -19,7 +19,7 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Surfbooker">
-  <meta property="og:title" content="The Esplanade Hotel – Family Surf Stays at Fistral Beach">
+  <meta property="og:title" content="The Esplanade Hotel - Family Surf Stays at Fistral Beach">
   <meta property="og:description" content="Discover The Esplanade Hotel in Newquay: family and dog-friendly rooms, cinema, surf-themed rooms and Quiksilver Surf School beside Fistral Beach.">
   <meta property="og:url" content="https://surfbooker.com/accommodation/stays/the-esplanade-hotel/">
   <meta property="og:image" content="https://surfbooker.com/images/commons/fistral/169957112.webp">
@@ -339,6 +339,9 @@ body.rwts-property-page #enquiry .provider-form button[type="submit"]{background
 body.rwts-property-page #enquiry .provider-form button[type="submit"]:hover{background:#65d2d8!important}
 body.rwts-property-page .sb-site-footer a[href]{color:var(--sb-link-cyan,#06788a)!important}
 </style>
+<style>
+body.rwts-property-page .accommodation-section :is(.fh-photo,.ep-card,.faq-item) h3{color:var(--sb-editorial-teal,#0a5666)!important}
+</style>
 </head>
 <body class="accommodation-page accommodation-property-page rwts-property-page">
   <main>
@@ -512,7 +515,7 @@ body.rwts-property-page .sb-site-footer a[href]{color:var(--sb-link-cyan,#06788a
       if (isPreview) form.querySelector(".preview-enquiry-note").hidden = false;
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
-        if (isPreview) { status.textContent = "Preview only — no enquiry has been sent."; return; }
+        if (isPreview) { status.textContent = "Preview only - no enquiry has been sent."; return; }
         status.textContent = "Sending your enquiry...";
         try {
           const response = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(form)).toString() });

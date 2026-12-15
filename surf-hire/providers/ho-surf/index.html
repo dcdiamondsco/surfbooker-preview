@@ -133,7 +133,7 @@
                   </div>
                 
                   <div class="hire-price-row" role="listitem">
-                    <strong>Wetsuit — men’s, ladies’ and youth</strong>
+                    <strong>Wetsuit - men’s, ladies’ and youth</strong>
                     <span>£10 for 2 hours, £12 for 4 hours, £15 for 1 day, £30 for 3 days, £45 for 1 week</span>
                   </div>
                 
@@ -193,7 +193,7 @@
             try {
               const response = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: encodeHireEnquiry(payload) });
               if (!response.ok) throw new Error("Submission failed");
-              status.textContent = "Thanks — your surf hire enquiry has been received. We’ll be in touch as soon as possible.";
+              status.textContent = "Thanks - your surf hire enquiry has been received. We’ll be in touch as soon as possible.";
               const activityPayload = encodeHireEnquiry({
                 "form-name": "site-activity",
                 event_type: "enquiry",

@@ -90,7 +90,7 @@
             try {
               const response = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(form)).toString() });
               if (!response.ok) throw new Error("Submission failed");
-              status.textContent = "Thanks — we’ve received your accommodation details and will be in touch.";
+              status.textContent = "Thanks - we’ve received your accommodation details and will be in touch.";
               form.reset();
             } catch (error) {
               status.textContent = "Your details could not be sent just now. Please try again or email hello@surfbooker.com.";
