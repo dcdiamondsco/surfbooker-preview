@@ -304,8 +304,7 @@
 @media(max-width:700px){.rwts-property-page .accommodation-hero .property-official-link{right:14px;bottom:10px;font-size:.65rem!important}.rwts-property-page .rwts-hero-nav{bottom:32px!important}}
 </style>
 <style>
-.rwts-property-page .accommodation-section.accommodation-section > :is(h2,.section-label),
-body.rwts-property-page .accommodation-section#stay > h2{
+.rwts-property-page .accommodation-section.accommodation-section:not(#stay) > :is(h2,.section-label){
   color:var(--sb-editorial-teal,#0a5666)!important;
   font-family:"Space Grotesk",sans-serif!important;
   font-size:.95rem!important;
@@ -322,6 +321,7 @@ body.rwts-property-page #enquiry .preview-enquiry-note{margin:.5rem 0 0!importan
 body.rwts-property-page #enquiry .form-status:empty{position:absolute;min-height:0;margin:0}
 body.rwts-property-page .sb-site-footer{margin-top:0!important;padding-top:14px!important}
 </style>
+<style>.rwts-property-page #stay a.sister-hotel-link{text-decoration:none}</style>
 </head>
 <body class="accommodation-page accommodation-property-page rwts-property-page">
   <main>
@@ -346,7 +346,7 @@ body.rwts-property-page .sb-site-footer{margin-top:0!important;padding-top:14px!
         <section class="accommodation-section" id="stay">
           <h2>An adults-only hotel above Fistral.</h2>
           <p>Overlooking Fistral Beach at the southern end of the bay, Fistral Beach Hotel &amp; Spa is an adults-only hotel a short walk from the sand. It brings together sea-view accommodation, a spa and fitness facilities, Dune Restaurant and Bay Bar.</p>
-          <p>Travelling with children? <a href="/accommodation/stays/the-esplanade-hotel/">The Esplanade Hotel</a>, Fistral’s family-friendly sister hotel, is a short walk away.</p>
+          <p>Travelling with children? <a class="inline-link sister-hotel-link" href="/accommodation/stays/the-esplanade-hotel/">The Esplanade Hotel</a>, Fistral’s family-friendly sister hotel, is a short walk away.</p>
           
           
         </section>
