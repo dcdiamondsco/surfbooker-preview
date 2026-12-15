@@ -287,7 +287,9 @@
   
     .coast-image-card{position:relative;isolation:isolate;overflow:hidden;min-height:220px!important;justify-content:flex-end;color:#fff!important;background:#12343d!important;transition:transform .22s ease,box-shadow .22s ease}
     .coast-image-card::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(to top,rgba(5,22,29,.84),rgba(5,22,29,.08) 75%),var(--card-image);background-size:cover;background-position:center;transition:transform .35s ease}
-    .coast-image-card h3,.coast-image-card p,.coast-image-card .plan-card-arrow{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+    .rwts-property-page #local-surf .coast-image-card{justify-content:flex-start;align-items:flex-start;padding:clamp(12px,2vw,20px)!important;text-decoration:none}
+    .rwts-property-page #local-surf .coast-image-card::before{background-image:linear-gradient(to bottom,rgba(5,22,29,.83),rgba(5,22,29,.45) 35%,rgba(5,22,29,.03) 70%),var(--card-image)}
+    .rwts-property-page #local-surf .coast-image-card h3{color:#fff!important;margin:0;text-align:left;text-shadow:0 1px 4px rgba(0,0,0,.65)}
     .coast-image-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(5,22,29,.2)}
     .coast-image-card:hover::before{transform:scale(1.04)}
     .coast-image-card:focus-visible{outline:3px solid #176f83;outline-offset:3px}
@@ -432,9 +434,8 @@
           <div class="plan-card-grid"><article class="faq-item"><h3>Is The Esplanade Hotel right on Fistral Beach?</h3><p>It overlooks Fistral Beach and is a few minutes' walk from the sand, so you can walk down for a session without needing a car.</p></article><article class="faq-item"><h3>Does The Esplanade Hotel allow dogs?</h3><p>Yes, in selected rooms for a fee. Self-service dog washing is also available on site.</p></article><article class="faq-item"><h3>Is there a surf school at The Esplanade Hotel?</h3><p>Yes. Quiksilver Surf School is right beside the hotel on Esplanade Road, with lessons for beginners to intermediates, families and children from seven. The hotel also has two surf-themed rooms, the Roxy and the Quiksilver.</p></article><article class="faq-item"><h3>Is parking available?</h3><p>There is on-site parking, but spaces are limited. Reserved parking costs extra, so enquire early if you are driving.</p></article></div>
         </section>
 
-        <section class="accommodation-section">
-          <h2>Plan your Newquay surf trip.</h2>
-          <div class="plan-card-grid"><a class="plan-card coast-image-card" href="/guides/fistral/" style="--card-image:url('/img/fistral-beach-surfers-sunset-1200.webp')"><span class="plan-card-arrow" aria-hidden="true">&#8599;</span><h3>Fistral Beach surf guide</h3><p>Plan a session at Newquay's best-known surf beach.</p></a><a class="plan-card coast-image-card" href="/guides/towan-newquay/" style="--card-image:url('/img/lic-cornwall-towan-beach-1200.webp')"><span class="plan-card-arrow" aria-hidden="true">&#8599;</span><h3>Towan Beach surf guide</h3><p>Compare a central town-beach option.</p></a><a class="plan-card coast-image-card" href="/surf-lessons/fistral/" style="--card-image:url('/img/fistral-beach-surfers-sunset-1200.webp')"><span class="plan-card-arrow" aria-hidden="true">&#8599;</span><h3>Fistral surf lessons</h3><p>Compare published Fistral lesson providers.</p></a></div>
+        <section class="accommodation-section" id="local-surf" aria-label="Surf guides and lessons">
+          <div class="plan-card-grid"><a class="plan-card coast-image-card" href="/guides/fistral/" style="--card-image:url('/img/fistral-beach-surfers-sunset-1200.webp')"><h3>Fistral Beach surf guide</h3></a><a class="plan-card coast-image-card" href="/guides/towan-newquay/" style="--card-image:url('/img/lic-cornwall-towan-beach-1200.webp')"><h3>Towan Beach surf guide</h3></a><a class="plan-card coast-image-card" href="/surf-lessons/fistral/" style="--card-image:url('/img/fistral-beach-surfers-sunset-1200.webp')"><h3>Fistral surf lessons</h3></a></div>
         </section>
 
         <section class="accommodation-section property-enquiry-section" id="enquiry">
