@@ -590,3 +590,12 @@ html body .sfc-wrap > * {min-width:0;overflow-wrap:anywhere}
 html body main#main > h1 {font:400 var(--sb-hero-title-size)/1.08 var(--sb-font-display)!important}
 html body .simple-hero:not(.simple-hero-image) p.sb-hero-address {color:inherit!important}
 html body .sfc-hero .sb-hero-address {font:700 .8125rem/1.35 var(--sb-font-body)!important}
+
+/* Destination headings follow the editorial subsection scale, not the display hierarchy. */
+html body.destination-guide .section-head h2 {
+  font: 700 .95rem/1.35 var(--sb-font-body) !important;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #0a5666;
+}
+html body.destination-guide .section.dark .section-head h2 { color: var(--sb-logo-cyan, #40c1c8); }

@@ -91,7 +91,8 @@ body{background:var(--sb-cream);color:var(--sb-ink)}
       </div>
       <div class="photo-hero-copy">
   
-        <h1>Put your surf business in the trip plan.</h1>\n        <p class="photo-hero-intro">Reach people already deciding where to surf, learn and hire. Your Surfbooker profile puts the useful details — and your booking link — exactly where trip planning happens.</p>
+        <h1>Put your surf business in the trip plan.</h1>
+        <p class="photo-hero-intro">Reach people already deciding where to surf, learn and hire. Your Surfbooker profile puts the useful details — and your booking link — exactly where trip planning happens.</p>
         
       </div>
     </div>
@@ -158,8 +159,12 @@ body{background:var(--sb-cream);color:var(--sb-ink)}
           </div>
         </div>
       </section>
-      <section class="simple-card" id="listing-form-card">\n        <p class="form-plan-note" id="selectedPlanNote"><strong>Standard listing selected.</strong> Tell us about your business below.</p>\n        <form class="provider-form" id="school-listing-enquiry-form" name="school-listing-enquiry" method="POST" action="/list-your-school/" data-netlify="true" netlify-honeypot="bot-field">
-          <input type="hidden" name="form-name" value="school-listing-enquiry">\n          <input type="hidden" name="listing_plan" id="listingPlan" value="standard">\n          <input type="hidden" name="billing_frequency" id="billingFrequency" value="monthly">
+      <section class="simple-card" id="listing-form-card">
+        <p class="form-plan-note" id="selectedPlanNote"><strong>Standard listing selected.</strong> Tell us about your business below.</p>
+        <form class="provider-form" id="school-listing-enquiry-form" name="school-listing-enquiry" method="POST" action="/list-your-school/" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="school-listing-enquiry">
+          <input type="hidden" name="listing_plan" id="listingPlan" value="standard">
+          <input type="hidden" name="billing_frequency" id="billingFrequency" value="monthly">
           <p class="sr-only"><label>Do not fill this out if you're human: <input name="bot-field"></label></p>
           <label><span>Name</span><input type="text" name="name" autocomplete="name" required></label>
           <label><span>School name</span><input type="text" name="school_name" required></label>
