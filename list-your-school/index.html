@@ -167,7 +167,7 @@ body{background:var(--sb-cream);color:var(--sb-ink)}
           <label><span>Phone number <small>(optional)</small></span><input type="tel" name="phone" autocomplete="tel"></label>
           <label><span>Website <small>(optional)</small></span><input type="url" name="website" autocomplete="url"></label>
           <label><span>Message</span><textarea name="message" rows="6" required></textarea></label>
-          <button type="submit">Send listing enquiry</button>
+          <button type="submit">Submit</button>
           <p class="form-status" id="school-listing-enquiry-status" aria-live="polite"></p>
         </form>
       </section>
@@ -217,7 +217,7 @@ body{background:var(--sb-cream);color:var(--sb-ink)}
             term.textContent = billing === "yearly" ? "per year" : "per month";
             saving.textContent = billing === "yearly" ? "You save £20.88 versus monthly" : "Pay yearly and save £20.88";
             note.innerHTML = selectedPlan === "featured"
-              ? "<strong>Featured profile selected — " + (billing === "yearly" ? "£99 per year" : "£9.99 per month") + ".</strong> Tell us about your business below. Payment will be completed securely once Stripe checkout is connected."
+              ? "<strong>Featured profile selected — " + (billing === "yearly" ? "£99 per year" : "£9.99 per month") + ".</strong> Tell us about your business below. After you submit your details, you’ll continue to secure Stripe Checkout."
               : "<strong>Standard listing selected.</strong> Tell us about your business below.";
           };
           const choose = (plan) => {
@@ -236,17 +236,40 @@ body{background:var(--sb-cream);color:var(--sb-ink)}
             syncPlans();
           }));
           syncPlans();
+          const paymentState = new URLSearchParams(window.location.search).get("payment");
+          if (paymentState === "success") {
+            status.textContent = "Payment received. Thanks — your Featured profile is now awaiting Surfbooker review.";
+            track("featured_listing_payment_return");
+          } else if (paymentState === "cancelled") {
+            status.textContent = "Payment was cancelled. Your details have not been lost; you can try again when ready.";
+          }
           form.addEventListener("submit", async (event) => {
             event.preventDefault();
-            status.textContent = "Sending your enquiry...";
+            const submitButton = form.querySelector('button[type="submit"]');
+            submitButton.disabled = true;
+            status.textContent = selectedPlan === "featured" ? "Saving your details and opening secure checkout..." : "Sending your listing...";
+            const data = Object.fromEntries(new FormData(form).entries());
             try {
-              const response = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: encode(Object.fromEntries(new FormData(form).entries())) });
+              const response = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: encode(data) });
               if (!response.ok) throw new Error("Submission failed");
-              status.textContent = "Thanks. Your listing enquiry has been received.";
-              track("school_listing_enquiry");
+              track(selectedPlan === "featured" ? "featured_listing_started" : "standard_listing_enquiry");
+              if (selectedPlan === "featured") {
+                const checkout = await fetch("/.netlify/functions/create-listing-checkout", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ billing, email: data.email, businessName: data.school_name })
+                });
+                const checkoutData = await checkout.json().catch(() => ({}));
+                if (!checkout.ok || !checkoutData.url) throw new Error(checkoutData.error || "Checkout could not be started");
+                window.location.assign(checkoutData.url);
+                return;
+              }
+              status.textContent = "Thanks. Your Standard listing has been received for review.";
               form.reset();
             } catch (error) {
-              status.textContent = "Your enquiry could not be sent just now. Please try again or email hello@surfbooker.com.";
+              status.textContent = error?.message || "Your listing could not be sent just now. Please try again or email hello@surfbooker.com.";
+            } finally {
+              submitButton.disabled = false;
             }
           });
         })();
