@@ -14,7 +14,33 @@ def check(name, value):
     if match or 'preview.surfbooker.com' in value.lower():
         raise ValueError((name, value[max(0,match.start()-30):match.end()+50] if match else 'preview domain'))
 
+
+# Normalise only visible copy in recognised enquiry forms. Preserve the
+# form markup, submission target, validation and Netlify routing fields.
+enquiry_form = re.compile(r'<form\b(?P<attrs>[^>]*)>.*?</form\s*>', re.I | re.S)
+enquiry_label = re.compile(r'(>\s*)Your enquiry(\s*<)', re.I)
+enquiry_submit = re.compile(r'(<button\b[^>]*\btype=["\x27]submit["\x27][^>]*>\s*)Send enquiry(\s*</button\s*>)', re.I)
+shared_skip_link = '<a class="sb-skip-link" href="#main">Skip to content</a>'
+legacy_skip_link = '<a class="skip-link" href="#main">Skip to content</a>'
+
+def normalise_enquiry(match):
+    attrs = match['attrs']
+    if not (re.search(r'\bdata-netlify\b', attrs, re.I)
+            or re.search(r'\bclass=["\x27][^"\x27]*(?:enquiry|provider-form)', attrs, re.I)):
+        return match[0]
+    fragment = enquiry_label.sub(r'\g<1>Message\g<2>', match[0])
+    return enquiry_submit.sub(r'\g<1>Submit\g<2>', fragment)
+
+def normalise_editorial_markup(name, content):
+    content = enquiry_form.sub(normalise_enquiry, content)
+    if (name.startswith(('guides/', 'surf-lessons/', 'surf-hire/', 'surf-shops/'))
+            and shared_skip_link in content
+            and re.search(r'<main\b[^>]*\bid="main"', content, re.I)):
+        content = content.replace(legacy_skip_link, '')
+    return content
+
 def render(name, s, route):
+    s = normalise_editorial_markup(name, s)
     s = re.sub(r'<a\b[^>]*href="[^"]*"[^>]*>.*?</a>',lambda m: '' if hold.search(m[0].split('>')[0]) else m[0],s,flags=re.S|re.I)
     s = re.sub(r'<img [^>]*src="/accommodation/stays/(?:fistral-beach-hotel-and-spa|the-esplanade-hotel)/[^>]+>',f'<img src="{photo}" alt="Fistral Beach, Cornwall" fetchpriority="high">',s)
     s = s.replace('fistral-beach-surfers-sunset-', 'lic-cornwall-fistral-beach-')
