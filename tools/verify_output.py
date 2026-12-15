@@ -29,6 +29,9 @@ for p in sorted(root.rglob('*')):
         assert 'noindex' in text
         continue
     assert 'noindex' not in text.lower() and 'nofollow' not in text.lower(), p
+    if name.startswith('accommodation/stays/') and re.search(r'\\bReview pending\\b', text, re.I):
+        head = text.split('</head>',1)[0]
+        assert not re.search(r'\\b(?:our review|reviewed by Surfbooker|Surfbooker review|reviews?\\b)', head, re.I), p
     assert text.count('id="main"') == 1 and text.count('href="#main"') == 1, p
     if name.startswith(('guides/','surf-lessons/','surf-hire/','surf-shops/')):
         assert not re.search(r'class=["\\\'][^"\\\']*\\b(?:dg-nav|dg-jump|dg-hero-intro|dg-hero-actions)\\b', text, re.I), p
