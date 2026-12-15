@@ -45,5 +45,29 @@ class EditorialMarkupTests(unittest.TestCase):
                 self.assertEqual(normalise_editorial_markup(name, source), source)
 
 
+
+    def test_removes_only_retired_destination_blocks(self):
+        retired = (
+            '<nav class="dg-nav"><a href="/guides/">Guides</a></nav>'
+            '<nav class="dg-jump"><div><a href="#surf">Surf</a></div></nav>'
+            '<p class="dg-hero-intro">Old intro</p>'
+            '<div class="dg-hero-actions"><a href="#surf">Compare schools</a></div>'
+        )
+        retained = (
+            '<figure class="dg-hero-media"><img src="/beach.jpg" alt=""></figure>'
+            '<main id="main"><section id="surf"><a href="/guides/">Guides</a></section></main>'
+        )
+        self.assertEqual(normalise_editorial_markup("guides/bay/index.html", retired + retained), retained)
+        self.assertEqual(normalise_editorial_markup("contact/index.html", retired + retained), retired + retained)
+
+    def test_changes_comparison_copy_but_not_link_attributes_or_script_data(self):
+        head = '<meta name="description" content="Compare surf hire and check tides.">'
+        link = '<a href="/surf-lessons/bay/" data-note="Compare surf schools">Compare schools</a>'
+        script = '<script type="application/ld+json">{"name":"Compare schools"}</script>'
+        result = normalise_editorial_markup("guides/bay/index.html", head + link + script)
+        self.assertEqual(result, head.replace("Compare surf hire", "Find surf hire")
+                         + link.replace(">Compare schools<", ">Find surf schools<") + script)
+
+
 if __name__ == "__main__":
     unittest.main()
