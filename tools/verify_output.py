@@ -13,6 +13,8 @@ def verify(text, path):
     if blocked.search(normalized):
         raise ValueError(path)
 urls = set()
+titles = {}
+descriptions = {}
 digest = sha256()
 count = forms = 0
 for p in sorted(root.rglob('*')):
@@ -48,6 +50,12 @@ for p in sorted(root.rglob('*')):
     assert title_match and title_match.group(1).strip(), p
     desc_match = re.search(r'<meta\\s+name=["\\\']description["\\\']\\s+content=["\\\']([^"\\\']*)', text, re.I)
     assert desc_match and desc_match.group(1).strip(), p
+    title_key = unescape(title_match.group(1)).strip().casefold()
+    desc_key = unescape(desc_match.group(1)).strip().casefold()
+    assert title_key not in titles, (p, titles.get(title_key))
+    assert desc_key not in descriptions, (p, descriptions.get(desc_key))
+    titles[title_key] = p
+    descriptions[desc_key] = p
     urls.add(url)
     for attrs,body in re.findall(r'<form\b([^>]*)>(.*?)</form>',text,re.S|re.I):
         if 'data-netlify' not in attrs: continue
