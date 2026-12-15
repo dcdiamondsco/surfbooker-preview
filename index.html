@@ -873,11 +873,26 @@
       <article class="image-card category-card category-things inactive-card" aria-label="Things to do"><div class="image-card-content"><h3>Things to Do</h3><p>More coastal ideas are being added.</p></div></article>
     </div>
   </section>
+  <!-- MAP -->
+  <section class="home-section map-section" id="surf-map-section">
+    <div class="map-toolbar">
+      <div class="toolbar-copy">
+        <h2>Find your next surf destination.</h2>
+        <p>Use the Surfbooker map to explore surf destinations around the UK, then open each destination to plan everything around your session.</p>
+      </div>
+    </div>
+
+    <div class="map-wrap">
+      <div class="vector-load-note" id="vector-load-note">Loading Surfbooker map…</div>
+      <div id="surf-map"></div>
+    </div>
+  </section>
+
   <!-- REGIONS -->
   <section class="home-section" id="region-explorer">
     <div class="section-heading">
       <h2 class="section-title">Explore by region</h2>
-      <p class="section-copy">Start with the stretch of coast first, then drill into the best beach guides and surf schools inside it.</p>
+      <p class="section-copy">Start with the region, then drill into the best beach guides and surf schools inside it.</p>
     </div>
 
     <div class="region-strip">
@@ -929,7 +944,7 @@
         <div class="image-card-content"><h3>Southern England</h3></div>
       </a>
 
-      <a class="image-card destination-card region-card region-help" href="#destination-finder" aria-label="Help me decide">
+      <a class="image-card destination-card region-card region-help" href="/guides/" aria-label="Help me decide">
         <div class="image-card-content">
           <h3>Help me decide</h3>
         </div>
@@ -937,66 +952,7 @@
     </div>
   </section>
 
-  <!-- MAP -->
-  <section class="home-section map-section" id="surf-map-section">
-    <div class="map-toolbar">
-      <div class="toolbar-copy">
-        <h2>Find your next surf destination.</h2>
-        <p>Use the Surfbooker map to explore surf destinations around the UK, then open each destination to plan everything around your session.</p>
-      </div>
-    </div>
 
-    <div class="map-wrap">
-      <div class="vector-load-note" id="vector-load-note">Loading Surfbooker map…</div>
-      <div id="surf-map"></div>
-    </div>
-  </section>
-
-  <section class="home-section destination-finder" id="destination-finder" aria-labelledby="finder-title">
-    <div class="section-heading">
-      <h2 class="section-title" id="finder-title">Find the right surf destination</h2>
-      <p class="section-copy">Search our beach guides by beach, town or region.</p>
-    </div>
-    <label class="finder-search">
-      <span>Search destinations</span>
-      <input type="search" id="destination-search" placeholder="Search by beach, town or region" autocomplete="off">
-    </label>
-    <div class="finder-grid" aria-live="polite">
-      <article class="finder-card finder-westward-ho" data-destination-tags="beginner family space lively" style="background-image:url('/img/guides-westwardho-beach-front-480.webp')">
-        <p class="finder-location">North Devon</p><h3>Westward Ho!</h3><p>Broad sandy beach, three listed surf schools and village facilities close to the water.</p>
-        <a href="/guides/westward-ho/">Plan Westward Ho! &#8594;</a>
-      </article>
-      <article class="finder-card finder-croyde" data-destination-tags="lively" style="background-image:url('/img/lic-uk-destinations-croyde-480.webp')">
-        <p class="finder-location">North Devon</p><h3>Croyde</h3><p>A classic surf village known for powerful beach-break waves and a strong surf culture.</p>
-        <a href="/guides/croyde/">Explore Croyde &#8594;</a>
-      </article>
-      <article class="finder-card finder-saunton" data-destination-tags="beginner family space" style="background-image:url('/img/lic-uk-destinations-saunton-480.webp')">
-        <p class="finder-location">North Devon</p><h3>Saunton Sands</h3><p>A long sandy beach with plenty of room and forgiving waves on suitable days.</p>
-        <a href="/guides/saunton/">Explore Saunton &#8594;</a>
-      </article>
-      <article class="finder-card finder-woolacombe" data-destination-tags="family space lively" style="background-image:url('/img/lic-uk-destinations-woolacombe-480.webp')">
-        <p class="finder-location">North Devon</p><h3>Woolacombe</h3><p>A huge beach with surf schools, village facilities and plenty to do nearby.</p>
-        <a href="/guides/woolacombe/">Explore Woolacombe &#8594;</a>
-      </article>
-      <article class="finder-card finder-card-featured finder-llangennith" data-destination-tags="space lively" style="background-image:url('/img/lic-uk-destinations-llangennith-480.webp')">
-        <p class="finder-location">Gower, Wales</p><h3>Llangennith</h3><p>A vast Atlantic-facing beach with space, exposure and a proper surf-trip atmosphere.</p>
-        <a href="/guides/llangennith/">Explore Llangennith &#8594;</a>
-      </article>
-      <article class="finder-card finder-caswell-bay" data-destination-tags="beginner family" style="background-image:url('/img/lic-uk-destinations-caswell-bay-480.webp')">
-        <p class="finder-location">Gower, Wales</p><h3>Caswell Bay</h3><p>A compact, accessible sandy bay that can work well for coached first sessions.</p>
-        <a href="/guides/caswell-bay/">Explore Caswell Bay &#8594;</a>
-      </article>
-      <article class="finder-card finder-newgale" data-destination-tags="beginner family space" style="background-image:url('/img/lic-uk-destinations-newgale-480.webp')">
-        <p class="finder-location">Pembrokeshire, Wales</p><h3>Newgale</h3><p>A long, exposed beach with plenty of room and several options for lessons and equipment hire.</p>
-        <a href="/guides/newgale/">Explore Newgale &#8594;</a>
-      </article>
-      <article class="finder-card finder-fistral" data-destination-tags="lively" style="background-image:url('/img/fistral-beach-surfers-sunset-480.webp')">
-        <p class="finder-location">Cornwall</p><h3>Fistral Beach</h3><p>Newquay's best-known surf beach, with a lively setting and established surf services.</p>
-        <a href="/guides/fistral/">Explore Fistral Beach &#8594;</a>
-      </article>
-    </div>
-    <p class="finder-empty" hidden>No beaches match that search. Try a different place name.</p>
-  </section>
 
 
 
