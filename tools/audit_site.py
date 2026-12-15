@@ -119,6 +119,16 @@ def run(root, output, production):
             dest = resolve(url, target_href) if target_href else None
             if not dest or not (root / dest).exists(): flags.append("redirect_target_missing")
         if p.missing_alt: flags.append("missing_img_alt")
+        # Destination/location pages must not regress to the retired hidden UI or
+        # marketplace-style comparison positioning. The release branch exports
+        # reviewed static sources, so enforce this at the release gate.
+        destination_page = rel.startswith(("guides/", "surf-lessons/", "surf-hire/", "surf-shops/"))
+        if destination_page and re.search(r'class=["\\\'][^"\\\']*\\b(?:dg-nav|dg-jump|dg-hero-intro|dg-hero-actions)\\b', text, re.I):
+            flags.append("legacy_destination_ui")
+        if destination_page and len(re.findall(r'href=["\\\']#main["\\\']', text, re.I)) != 1:
+            flags.append("skip_link_count")
+        if destination_page and re.search(r'\\bcompare (?:surf schools|schools|surf shops|surf hire|surf lessons)\\b', text, re.I):
+            flags.append("comparison_positioning_review")
         dupes = sorted(i for i, n in Counter(p.ids).items() if n > 1)
         if dupes: flags.append("duplicate_id")
         delta = div_delta(text)
