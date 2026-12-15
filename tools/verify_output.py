@@ -94,6 +94,13 @@ for p in sorted(root.rglob('*')):
         if re.search(r'\b(enquiry|provider-form)\b', attrs, re.I):
             assert not re.search(r'>\s*Your enquiry\s*<', body, re.I), p
             assert not re.search(r'<button\b[^>]*type="submit"[^>]*>\s*Send enquiry\s*</button>', body, re.I), p
+        for control in re.findall(r'<(?:input|textarea|select)\\b[^>]*>', body, re.I):
+            if re.search(r'\\btype="(?:hidden|submit|button|reset)"', control, re.I): continue
+            if re.search(r'\\btype="checkbox"', control, re.I): continue
+            cid = re.search(r'\\bid="([^"]+)"', control, re.I)
+            named = re.search(r'\\b(?:aria-label|aria-labelledby)="[^"]+"', control, re.I)
+            labelled = bool(cid and re.search(r'<label\\b[^>]*\\bfor="'+re.escape(cid.group(1))+r'"', body, re.I))
+            assert labelled or named, (p, control[:180])
         forms += 1
 for p,text in html_pages:
     for asset in re.findall(r'<(?:img|script|source)\b[^>]*\bsrc="([^"]+)"', text, re.I):
