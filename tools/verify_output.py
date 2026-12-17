@@ -8,7 +8,8 @@ from html import unescape
 from release_validation import local_target, page_references, unlabelled_form_controls
 root = Path('dist')
 site = 'https://surfbooker.com'
-blocked = re.compile('newdawn|esplanadehotel|fistralbeachhotel|previewsurfbooker|boringdonhall|budockvean')
+# Letter-only forms of the names held in release.py.
+blocked = re.compile('newdawn|esplanadehotel|fistralbeachhotel|previewsurfbooker|boringdonhall|budockvean|carrickdhuholidaypark|emmausguesthouse')
 def verify(text, path):
     normalized = re.sub('[^a-z]', '', unquote(unescape(text)).lower())
     if blocked.search(normalized):
