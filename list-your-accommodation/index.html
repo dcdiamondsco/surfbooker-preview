@@ -1,6 +1,6 @@
 ﻿<!DOCTYPE html>
 <html lang="en-GB">
-<head>
+<head><meta name="robots" content="noindex, nofollow">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VTE8HWZG0S"></script>
 <script>
@@ -15,7 +15,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>List Your Accommodation on Surfbooker</title>
   <meta name="description" content="Tell Surfbooker about surf-friendly accommodation in Devon or Cornwall and why it works for a coastal trip.">
-  <meta name="robots" content="noindex, nofollow">
+  
   <link rel="canonical" href="https://surfbooker.com/list-your-accommodation/">
   <link rel="alternate" hreflang="en-GB" href="https://surfbooker.com/list-your-accommodation/">
   <meta name="theme-color" content="#0f2a33">
@@ -44,16 +44,17 @@
   <link rel="stylesheet" href="/site-navigation.css">
 </head>
 <body class="accommodation-page accommodation-owner-page">
-  <main>
+  <a class="sb-skip-link" href="#main">Skip to content</a>
+  <main id="main" tabindex="-1">
     <section class="accommodation-hero">
       <img src="/images/Accommodation.jpg" alt="Coastal accommodation overlooking the sea" fetchpriority="high" style="aspect-ratio:2000/3000">
       <div class="accommodation-hero-overlay"></div>
       
-      <a class="accommodation-hero-logo" href="/" aria-label="Surfbooker home"><img src="/images/brand/logo-transparent-fbs.png" alt="Surfbooker" style="aspect-ratio:1774/887"></a>
+      <a class="accommodation-hero-logo" href="/" aria-label="Surfbooker home"><img src="/images/brand/logo-transparent-fbs.png" alt="Surfbooker" style="aspect-ratio:1774/887" loading="lazy" decoding="async" srcset="/images/brand/logo-transparent-fbs-384.webp 384w, /images/brand/logo-transparent-fbs-640.webp 640w, /images/brand/logo-transparent-fbs-960.webp 960w, /images/brand/logo-transparent-fbs.png 1774w" sizes="(max-width: 700px) 192px, 256px"></a>
       <div class="accommodation-hero-content">
         
         
-        <h1>List your accommodation on Surfbooker</h1><p class="sb-hero-address">United Kingdom</p>
+        <h1>List your accommodation on Surfbooker</h1>
         <p>Tell us about your stay, who it suits and what makes it useful for a Devon or Cornwall surf trip.</p>
       </div>
     </section>
@@ -64,7 +65,7 @@
       <section class="accommodation-section owner-form-card">
         <form class="provider-form accommodation-form" id="accommodation-listing-form" name="accommodation-listing-enquiry" method="POST" action="/list-your-accommodation/" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="accommodation-listing-enquiry">
-          <p class="sr-only"><label>Do not fill this out if you’re human: <input name="bot-field"></label></p>
+          <p hidden class="sr-only"><label>Do not fill this out if you’re human: <input type="text" name="bot-field" autocomplete="off" tabindex="-1"></label></p>
           <label><span>Your name</span><input type="text" name="name" autocomplete="name" required></label>
           <label><span>Business / property name</span><input type="text" name="property_name" required></label>
           <label><span>Email address</span><input type="email" name="email" autocomplete="email" required></label>
@@ -86,15 +87,19 @@
           const status = document.getElementById("accommodation-listing-status");
           form.addEventListener("submit", async (event) => {
             event.preventDefault();
+        if (form.dataset.submitting === "true") return;
+        form.dataset.submitting = "true"; form.setAttribute("aria-busy", "true");
+        const submitButton = form.querySelector('[type="submit"]'); if (submitButton) submitButton.disabled = true;
+        
             status.textContent = "Sending your accommodation details...";
             try {
               const response = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(form)).toString() });
               if (!response.ok) throw new Error("Submission failed");
-              status.textContent = "Thanks - we’ve received your accommodation details and will be in touch.";
+              status.textContent = "Thanks — we’ve received your accommodation details and will be in touch.";
               form.reset();
             } catch (error) {
               status.textContent = "Your details could not be sent just now. Please try again or email hello@surfbooker.com.";
-            }
+            } finally { delete form.dataset.submitting; form.removeAttribute("aria-busy"); if (submitButton) submitButton.disabled = false; }
           });
         })();
       </script>
@@ -110,7 +115,7 @@
       <a href="/contact/">Contact</a>
     </nav>
     <nav class="sb-footer-group sb-footer-business" aria-label="Business links">
-      <a href="/list-your-school/">List or upgrade your surf school</a>
+      <a href="/list-your-school/">List your business</a>
       <a href="/list-your-accommodation/">List your accommodation</a>
     </nav>
     <nav class="sb-footer-group" aria-label="Legal links">

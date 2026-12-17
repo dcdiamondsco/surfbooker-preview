@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-GB">
-<head>
+<head><meta name="robots" content="noindex, nofollow">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VTE8HWZG0S"></script>
 <script>
@@ -15,7 +15,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact Surfbooker | General Questions and Surf School Enquiries</title>
   <meta name="description" content="Contact Surfbooker with a general question, surf lesson enquiry, listing update or surf school partnership request.">
-  <meta name="robots" content="noindex, nofollow">
+  
   <link rel="canonical" href="https://surfbooker.com/contact/">
   <link rel="alternate" hreflang="en-GB" href="https://surfbooker.com/contact/">
   <meta name="theme-color" content="#0f2a33">
@@ -25,12 +25,12 @@
   <meta property="og:title" content="Contact Surfbooker | General Questions and Surf School Enquiries">
   <meta property="og:description" content="Contact Surfbooker with a general question, surf lesson enquiry, listing update or surf school partnership request.">
   <meta property="og:url" content="https://surfbooker.com/contact/">
-  <meta property="og:image" content="https://surfbooker.com/images/Surfer%20on%20wave%202.avif">
+  <meta property="og:image" content="https://surfbooker.com/img/social/surfer-on-wave-2-c4b90de0a7b8.jpg">
   <meta property="og:image:alt" content="Surfbooker branding for Devon surf lessons">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Contact Surfbooker | General Questions and Surf School Enquiries">
   <meta name="twitter:description" content="Contact Surfbooker with a general question, surf lesson enquiry, listing update or surf school partnership request.">
-  <meta name="twitter:image" content="https://surfbooker.com/images/Surfer%20on%20wave%202.avif">
+  <meta name="twitter:image" content="https://surfbooker.com/img/social/surfer-on-wave-2-c4b90de0a7b8.jpg">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
@@ -109,20 +109,25 @@
     .contact-form button[type="submit"] { padding: 0.95rem 1.8rem; font-weight: 700; }
     .contact-form button[type="submit"]:hover { background: #1c8fa0; }
   </style>
+
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="504">
+  <meta property="og:image:height" content="630">
 </head>
 <body>
+  <a class="sb-skip-link" href="#main">Skip to content</a>
   
   <header class="photo-hero" style="--photo-hero-image: url('/images/Surfer%20on%20wave%202.avif')">
     <div class="photo-hero-inner">
       <div class="photo-hero-top">
-        <a href="/" aria-label="Surfbooker home"><img src="/images/brand/logo-transparent-fbs.png" alt="Surfbooker logo" style="aspect-ratio:1774/887"></a>
+        <a href="/" aria-label="Surfbooker home"><img src="/images/brand/logo-transparent-fbs.png" alt="Surfbooker logo" style="aspect-ratio:1774/887" srcset="/images/brand/logo-transparent-fbs-384.webp 384w, /images/brand/logo-transparent-fbs-640.webp 640w, /images/brand/logo-transparent-fbs-960.webp 960w, /images/brand/logo-transparent-fbs.png 1774w" sizes="(max-width: 700px) 192px, 256px"></a>
         <nav class="photo-hero-nav" aria-label="Primary navigation">
           <a href="/guides/">Beach guides</a><a href="/surf-lessons/">Surf lessons</a><a href="/surf-hire/">Surf hire</a><a href="/accommodation/">Accommodation</a><a href="/contact/">Contact</a>
         </nav>
       </div>
       <div class="photo-hero-copy">
   
-        <h1>How can we help?</h1><p class="sb-hero-address">United Kingdom</p>
+        <h1>How can we help?</h1>
         <p class="photo-hero-intro">Have a question about Surfbooker, a listed surf school or working with us? Send us a message and we&#39;ll get back to you as soon as possible.</p>
         
       </div>
@@ -130,7 +135,7 @@
   </header>
   <div class="simple-shell has-photo-hero">
     
-    <main>
+    <main id="main" tabindex="-1">
       
       
       
@@ -148,10 +153,10 @@
       <section class="simple-card">
         <form class="contact-form" id="general-contact-form" name="general-contact" method="POST" action="/contact/" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="general-contact">
-          <p class="sr-only"><label>Do not fill this out if you're human: <input name="bot-field"></label></p>
+          <p hidden class="sr-only"><label>Do not fill this out if you're human: <input type="text" name="bot-field" autocomplete="off" tabindex="-1"></label></p>
           <label><span>Name</span><input type="text" name="name" required></label>
           <label><span>Email address</span><input type="email" name="email" required></label>
-          <label><span>Phone number</span><input type="tel" name="phone"></label>
+          <label><span>Phone number</span><input type="tel" name="phone" autocomplete="tel"></label>
           <label>
             <span>Subject</span>
             <select name="subject" required>
@@ -177,14 +182,23 @@
         </form>
         <script>
           const generalContactForm = document.getElementById("general-contact-form");
+          if (new URLSearchParams(location.search).get("topic") === "website-problem") {
+            const subject = generalContactForm?.elements.namedItem("subject");
+            if (subject && !subject.value) subject.value = "Website problem";
+          }
           const generalContactStatus = document.getElementById("general-contact-status");
 
           function encodeGeneralContact(data) {
             return Object.keys(data).map((key) => encodeURIComponent(key) + "=" + encodeURIComponent(data[key])).join("&");
           }
 
+          const managedSubmitButton = generalContactForm.querySelector('button[type="submit"]');
+          let submitInFlight = false;
           generalContactForm.addEventListener("submit", async (event) => {
             event.preventDefault();
+            if (submitInFlight) return;
+            submitInFlight = true;
+            managedSubmitButton.disabled = true;
             generalContactStatus.textContent = "Sending your message...";
 
             const payload = {
@@ -212,7 +226,10 @@
               generalContactStatus.textContent = "Message sent. Surfbooker will get back to you as soon as possible.";
               generalContactForm.reset();
             } catch (error) {
-              generalContactStatus.textContent = "Your message could not be sent just now. Please try again or email hello@surfbooker.com.";
+              generalContactStatus.textContent = "We couldn’t send your message. Your details are still here. Try again or email hello@surfbooker.com.";
+            } finally {
+              submitInFlight = false;
+              managedSubmitButton.disabled = false;
             }
           });
         </script>
@@ -230,7 +247,7 @@
       <a href="/contact/">Contact</a>
     </nav>
     <nav class="sb-footer-group sb-footer-business" aria-label="Business links">
-      <a href="/list-your-school/">List or upgrade your surf school</a>
+      <a href="/list-your-school/">List your business</a>
       <a href="/list-your-accommodation/">List your accommodation</a>
     </nav>
     <nav class="sb-footer-group" aria-label="Legal links">

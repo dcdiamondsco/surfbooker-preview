@@ -2,7 +2,7 @@
       --navy: #0f2a33;
       --cream: #f4efe4;
       --text: #17343d;
-      --muted: #6d7b7f;
+      --muted: #5a6669;
       --accent: #55b8c8;
       --line: rgba(15, 42, 51, 0.14);
       --white: #ffffff;
@@ -581,6 +581,15 @@
       border-color: var(--accent);
     }
 
+    a:focus-visible,
+    button:focus-visible,
+    .booking-form input:focus-visible,
+    .booking-form select:focus-visible,
+    .booking-form textarea:focus-visible {
+      outline: 3px solid #0d8ea6;
+      outline-offset: 3px;
+    }
+
     .booking-form textarea {
       resize: vertical;
     }
@@ -592,7 +601,7 @@
     }
 
     .field-note {
-      color: var(--muted);
+      color: #57676c;
       font-size: 0.75rem;
       line-height: 1.45;
     }
@@ -632,8 +641,8 @@
     }
 
     .party-counter-button {
-      width: 34px;
-      height: 34px;
+      width: 44px;
+      height: 44px;
       border: 1px solid var(--line);
       border-radius:4px;
       background: #fff;

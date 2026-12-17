@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-GB">
-<head>
+<head><meta name="robots" content="noindex, nofollow">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VTE8HWZG0S"></script>
 <script>
@@ -15,7 +15,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Discovery Surf School Surf Hire | Surfbooker</title>
   <meta name="description" content="Discovery Surf School surf-hire details on Surfbooker, including equipment, published pricing, collection context and source links.">
-  <meta name="robots" content="noindex, nofollow">
+  
   <link rel="canonical" href="https://surfbooker.com/surf-hire/providers/discovery-surf-school/">
   <link rel="alternate" hreflang="en-GB" href="https://surfbooker.com/surf-hire/providers/discovery-surf-school/">
   <meta name="theme-color" content="#0f2a33">
@@ -84,16 +84,18 @@
   <link rel="stylesheet" href="/site-navigation.css">
 </head>
 <body>
+  <a class="sb-skip-link" href="#main">Skip to content</a>
   
   <div class="simple-shell hire-image-first-page">
     
-    <main>
+    <main id="main" tabindex="-1">
       
       
       <section class="simple-hero simple-hero-image" style="--simple-hero-image: url('/guides/bigbury-on-sea/zoomed%20out%20view.jpeg')">
-        <a class="simple-hero-overlay-logo" href="/" aria-label="Surfbooker home"><img src="/images/brand/logo-transparent-fbs.png" alt="Surfbooker" style="aspect-ratio:1774/887"></a>
+        <a class="simple-hero-overlay-logo" href="/" aria-label="Surfbooker home"><img src="/images/brand/logo-transparent-fbs.png" alt="Surfbooker" style="aspect-ratio:1774/887" srcset="/images/brand/logo-transparent-fbs-384.webp 384w, /images/brand/logo-transparent-fbs-640.webp 640w, /images/brand/logo-transparent-fbs-960.webp 960w, /images/brand/logo-transparent-fbs.png 1774w" sizes="(max-width: 700px) 192px, 256px"></a>
         
-        <h1>Discovery Surf School Surf Hire</h1><p class="sb-hero-address">Bigbury-on-Sea &amp; Bantham, Devon</p>
+        <h1>Discovery Surf School Surf Hire</h1>
+        <p class="sb-hero-address">Bigbury-on-Sea</p>
         <p>South Devon surf school with equipment hire serving Bigbury-on-Sea and Bantham.</p>
         
       </section>
@@ -192,7 +194,7 @@
         <input type="hidden" name="provider_slug" value="discovery-surf-school">
         <input type="hidden" name="hire_location" value="Bigbury-on-Sea">
         <input type="hidden" name="source_page" value="/surf-hire/providers/discovery-surf-school/">
-        <p class="sr-only"><label>Do not fill this out if you&rsquo;re human: <input name="bot-field"></label></p>
+        <p hidden class="sr-only"><label>Do not fill this out if you&rsquo;re human: <input type="text" name="bot-field" autocomplete="off" tabindex="-1"></label></p>
         <label><span>Full name</span><input type="text" name="full_name" autocomplete="name" required></label>
         <label><span>Email address</span><input type="email" name="email" autocomplete="email" required></label>
         <label><span>Mobile number</span><input type="tel" name="mobile" autocomplete="tel" required></label>
@@ -210,28 +212,37 @@
         (() => {
           const form = document.getElementById("hire-enquiry-discovery-surf-school");
           const status = document.getElementById("hire-enquiry-discovery-surf-school-status");
+          const button = form.querySelector('button[type="submit"]');
+          let sending = false;
           const encodeHireEnquiry = (data) => Object.keys(data).map((key) => encodeURIComponent(key) + "=" + encodeURIComponent(data[key])).join("&");
           form.addEventListener("submit", async (event) => {
             event.preventDefault();
-            status.textContent = "Sending hire enquiry...";
-            const payload = Object.fromEntries(new FormData(form).entries());
+            if (sending) return;
+            sending = true;
+            button.disabled = true;
+            status.textContent = "Sending your hire enquiry…";
             try {
+              const payload = Object.fromEntries(new FormData(form).entries());
               const response = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: encodeHireEnquiry(payload) });
               if (!response.ok) throw new Error("Submission failed");
-              status.textContent = "Thanks - your surf hire enquiry has been received. We’ll be in touch as soon as possible.";
-              const activityPayload = encodeHireEnquiry({
-                "form-name": "site-activity",
-                event_type: "enquiry",
-                event_target: "discovery-surf-school",
-                event_detail: form.elements["preferred_hire_date"].value,
-                page_url: window.location.pathname,
-                timestamp: new Date().toISOString()
-              });
-              if (navigator.sendBeacon) navigator.sendBeacon("/", new Blob([activityPayload], { type: "application/x-www-form-urlencoded" }));
-              else fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: activityPayload, keepalive: true }).catch(() => {});
               form.reset();
+              status.textContent = "Thanks, we’ve received your hire enquiry. No equipment has been reserved yet.";
+              try {
+                const activityPayload = encodeHireEnquiry({
+                  "form-name": "site-activity",
+                  event_type: "enquiry",
+                  event_target: "discovery-surf-school",
+                  page_url: window.location.pathname,
+                  timestamp: new Date().toISOString()
+                });
+                if (navigator.sendBeacon) navigator.sendBeacon("/", new Blob([activityPayload], { type: "application/x-www-form-urlencoded" }));
+                else fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: activityPayload, keepalive: true }).catch(() => {});
+              } catch { /* Optional analytics must not affect enquiry feedback. */ }
             } catch (error) {
-              status.textContent = "The enquiry could not be sent just now. Please try again or email hello@surfbooker.com.";
+              status.textContent = "We couldn’t confirm your enquiry was sent. Your details are still here. Try again or email hello@surfbooker.com.";
+            } finally {
+              sending = false;
+              button.disabled = false;
             }
           });
         })();
@@ -261,7 +272,7 @@
       <a href="/contact/">Contact</a>
     </nav>
     <nav class="sb-footer-group sb-footer-business" aria-label="Business links">
-      <a href="/list-your-school/">List or upgrade your surf school</a>
+      <a href="/list-your-school/">List your business</a>
       <a href="/list-your-accommodation/">List your accommodation</a>
     </nav>
     <nav class="sb-footer-group" aria-label="Legal links">
@@ -273,5 +284,29 @@
   </footer>
   
   </div>
+<script data-sb-preferred-date-check>
+(() => {
+  const input = document.querySelector('input[type="date"][name="preferred_date"],input[type="date"][name="preferred_hire_date"]');
+  if (!input || !input.form) return;
+  const form = input.form;
+  const formatter = new Intl.DateTimeFormat("en-GB", {timeZone:"Europe/London", year:"numeric", month:"2-digit", day:"2-digit"});
+  const refresh = () => {
+    const parts = Object.fromEntries(formatter.formatToParts(new Date()).map(({type,value}) => [type,value]));
+    input.min = parts.year + "-" + parts.month + "-" + parts.day;
+    input.setCustomValidity(input.validity.rangeUnderflow ? "Choose a date today or later." : "");
+  };
+  for (const name of ["input","change","focus"]) input.addEventListener(name, refresh);
+  window.addEventListener("pageshow", refresh);
+  form.addEventListener("reset", () => setTimeout(refresh, 0));
+  form.addEventListener("submit", (event) => {
+    refresh();
+    if (input.validity.valid) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    input.reportValidity();
+  }, true);
+  refresh();
+})();
+</script>
 </body>
 </html>
