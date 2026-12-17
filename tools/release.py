@@ -7,7 +7,12 @@ from urllib.parse import unquote
 
 os.chdir(Path(__file__).resolve().parents[1])
 origin = 'https://surfbooker.com'
-hold = re.compile(r'fistral[\W_]*beach[\W_]*hotel|esplanade[\W_]*hotel|new[\W_]*dawn|boringdon[\W_]*hall|budock[\W_]*vean', re.I)
+# Held as plain 404s, with no redirects.
+# Carrick Dhu Holiday Park: its operator asked on 16 November 2026 not to be included.
+# Emmaus Guest House: the owner emailed on 12 November 2026 to say they no longer
+# operate as a B&B and asked not to be listed.
+# The Carrick (/accommodation/stays/the-carrick/) is a different, live property.
+hold = re.compile(r'fistral[\W_]*beach[\W_]*hotel|esplanade[\W_]*hotel|new[\W_]*dawn|boringdon[\W_]*hall|budock[\W_]*vean|carrick[\W_]*dhu[\W_]*holiday[\W_]*park|emmaus[\W_]*guest[\W_]*house', re.I)
 photo = '/img/lic-cornwall-fistral-beach-1200.webp'
 def check(name, value):
     match = hold.search(unquote(unescape(value)))
