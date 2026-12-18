@@ -199,7 +199,7 @@
 
     .toolbar-copy p {
       margin: 0;
-      color: #68797e;
+      color: #58666a;
       font-size: 14px;
     }
 
@@ -340,6 +340,7 @@
       min-width: 215px;
     }
 
+    .surf-popup .popup-photo { display:block; width:100%; height:auto; aspect-ratio:480 / 210; object-fit:cover; border-radius:8px; margin:0 0 .65rem; }
     .surf-popup .popup-label {
       display: block;
       margin-bottom: 5px;
@@ -483,6 +484,19 @@
     }
   </style>
   <link rel="stylesheet" href="/site-navigation.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Surfbooker">
+  <meta property="og:title" content="Explore UK Surf Spots | Surfbooker">
+  <meta property="og:description" content="Explore surf spots across Devon, Cornwall, Wales, Dorset and the UK. Choose a surf destination and plan your trip with Surfbooker.">
+  <meta property="og:url" content="https://surfbooker.com/explore.html">
+  <meta property="og:image" content="https://surfbooker.com/img/fistral-bay-evening-otto-domes-1200.webp">
+  <meta property="og:image:alt" content="Fistral Beach, Cornwall">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="799">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Explore UK Surf Spots | Surfbooker">
+  <meta name="twitter:description" content="Explore surf spots across Devon, Cornwall, Wales, Dorset and the UK. Choose a surf destination and plan your trip with Surfbooker.">
+  <meta name="twitter:image" content="https://surfbooker.com/img/fistral-bay-evening-otto-domes-1200.webp">
 </head>
 
 <body>
@@ -490,7 +504,7 @@
 
   <header class="site-header">
     <a class="brand" href="/" aria-label="Surfbooker home">
-      <img src="/images/brand/logo-transparent-fbs.png" alt="Surfbooker" style="aspect-ratio:1774/887">
+      <img src="/images/brand/logo-transparent-fbs.png" alt="Surfbooker" style="aspect-ratio:1774/887" srcset="/images/brand/logo-transparent-fbs-384.webp 384w, /images/brand/logo-transparent-fbs-640.webp 640w, /images/brand/logo-transparent-fbs-960.webp 960w, /images/brand/logo-transparent-fbs.png 1774w" sizes="(max-width: 700px) 192px, 256px">
     </a>
   </header>
 
@@ -521,7 +535,7 @@
 
     <div class="map-wrap">
       <div class="vector-load-note" id="vector-load-note">Loading Surfbooker map...</div>
-      <div id="surf-map"></div>
+      <div id="surf-map" aria-label="Map of UK surf destinations"></div>
     </div>
 
   </main>
@@ -548,10 +562,7 @@
   </footer>
 
   <script src="/vendor/leaflet/leaflet.js"></script>
-  <script src="/scotland-destinations.js"></script>
-  <script src="/northeast-destinations.js"></script>
-  <script src="/northern-ireland-destinations.js"></script>
-  <script src="/southern-england-destinations.js"></script>
+  <script src="/surf-destinations.js"></script>
 
   <script>
     /* =========================
@@ -570,216 +581,12 @@
       dorset:   { centre: [50.70, -2.45], zoom: 9 }
     };
 
-    /* =========================
-       SURF SPOTS ONLY
-
-       Change the URL to the final
-       destination hub when each one
-       is built.
-    ========================== */
-
-    const surfSpots = [
-      ...(window.scotlandDestinations || []),
-      ...(window.northeastDestinations || []),
-      ...(window.northernIrelandDestinations || []),
-      ...(window.southernEnglandDestinations || []),
-      /* DEVON */
-      {
-        title: "Westward Ho!",
-        region: "devon",
-        lat: 51.039,
-        lng: -4.238,
-        description: "Long sandy beach with plenty of room and a choice of surf schools.",
-        url: "guides/westward-ho/"
-      },
-      {
-        title: "Saunton Sands",
-        region: "devon",
-        lat: 51.116,
-        lng: -4.229,
-        description: "Long, mellow walls and one of North Devon's most popular longboarding beaches.",
-        url: "guides/saunton/"
-      },
-      {
-        title: "Croyde Bay",
-        region: "devon",
-        lat: 51.130,
-        lng: -4.238,
-        description: "Classic North Devon beach break known for powerful, high-quality waves.",
-        url: "guides/croyde/"
-      },
-      {
-        title: "Putsborough Sands",
-        region: "devon",
-        lat: 51.149,
-        lng: -4.218,
-        description: "A more sheltered option at the southern end of Woolacombe Sands.",
-        url: "guides/putsborough/"
-      },
-      {
-        title: "Woolacombe",
-        region: "devon",
-        lat: 51.173,
-        lng: -4.210,
-        description: "Huge sandy beach with plenty of peaks and options for different abilities.",
-        url: "guides/woolacombe/"
-      },
-      {
-        title: "Lynmouth",
-        region: "devon",
-        lat: 51.231,
-        lng: -3.831,
-        description: "North Devon point break best left to experienced surfers when it is working.",
-        url: "guides/lynmouth/"
-      },
-      {
-        title: "Bantham",
-        region: "devon",
-        lat: 50.280,
-        lng: -3.890,
-        description: "Popular South Devon surf beach beside the Avon estuary.",
-        url: "guides/bantham/"
-      },
-      {
-        title: "Bigbury-on-Sea",
-        region: "devon",
-        lat: 50.284,
-        lng: -3.900,
-        description: "South Devon beach overlooking Burgh Island with surf on the right conditions.",
-        url: "guides/bigbury-on-sea/"
-      },
-      {
-        title: "Challaborough",
-        region: "devon",
-        lat: 50.281,
-        lng: -3.898,
-        description: "Compact South Devon beach tucked into the bay beside Bigbury.",
-        url: "guides/challaborough/"
-      },
-
-      /* CORNWALL - destination hubs can be added later */
-      {
-        title: "Fistral Beach",
-        region: "cornwall",
-        lat: 50.415,
-        lng: -5.100,
-        description: "One of Britain's best-known surf beaches on the edge of Newquay.",
-        url: "/guides/fistral/"
-      },
-      {
-        title: "Watergate Bay",
-        region: "cornwall",
-        lat: 50.442,
-        lng: -5.043,
-        description: "Wide sandy Cornish beach with plenty of space and consistent Atlantic swell.",
-        url: "/guides/watergate-bay/"
-      },
-      {
-        title: "Polzeath",
-        region: "cornwall",
-        lat: 50.573,
-        lng: -4.919,
-        description: "Popular North Cornwall surf beach with a strong beginner scene.",
-        url: "/guides/polzeath/"
-      },
-      {
-        title: "Perranporth",
-        region: "cornwall",
-        lat: 50.344,
-        lng: -5.154,
-        description: "Long exposed beach with plenty of peaks along the Cornish coast.",
-        url: ""
-      },
-      {
-        title: "Sennen Cove",
-        region: "cornwall",
-        lat: 50.077,
-        lng: -5.699,
-        description: "Beautiful far-west Cornwall surf beach close to Land's End.",
-        url: ""
-      },
-
-      /* WALES */
-      {
-        title: "Llangennith",
-        region: "wales",
-        lat: 51.605,
-        lng: -4.304,
-        description: "Exposed Gower beach and one of South Wales' best-known surf spots.",
-        url: "/guides/llangennith/"
-      },
-      { title: "Rhossili Bay", region: "wales", lat: 51.568, lng: -4.294, description: "Landmark west Gower bay with a dramatic clifftop approach.", url: "/guides/rhossili-bay/" },
-      { title: "Caswell Bay", region: "wales", lat: 51.570, lng: -4.034, description: "Accessible sandy Gower bay suited to families and lessons on suitable days.", url: "/guides/caswell-bay/" },
-      { title: "Langland Bay", region: "wales", lat: 51.567, lng: -4.010, description: "Popular Swansea-side reef and beach setup for capable surfers.", url: "/guides/langland-bay/" },
-      { title: "Oxwich Bay", region: "wales", lat: 51.554, lng: -4.150, description: "Sheltered south Gower bay that works when swell direction lines up.", url: "/guides/oxwich-bay/" },
-      { title: "Port Eynon", region: "wales", lat: 51.545, lng: -4.213, description: "Sheltered Gower village beach and occasional small-wave alternative.", url: "/guides/port-eynon/" },
-      {
-        title: "Newgale",
-        region: "wales",
-        lat: 51.854,
-        lng: -5.127,
-        description: "Long Pembrokeshire beach popular with surfers and watersports visitors.",
-        url: "/guides/newgale/"
-      },
-      {
-        title: "Freshwater West",
-        region: "wales",
-        lat: 51.657,
-        lng: -5.058,
-        description: "Powerful Pembrokeshire beach break for more experienced surfers.",
-        url: "/guides/freshwater-west/"
-      },
-      { title: "Whitesands", region: "wales", lat: 51.897, lng: -5.297, description: "Scenic exposed beach near St Davids with broad surf appeal.", url: "/guides/whitesands/" },
-      { title: "Broad Haven", region: "wales", lat: 51.780, lng: -5.103, description: "Village-backed sandy beach for learners and families on suitable days.", url: "/guides/broad-haven/" },
-      { title: "Manorbier", region: "wales", lat: 51.644, lng: -4.800, description: "Compact Pembrokeshire bay with a punchier reef-influenced surf character.", url: "/guides/manorbier/" },
-      { title: "Freshwater East", region: "wales", lat: 51.646, lng: -4.866, description: "Sheltered sandy bay and conditional small-wave alternative.", url: "/guides/freshwater-east/" },
-      { title: "Marloes Sands", region: "wales", lat: 51.721, lng: -5.207, description: "Remote-feeling Pembrokeshire beach for capable, self-sufficient surfers.", url: "/guides/marloes-sands/" },
-      { title: "Nolton Haven", region: "wales", lat: 51.821, lng: -5.106, description: "Compact Pembrokeshire cove that works in the right conditions.", url: "/guides/nolton-haven/" },
-      {
-        title: "Rhosneigr",
-        region: "wales",
-        lat: 53.228,
-        lng: -4.520,
-        description: "Anglesey surf and watersports base with accessible beaches and village facilities.",
-        url: "/guides/rhosneigr/"
-      },
-      {
-        title: "Hell's Mouth",
-        region: "wales",
-        lat: 52.822,
-        lng: -4.550,
-        description: "Long, exposed Llŷn Peninsula beach for condition-aware surfers.",
-        url: "/guides/hells-mouth-porth-neigwl/"
-      },
-      {
-        title: "Rest Bay",
-        region: "wales",
-        lat: 51.493,
-        lng: -3.729,
-        description: "Porthcawl's established surf beach with lessons and visitor facilities.",
-        url: "/guides/rest-bay-porthcawl/"
-      },
-
-      /* DORSET */
-      {
-        title: "Bournemouth",
-        region: "dorset",
-        lat: 50.714,
-        lng: -1.875,
-        description: "South coast surf option that can come alive when conditions line up.",
-        url: ""
-      },
-      {
-        title: "Kimmeridge Bay",
-        region: "dorset",
-        lat: 50.611,
-        lng: -2.130,
-        description: "Reef and point-style waves on Dorset's Jurassic Coast.",
-        url: ""
-      },
-
-    ];
-
+    const surfSpots = Array.isArray(window.surfbookerAllDestinations) ? window.surfbookerAllDestinations : [];
+    const regionNames = {
+      devon: "Devon", cornwall: "Cornwall", wales: "Wales", scotland: "Scotland",
+      northeast: "Northeast & Yorkshire", "northern-ireland": "Northern Ireland",
+      "southern-england": "Southern England", dorset: "Dorset"
+    };
 
     /* =========================
        MAP SETUP
@@ -872,7 +679,7 @@
 
     const markerIcon = L.divIcon({
       className: "surf-marker-wrap",
-      html: '<div class="surf-marker"><img src="/images/brand/logo-transparent-fbs.png" alt="" style="aspect-ratio:1774/887" loading="lazy" decoding="async"></div>',
+      html: '<div class="surf-marker"><img src="/images/brand/logo-transparent-fbs.png" alt="" style="aspect-ratio:1774/887" loading="lazy" decoding="async" srcset="/images/brand/logo-transparent-fbs-384.webp 384w, /images/brand/logo-transparent-fbs-640.webp 640w, /images/brand/logo-transparent-fbs-960.webp 960w, /images/brand/logo-transparent-fbs.png 1774w" sizes="(max-width: 700px) 192px, 256px"></div>',
       iconSize: [38, 38],
       iconAnchor: [19, 19],
       popupAnchor: [0, -20]
@@ -880,25 +687,42 @@
 
     const markers = [];
 
-    surfSpots.filter(spot => spot.url).forEach(spot => {
-      const marker = L.marker(
-        [spot.lat, spot.lng],
-        { icon: markerIcon }
-      ).addTo(map);
-
-      const destinationAction = spot.url
-        ? `<a class="popup-link" href="${spot.url}">View destination &#8594;</a>`
-        : `<span class="popup-coming-soon">Destination page coming soon</span>`;
-
-      marker.bindPopup(`
-        <div class="surf-popup">
-          <span class="popup-label">Surf destination</span>
-          <h3>${spot.title}</h3>
-          <p>${spot.description}</p>
-          ${destinationAction}
-        </div>
-      `);
-
+    surfSpots.filter(spot => spot.url && Number.isFinite(spot.lat) && Number.isFinite(spot.lng)).forEach(spot => {
+      const marker = L.marker([spot.lat, spot.lng], {
+        icon: markerIcon, title: spot.title, alt: spot.title
+      }).addTo(map);
+      const popup = document.createElement("div");
+      popup.className = "surf-popup";
+      let photo;
+      if (spot.image) {
+        photo = document.createElement("img");
+        photo.className = "popup-photo";
+        photo.alt = "";
+        photo.width = 480;
+        photo.height = 210;
+        photo.decoding = "async";
+        photo.addEventListener("error", () => {
+          photo.remove();
+          if (marker.getPopup().isOpen()) marker.getPopup().update();
+        }, { once: true });
+        popup.append(photo);
+      }
+      const region = document.createElement("span");
+      region.className = "popup-label";
+      region.textContent = regionNames[spot.region] || "UK coast";
+      const title = document.createElement("h3");
+      title.textContent = spot.title;
+      const summary = document.createElement("p");
+      summary.textContent = spot.description || "See the guide for beach access and local surf information.";
+      const link = document.createElement("a");
+      link.className = "popup-link";
+      link.href = spot.url;
+      link.textContent = "Read the surf guide";
+      popup.append(region, title, summary, link);
+      marker.bindPopup(popup, { minWidth: 190, maxWidth: 270 });
+      if (photo) marker.on("popupopen", () => {
+        if (!photo.hasAttribute("src")) photo.src = spot.image;
+      });
       markers.push({ marker, spot });
     });
 

@@ -4,7 +4,7 @@
   --food-paper: #f5f4ef;
   --food-paper-deep: #e8ece7;
   --food-white: #ffffff;
-  --food-muted: #62767b;
+  --food-muted: #56676b;
   --food-line: #d5ddda;
   --food-accent: #dce9e8;
   --food-radius: 22px;
@@ -161,7 +161,7 @@ body.food-venue-page {
 }
 
 .food-section-label {
-  color: #5d7c82;
+  color: #4e686d;
 }
 
 .food-section h2,

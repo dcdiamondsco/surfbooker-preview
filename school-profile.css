@@ -2,7 +2,7 @@
       --navy: #0f2a33;
       --cream: #f4efe4;
       --text: #17343d;
-      --muted: #6d7b7f;
+      --muted: #5a6669;
       --accent: #55b8c8;
       --line: rgba(15, 42, 51, 0.14);
       --white: #ffffff;
@@ -601,7 +601,7 @@
     }
 
     .field-note {
-      color: var(--muted);
+      color: #57676c;
       font-size: 0.75rem;
       line-height: 1.45;
     }

@@ -41,7 +41,7 @@
         card.innerHTML = '<p class="finder-location">' + escapeHtml(regionLabels[destination.region] || destination.region) + '</p>' +
           '<h3>' + escapeHtml(destination.title) + '</h3>' +
           '<p>' + escapeHtml(destination.description) + '</p>' +
-          '<a href="' + escapeHtml(destination.url) + '">Explore ' + escapeHtml(destination.title) + ' &#8594;</a>';
+          '<a href="' + escapeHtml(destination.url) + '">Explore ' + escapeHtml(destination.title) + '</a>';
         grid.appendChild(card);
       });
       Array.from(grid.querySelectorAll('.finder-card')).forEach(function (card, index) {
@@ -58,20 +58,63 @@
     var cards = document.querySelectorAll('[data-destination-tags]');
     var empty = document.querySelector('.finder-empty');
     var search = document.querySelector('#destination-search');
+    var status = document.querySelector('#destination-search-status');
     var activeFilter = 'all';
+    function normaliseSearch(value) {
+      return value.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
+        .replace(/['’‘]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    }
+    var entries = Array.from(cards).map(function (card, index) {
+      var title = normaliseSearch(card.querySelector('h3').textContent);
+      var locationLabel = card.querySelector('.finder-location');
+      var region = normaliseSearch(locationLabel ? locationLabel.textContent : '');
+      var text = Array.from(card.querySelectorAll('h3, p')).map(function (element) { return element.textContent; });
+      var link = card.querySelector('a[href]');
+      var slug = link ? new URL(link.getAttribute('href'), window.location.origin).pathname.split('/').filter(Boolean).pop() || '' : '';
+      return {card: card, index: index, title: title, region: region, slug: normaliseSearch(slug), words: normaliseSearch(text.join(' ') + ' ' + slug).split(' ')};
+    });
+    function rankMatch(entry, query, terms) {
+      if (!query || entry.title === query) return 0;
+      if (entry.slug === query) return 1;
+      if (entry.title.startsWith(query)) return 2;
+      function matches(words) { return terms.every(function (term) { return words.some(function (word) { return word.startsWith(term); }); }); }
+      if (matches(entry.title.split(' '))) return 3;
+      if (matches(entry.region.split(' '))) return 4;
+      if (matches(entry.words)) return 5;
+      return -1;
+    }
+    var previousOrder = entries.map(function (entry) { return entry.index; }).join(',');
     function updateResults() {
-      var query = search ? search.value.trim().toLowerCase() : '';
-      var visible = 0;
-      cards.forEach(function (card) {
+      var query = search ? normaliseSearch(search.value) : '';
+      var terms = query ? query.split(' ') : [];
+      var visible = [];
+      var hidden = [];
+      entries.forEach(function (entry) {
+        var card = entry.card;
         var matchesFilter = activeFilter === 'all' || card.dataset.destinationTags.split(' ').includes(activeFilter);
-        var searchableText = card.textContent.trim().toLowerCase();
-        var matchesSearch = !query || searchableText.includes(query);
+        var rank = rankMatch(entry, query, terms);
         var includeCard = query || !card.hasAttribute('data-finder-additional');
-        var show = Boolean(includeCard && matchesFilter && matchesSearch);
+        var show = Boolean(includeCard && matchesFilter && rank >= 0);
         card.hidden = !show;
-        if (show) visible += 1;
+        if (show) visible.push({ entry: entry, rank: rank });
+        else hidden.push(entry);
       });
-      if (empty) empty.hidden = visible > 0;
+      visible.sort(function (a, b) { return a.rank - b.rank || a.entry.index - b.entry.index; });
+      var desired = query ? visible.map(function (match) { return match.entry; }).concat(hidden) : entries;
+      var order = desired.map(function (entry) { return entry.index; }).join(',');
+      if (grid && order !== previousOrder) {
+        var fragment = document.createDocumentFragment();
+        desired.forEach(function (entry) { fragment.appendChild(entry.card); });
+        grid.appendChild(fragment);
+        previousOrder = order;
+      }
+      if (empty) empty.hidden = visible.length > 0;
+      if (status) {
+        var message = query || activeFilter !== 'all'
+          ? visible.length + (visible.length === 1 ? ' matching destination.' : ' matching destinations.')
+          : '';
+        if (status.textContent !== message) status.textContent = message;
+      }
     }
     buttons.forEach(function (button) { button.addEventListener('click', function () {
       activeFilter = button.dataset.destinationFilter;
@@ -79,11 +122,13 @@
       buttons.forEach(function (item) { var active = item === button; item.classList.toggle('is-active', active); item.setAttribute('aria-pressed', String(active)); });
       updateResults();
     }); });
-    if (search) {
+    if (photoDestinations) updateResults();
+    if (search && grid && cards.length) {
       search.addEventListener('input', updateResults);
       search.addEventListener('search', updateResults);
+      document.querySelectorAll('[data-finder-enhanced]').forEach(function (item) { item.hidden = false; });
+      document.querySelectorAll('[data-finder-inactive]').forEach(function (item) { item.hidden = true; });
     }
-    if (photoDestinations) updateResults();
   }
 
   function setupBuilder() {
@@ -104,7 +149,7 @@
       ['beach', 'things'].forEach(function (key) { if (!needs.includes(key)) needs.push(key); });
       var unique = needs.filter(function (item, index) { return needs.indexOf(item) === index; });
       var groupText = data.get('group') === 'family' ? 'family trip' : data.get('group') === 'friends' ? 'trip with friends' : 'coastal trip';
-      result.innerHTML = '<h3>Your Westward Ho! starting plan</h3><p class="trip-result-summary">A practical checklist for your ' + groupText + '.</p><ol class="trip-result-list">' + unique.map(function (key) { return '<li><a href="' + links[key][1] + '">' + links[key][0] + ' &#8594;</a></li>'; }).join('') + '</ol><button class="save-trip-button" type="button">Save this plan</button>';
+      result.innerHTML = '<h3>Your Westward Ho! starting plan</h3><p class="trip-result-summary">A practical checklist for your ' + groupText + '.</p><ol class="trip-result-list">' + unique.map(function (key) { return '<li><a href="' + links[key][1] + '">' + links[key][0] + '</a></li>'; }).join('') + '</ol><button class="save-trip-button" type="button">Save this plan</button>';
       result.hidden = false; result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       result.querySelector('.save-trip-button').addEventListener('click', function () {
         var saved = getSaved(); var item = { title: 'Westward Ho! trip plan', url: location.pathname + '#plan-trip', steps: unique.length };

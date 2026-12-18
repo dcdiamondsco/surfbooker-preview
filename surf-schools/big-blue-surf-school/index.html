@@ -14,7 +14,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Big Blue Surf School | Summerleaze Surf Lessons | Surfbooker</title>
-  <meta name="description" content="Compare surf lesson details for Big Blue Surf School in Summerleaze Beach, Bude, including formats, duration, prices and practical information before.">
+  <meta name="description" content="Surf lessons with Big Blue Surf School near Summerleaze Beach, Bude. See lesson options and what to check before booking.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://surfbooker.com/surf-schools/big-blue-surf-school/">
   <link rel="alternate" hreflang="en-GB" href="https://surfbooker.com/surf-schools/big-blue-surf-school/">
@@ -23,13 +23,13 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Surfbooker">
   <meta property="og:title" content="Big Blue Surf School | Summerleaze Surf Lessons | Surfbooker">
-  <meta property="og:description" content="Compare surf lesson details for Big Blue Surf School in Summerleaze Beach, Bude, including formats, duration, prices and practical information before requesting availability.">
+  <meta property="og:description" content="Surf lessons with Big Blue Surf School near Summerleaze Beach, Bude. See lesson options and what to check before booking.">
   <meta property="og:url" content="https://surfbooker.com/surf-schools/big-blue-surf-school/">
   <meta property="og:image" content="https://surfbooker.com/guides/_licensed-images/cornwall/summerleaze.jpg">
   <meta property="og:image:alt" content="Summerleaze beach used to illustrate Big Blue Surf School">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Big Blue Surf School | Summerleaze Surf Lessons | Surfbooker">
-  <meta name="twitter:description" content="Compare surf lesson details for Big Blue Surf School in Summerleaze Beach, Bude, including formats, duration, prices and practical information before requesting availability.">
+  <meta name="twitter:description" content="Surf lessons with Big Blue Surf School near Summerleaze Beach, Bude. See lesson options and what to check before booking.">
   <meta name="twitter:image" content="https://surfbooker.com/guides/_licensed-images/cornwall/summerleaze.jpg">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
@@ -41,11 +41,12 @@
   <script src="/google-ratings.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://surfbooker.com/"},{"@type":"ListItem","position":2,"name":"Surf lessons","item":"https://surfbooker.com/surf-lessons/"},{"@type":"ListItem","position":3,"name":"Cornwall Surf Lessons","item":"https://surfbooker.com/surf-lessons/cornwall/"},{"@type":"ListItem","position":4,"name":"Surf lessons in Summerleaze","item":"https://surfbooker.com/surf-lessons/summerleaze/"},{"@type":"ListItem","position":5,"name":"Big Blue Surf School","item":"https://surfbooker.com/surf-schools/big-blue-surf-school/"}]}]}</script>
   <link rel="stylesheet" href="/site-navigation.css">
+  <link rel="stylesheet" href="/regional-trip-routes.css">
 </head>
 <body>
   <a class="sb-skip-link" href="#main">Skip to content</a>
   <header class="school-hero" style="--school-hero-image:url('/img/opt/guides-licensed-images-cornwall-summerleaze.webp')">
-    <a class="hero-logo" href="/" aria-label="Surfbooker home"><img src="/images/brand/logo-transparent-fbs.png" alt="Surfbooker" style="aspect-ratio:1774/887"></a>
+    <a class="hero-logo" href="/" aria-label="Surfbooker home"><img src="/images/brand/logo-transparent-fbs.png" alt="Surfbooker" style="aspect-ratio:1774/887" srcset="/images/brand/logo-transparent-fbs-384.webp 384w, /images/brand/logo-transparent-fbs-640.webp 640w, /images/brand/logo-transparent-fbs-960.webp 960w, /images/brand/logo-transparent-fbs.png 1774w" sizes="(max-width: 700px) 192px, 256px"></a>
     <div class="school-hero-inner"><div class="shell">
       <h1>Big Blue Surf School</h1>
       <p class="hero-location">Summerleaze Beach, Bude</p>
@@ -106,7 +107,7 @@
       <form class="booking-form" id="availability-form" name="lesson-enquiry" method="POST" action="/surf-schools/big-blue-surf-school/" data-netlify="true" netlify-honeypot="bot-field">
     <input type="hidden" name="form-name" value="lesson-enquiry">
     <input type="hidden" name="submission_type" value="Surfbooker availability request">
-    <p class="sr-only"><label>Do not fill this out if you're human: <input name="bot-field"></label></p>
+    <p hidden class="sr-only"><label>Do not fill this out if you're human: <input type="text" name="bot-field" autocomplete="off" tabindex="-1"></label></p>
     <input type="hidden" name="school" value="Big Blue Surf School">
     <input type="hidden" name="school_slug" value="big-blue-surf-school">
     <input type="hidden" name="lesson_location" value="Summerleaze Beach, Bude">
@@ -135,6 +136,7 @@
       <input type="text" name="timestamp">
     </form>
   
+  <div class="regional-trip-routes" data-school-trip-links><p>Planning your visit? Read the <a href="/guides/summerleaze/">Summerleaze Beach beach guide</a> and find <a href="/accommodation/bude/">places to stay near Bude</a>.</p></div>
   </main>
 
   <footer class="sb-site-footer">
@@ -192,7 +194,7 @@
     function syncPartyField() { partyField.value = adultsField.value + " adults, " + childrenField.value + " children"; }
     if (params.get("preferred_date")) availabilityForm.elements["preferred_date"].value = params.get("preferred_date");
     if (params.get("ability_level")) availabilityForm.elements["ability_level"].value = params.get("ability_level");
-    const partyMatch = (params.get("party") || "").match(/(d+)s*adults?.*?(d+)s*children?/i);
+    const partyMatch = (params.get("party") || "").match(/^\s*(\d{1,3})\s+adults?\s*,?\s*(\d{1,3})\s+(?:child|children)\s*$/i);
     if (partyMatch) { adultsField.value = partyMatch[1]; childrenField.value = partyMatch[2]; }
     syncPartyField();
     availabilityForm.querySelectorAll("[data-party-action]").forEach((button) => button.addEventListener("click", () => {
@@ -201,20 +203,53 @@
       field.value = String(Math.max(0, Number(field.value) + adjustment));
       syncPartyField();
     }));
+    const availabilitySubmit = availabilityForm.querySelector('button[type="submit"]');
+    let availabilityPending = false;
     availabilityForm.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (availabilityPending) return;
+      availabilityPending = true;
+      availabilitySubmit.disabled = true;
       availabilityStatus.textContent = "Sending availability request...";
-      const payload = Object.fromEntries(new FormData(availabilityForm).entries());
       try {
+        syncPartyField();
+        const payload = Object.fromEntries(new FormData(availabilityForm).entries());
         const response = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: encodeForm(payload) });
         if (!response.ok) throw new Error("Submission failed");
-        availabilityStatus.textContent = "Availability request sent. Surfbooker will use these details to help check the lesson with Big Blue Surf School.";
+        availabilityStatus.textContent = "Availability request sent. Surfbooker will use these details to help check the lesson with Big Blue Surf School. This is not a confirmed booking.";
         trackEvent("enquiry", "big-blue-surf-school", availabilityForm.elements["preferred_date"].value);
         availabilityForm.reset();
         syncPartyField();
       } catch (error) {
-        availabilityStatus.textContent = "The request could not be sent just now. Please try again or email hello@surfbooker.com.";
+        availabilityStatus.textContent = "We couldn’t send your request. Your details are still here. Try again or email hello@surfbooker.com.";
+      } finally {
+        availabilityPending = false;
+        availabilitySubmit.disabled = false;
       }
     });</script>
+<script data-sb-preferred-date-check>
+(() => {
+  const input = document.querySelector('input[type="date"][name="preferred_date"],input[type="date"][name="preferred_hire_date"]');
+  if (!input || !input.form) return;
+  const form = input.form;
+  const formatter = new Intl.DateTimeFormat("en-GB", {timeZone:"Europe/London", year:"numeric", month:"2-digit", day:"2-digit"});
+  const refresh = () => {
+    const parts = Object.fromEntries(formatter.formatToParts(new Date()).map(({type,value}) => [type,value]));
+    input.min = parts.year + "-" + parts.month + "-" + parts.day;
+    input.setCustomValidity(input.validity.rangeUnderflow ? "Choose a date today or later." : "");
+  };
+  for (const name of ["input","change","focus"]) input.addEventListener(name, refresh);
+  window.addEventListener("pageshow", refresh);
+  form.addEventListener("reset", () => setTimeout(refresh, 0));
+  form.addEventListener("submit", (event) => {
+    refresh();
+    if (input.validity.valid) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    input.reportValidity();
+  }, true);
+  refresh();
+})();
+</script>
 </body>
 </html>

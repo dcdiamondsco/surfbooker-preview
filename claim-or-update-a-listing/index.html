@@ -71,7 +71,7 @@
   <header class="photo-hero" style="--photo-hero-image: url('/images/Surf%20lessons.jpg')">
     <div class="photo-hero-inner">
       <div class="photo-hero-top">
-        <a href="/" aria-label="Surfbooker home"><img src="/images/brand/logo-transparent-fbs.png" alt="Surfbooker" style="aspect-ratio:1774/887"></a>
+        <a href="/" aria-label="Surfbooker home"><img src="/images/brand/logo-transparent-fbs.png" alt="Surfbooker" style="aspect-ratio:1774/887" srcset="/images/brand/logo-transparent-fbs-384.webp 384w, /images/brand/logo-transparent-fbs-640.webp 640w, /images/brand/logo-transparent-fbs-960.webp 960w, /images/brand/logo-transparent-fbs.png 1774w" sizes="(max-width: 700px) 192px, 256px"></a>
         <nav class="photo-hero-nav" aria-label="Primary navigation">
           <a href="/guides/">Beach guides</a><a href="/surf-lessons/">Surf lessons</a><a href="/surf-hire/">Surf hire</a><a href="/accommodation/">Accommodation</a><a href="/contact/">Contact</a>
         </nav>
@@ -94,9 +94,9 @@
         <p>Surfbooker independently lists providers, so the quickest way to correct a listing is to send the exact page, the information that needs changing and the source you want us to check.</p>
       </section>
       <section class="simple-card">
-        <form class="provider-form" name="listing-update" method="POST" action="/claim-or-update-a-listing/" data-netlify="true" netlify-honeypot="bot-field">
+        <form id="listing-update-form" class="provider-form" name="listing-update" method="POST" action="/claim-or-update-a-listing/" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="listing-update">
-          <p class="sr-only"><label>Do not fill this out if you're human: <input name="bot-field"></label></p>
+          <p hidden class="sr-only"><label>Do not fill this out if you're human: <input type="text" name="bot-field" autocomplete="off" tabindex="-1"></label></p>
           <label><span>Business name</span><input type="text" name="business_name" required></label>
           <label><span>Listing URL</span><input type="url" name="listing_url"></label>
           <label><span>Contact name</span><input type="text" name="contact_name" required></label>
@@ -104,7 +104,40 @@
           <label><span>Website or source URL</span><input type="url" name="source_url"></label>
           <label><span>What needs updating?</span><textarea name="message" rows="6" required></textarea></label>
           <button type="submit">Send update request</button>
+          <p class="form-status" id="listing-update-status" aria-live="polite"></p>
         </form>
+        <script>
+          (() => {
+            const form = document.getElementById("listing-update-form");
+            const status = document.getElementById("listing-update-status");
+            const button = form.querySelector('button[type="submit"]');
+            let sending = false;
+            form.addEventListener("submit", async (event) => {
+              event.preventDefault();
+              if (sending) return;
+              sending = true;
+              button.disabled = true;
+              form.setAttribute("aria-busy", "true");
+              status.textContent = "Sending your update request...";
+              try {
+                const response = await fetch(form.getAttribute("action"), {
+                  method: "POST",
+                  headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                  body: new URLSearchParams(new FormData(form)).toString()
+                });
+                if (!response.ok) throw new Error("Submission failed");
+                status.textContent = "Update request sent. Surfbooker will check the listing and reply by email.";
+                form.reset();
+              } catch (error) {
+                status.textContent = "We couldn’t send your update request. Your details are still here. Try again or email hello@surfbooker.com.";
+              } finally {
+                sending = false;
+                button.disabled = false;
+                form.removeAttribute("aria-busy");
+              }
+            });
+          })();
+        </script>
       </section>
     
     </main>

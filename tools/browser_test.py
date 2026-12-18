@@ -12,6 +12,10 @@ for p in sorted(root.rglob('*.html')):
     key=(p.parts[1],hero,tuple(d.xpath('//form/@name')),d.find('.//body').get('class'),tuple(d.xpath('//link[@rel="stylesheet"]/@href')))
     pages.setdefault(key,'/'+str(p.relative_to(root)).removesuffix('index.html'))
 paths=sorted(set(pages.values())|{'/accommodation/stays/modern-apartment-westward-ho/','/accommodation/kingsbridge-south-hams/','/guides/fistral/','/guides/saunton/','/accommodation/dog-friendly/','/accommodation/spa-hotels/','/accommodation/fistral-beach/','/surf-lessons/fistral/','/guides/towan-newquay/','/guides/broad-haven/','/accommodation/newquay/','/surf-hire/westward-ho/','/list-your-school/'})
+blocked_stays = frozenset({
+    '/accommodation/stays/emmaus-guest-house/',
+    '/accommodation/stays/carrick-dhu-holiday-park/',
+})
 errors=[]
 posts=[]
 tested=set()
@@ -25,6 +29,8 @@ def handle(route):
     p=root/unquote(u.path.lstrip('/'))
     if p.is_dir():p=p/'index.html'
     if not p.exists():
+        if u.path in blocked_stays:
+            return route.fulfill(status=404,path=root/'404.html')
         errors.append((path,'missing',str(p)))
         return route.fulfill(status=404)
     route.fulfill(path=p)
@@ -34,10 +40,16 @@ with sync_playwright() as pw:
         page=b.new_page(viewport={'width':w,'height':844})
         page.route('**/*',handle)
         page.on('pageerror',lambda e:errors.append((path,str(e)[:90])))
+        for path in sorted(blocked_stays):
+            response = page.goto('http://local.test'+path,wait_until='load')
+            if response is None or response.status != 404:
+                errors.append((w,path,'operator opt-out must return 404'))
         for path in paths:
             page.goto('http://local.test'+path,wait_until='load')
             issues=page.evaluate('''() => {
-              const h=document.querySelector('h1'), box=h.getBoundingClientRect(), result=[];
+              const h=document.querySelector('h1'), result=[];
+              if(!h) return ['missing h1'];
+              const box=h.getBoundingClientRect();
               const hero=h.closest('.dg-hero,.accommodation-hero,.food-hero,.photo-hero,.school-hero,.lesson-hero,.destination-hero,.area-hero,.hire-hero,.home-hero,.simple-hero-image,.sfc-hero,header.hero');
               if(document.documentElement.scrollWidth>innerWidth+1) result.push('overflow');
               if(!getComputedStyle(h).fontFamily.includes("Instrument Serif"))result.push("heading font");
@@ -53,7 +65,11 @@ with sync_playwright() as pw:
               if(!box.width || box.right>innerWidth+1)result.push('title');
               if(hero){
                 const r=hero.getBoundingClientRect(),loc=hero.querySelector('.sb-hero-address,.property-hero-address,.hero-location');
-                if(Math.abs(r.height-(innerWidth<700?250:340))>1)result.push('hero '+r.height);
+                // Business listing has its own approved, taller sales hero.
+                const expectedHeight = hero.classList.contains('business-listing-hero')
+                  ? (innerWidth<=700?380:Math.min(540,Math.max(360,innerWidth*.44)))
+                  : (innerWidth<700?250:340);
+                if(Math.abs(r.height-expectedHeight)>1)result.push('hero '+r.height);
                 if(box.top<r.top-1||box.bottom>r.bottom+1)result.push('clipped');
                 if(loc&&(!loc.offsetHeight||loc.getBoundingClientRect().bottom>r.bottom+1))result.push('location');
               }

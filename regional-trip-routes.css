@@ -1,0 +1,6 @@
+/* Contextual regional links. No new header navigation or pills. */
+.regional-trip-routes{max-width:72rem;margin-inline:auto;padding:1rem 1.25rem 2.75rem;color:#0f2a33;font-family:"Space Grotesk",sans-serif}
+.regional-trip-routes p{margin:0;max-width:70ch;font-size:1.0625rem;line-height:1.7}
+.regional-trip-routes a{color:#06788a;font-weight:400;text-decoration:none}
+.regional-trip-routes a:hover{text-decoration:underline;text-underline-offset:.18em}
+.regional-trip-routes a:focus-visible{outline:2px solid #0f2a33;outline-offset:3px;border-radius:2px}
