@@ -4,6 +4,7 @@ from pathlib import Path
 from html import unescape
 from xml.sax.saxutils import escape
 from urllib.parse import unquote
+from release_indexing import NOINDEX_META, NOINDEX_PAGES
 
 os.chdir(Path(__file__).resolve().parents[1])
 origin = 'https://surfbooker.com'
@@ -34,6 +35,11 @@ def normalise_enquiry(match):
             or re.search(r'\bclass=["\x27][^"\x27]*(?:enquiry|provider-form)', attrs, re.I)):
         return match[0]
     fragment = enquiry_label.sub(r'\g<1>Message\g<2>', match[0])
+    # Netlify still receives the honeypot field, but visitors never tab to it.
+    if re.search(r'\bnetlify-honeypot=["\x27]bot-field["\x27]', attrs, re.I):
+        fragment = re.sub(
+            r'(<p\b)( class="sr-only"><label>[^<]*<input\b[^>]*\bname="bot-field"[^>]*>\s*</label>\s*</p>)',
+            r'\1 hidden\2', fragment, flags=re.I)
     return enquiry_submit.sub(r'\g<1>Submit\g<2>', fragment)
 
 
@@ -83,6 +89,13 @@ def normalise_editorial_markup(name, content):
         if shared_skip_link in content and re.search(r'<main\b[^>]*\bid="main"', content, re.I):
             content = content.replace(legacy_skip_link, '')
         content = normalise_destination(content)
+    content = re.sub(r'(<a\b[^>]*\shref="/list-your-school/"[^>]*>)\s*(?:List or upgrade your surf school|List your surf business)\s*(</a>)',
+                     r'\g<1>List your business\2', content, flags=re.I)
+    # Only the contextual lesson CTA preselects Surf school on the shared form.
+    if name.startswith('surf-lessons/'):
+        content = re.sub(
+            r'(<a\b[^>]*\shref="/list-your-school/)("[^>]*>\s*Add or update your listing\s*</a>)',
+            r'\g<1>?type=surf-school\2', content, flags=re.I)
     return content
 
 def render(name, s, route):
@@ -92,8 +105,8 @@ def render(name, s, route):
     s = s.replace('fistral-beach-surfers-sunset-', 'lic-cornwall-fistral-beach-')
     s = re.sub(r'<p class="dg-(?:hero-credit|credits)">[^\n]*?The Esplanade Hotel.*?</p>','<p class="dg-credits"><a href="/image-credits/">Image credits</a></p>',s)
     s = re.sub(r'<meta\s+name="robots"[^>]+>', '', s,flags=re.I)
-    if name=='404.html':
-        s=s.replace('</head>','<meta name="robots" content="noindex, follow"></head>')
+    if name == '404.html' or name in NOINDEX_PAGES:
+        s = s.replace('</head>', NOINDEX_META + '</head>')
     elif 'noindex' in s.lower() or 'nofollow' in s.lower():
         raise ValueError(name)
     s = re.sub(r'<link rel="canonical"[^>]+>',f'<link rel="canonical" href="{origin}{route}">',s)
@@ -101,12 +114,19 @@ def render(name, s, route):
     if name == 'accommodation/stays/rwts-rooms-and-resto/index.html':
         s = s.replace('Organic <span>New Dawn products.</span>', 'organic products.')
         s = re.sub(r'^.*(?:newdawnorganic|rwts-newdawn-link).*$', '', s, flags=re.M)
-    # Keep the text and attribution, applying the existing outbound-link rule.
-    s = re.sub(r'<a\b[^>]*href="(?:https?:)?//(?!surfbooker\.com/)[^"]+"[^>]*>(.*?)</a>',r'\1',s,flags=re.S|re.I)
+    # Preserve only the verified Holywell photo attribution links on the credits page.
+    credit_links = {
+        'https://creativecommons.org/licenses/by-sa/3.0/',
+        'https://commons.wikimedia.org/wiki/File:Holywell_Bay.jpg',
+    } if name == 'image-credits/index.html' else set()
+    s = re.sub(r'<a\b[^>]*href="((?:https?:)?//(?!surfbooker\.com/)[^"]+)"[^>]*>(.*?)</a>',
+               lambda match: match[0] if match[1] in credit_links else match[2],
+               s, flags=re.S|re.I)
     return s
 
 def build(out):
     urls, moves = [], {}
+    rendered_noindex = set()
     rules=Path('release/redirects').read_text()
     aliases={a+'/':b for a,b in re.findall(r'^(/surf-[^ *]+) +(/[^ ]+) 301!',rules,re.M)}
     for path in Path('guides').glob('*/index.html'):
@@ -132,12 +152,17 @@ def build(out):
             moves[route]=re.search(r'url=([^"]+)',s,re.I)[1]
             continue
         if route in aliases: continue
-        if name!='404.html': urls.append(route)
+        if name in NOINDEX_PAGES:
+            rendered_noindex.add(name)
+        elif name != '404.html':
+            urls.append(route)
         for old,new in aliases.items():
             if old in s: s=s.replace(old,new)
         s=render(name,s,route)
         check(name,s)
         dest.write_text(s)
+    if rendered_noindex != NOINDEX_PAGES:
+        raise ValueError(('missing noindex pages', sorted(NOINDEX_PAGES - rendered_noindex)))
     rules=Path('release/redirects').read_text()
     for old,new in sorted(moves.items()):
         if new not in urls or old in urls: raise ValueError((old,new))

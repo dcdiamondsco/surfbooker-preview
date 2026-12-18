@@ -9,6 +9,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote, urljoin
 from xml.etree import ElementTree as ET
+from release_indexing import NOINDEX_PAGES
 
 ORIGIN = "https://surfbooker.com"
 class Page(HTMLParser):
@@ -109,8 +110,14 @@ def run(root, output, production):
             elif p.canonical!=url: flags.append("canonical_differs_from_path_review")
             if not p.lang: flags.append("missing_lang")
             if not inbound[rel] and rel!="index.html": flags.append("no_static_inbound_links_review")
-            if production and "noindex" in robots: flags.append("production_noindex_review")
-            if production and "noindex" not in robots and url not in sitemap: flags.append("not_in_sitemap_review")
+            if production:
+                if rel in NOINDEX_PAGES:
+                    if "noindex" not in robots: flags.append("expected_noindex_missing")
+                    if url in sitemap: flags.append("noindex_in_sitemap")
+                elif "noindex" in robots:
+                    flags.append("production_noindex_review")
+                elif url not in sitemap:
+                    flags.append("not_in_sitemap_review")
             if not production and "noindex" not in robots: flags.append("preview_noindex_missing_review")
         if p.refresh:
             flags.append("html_redirect_verify_production_http_status")

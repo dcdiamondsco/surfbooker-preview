@@ -58,20 +58,38 @@
     var cards = document.querySelectorAll('[data-destination-tags]');
     var empty = document.querySelector('.finder-empty');
     var search = document.querySelector('#destination-search');
+    var status = document.querySelector('#destination-search-status');
     var activeFilter = 'all';
+    function normaliseSearch(value) {
+      return value.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
+        .replace(/['’‘]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    }
+    var searchableCards = new Map(Array.from(cards).map(function (card) {
+      var text = Array.from(card.querySelectorAll('h3, p')).map(function (element) { return element.textContent; });
+      var link = card.querySelector('a[href]');
+      if (link) text.push(new URL(link.getAttribute('href'), location.origin).pathname.split('/').filter(Boolean).pop() || '');
+      return [card, normaliseSearch(text.join(' '))];
+    }));
     function updateResults() {
-      var query = search ? search.value.trim().toLowerCase() : '';
+      var query = search ? normaliseSearch(search.value) : '';
+      var terms = query ? query.split(' ') : [];
       var visible = 0;
       cards.forEach(function (card) {
         var matchesFilter = activeFilter === 'all' || card.dataset.destinationTags.split(' ').includes(activeFilter);
-        var searchableText = card.textContent.trim().toLowerCase();
-        var matchesSearch = !query || searchableText.includes(query);
+        var searchableText = searchableCards.get(card);
+        var matchesSearch = terms.every(function (term) { return searchableText.includes(term); });
         var includeCard = query || !card.hasAttribute('data-finder-additional');
         var show = Boolean(includeCard && matchesFilter && matchesSearch);
         card.hidden = !show;
         if (show) visible += 1;
       });
       if (empty) empty.hidden = visible > 0;
+      if (status) {
+        var message = query || activeFilter !== 'all'
+          ? visible + (visible === 1 ? ' matching destination.' : ' matching destinations.')
+          : '';
+        if (status.textContent !== message) status.textContent = message;
+      }
     }
     buttons.forEach(function (button) { button.addEventListener('click', function () {
       activeFilter = button.dataset.destinationFilter;

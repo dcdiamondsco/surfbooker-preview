@@ -123,6 +123,17 @@
 }</script>
   <link rel="stylesheet" href="/surf-hire-index.css">
   <link rel="stylesheet" href="/site-navigation.css">
+  <style>
+    :is(.first-surf-lesson, .surf-camp-plan) { padding-top: clamp(32px, 5vw, 56px); }
+    :is(.first-surf-lesson, .surf-camp-plan) h2 { margin: 0 0 12px; color: #0F2A33; font: 400 clamp(24px, 3vw, 33.6px)/1.08 "Instrument Serif", serif; }
+    :is(.first-surf-lesson, .surf-camp-plan) p, :is(.first-surf-lesson, .surf-camp-plan) ul { max-width: 68ch; margin: 0 0 12px; font-size: 17px; line-height: 1.7; }
+    :is(.first-surf-lesson, .surf-camp-plan) ul { padding-inline-start: 1.25em; }
+    :is(.first-surf-lesson, .surf-camp-plan) a { color: #06788A; text-decoration: none; }
+    :is(.first-surf-lesson, .surf-camp-plan) a:hover { text-decoration: underline; }
+    .first-surf-lesson + .hire-section { padding-top: 24px; }
+    .surf-camp-plan { padding-bottom: clamp(28px, 4vw, 48px); }
+    .surf-camp-plan li + li { margin-top: .65rem; }
+  </style>
 </head>
 <body>
   <a class="sb-skip-link" href="#main">Skip to content</a>
@@ -134,6 +145,16 @@
     </div>
   </header>
   <main id="main" tabindex="-1">
+    <section class="shell first-surf-lesson" id="first-surf-lesson" aria-labelledby="first-surf-lesson-title">
+      <h2 id="first-surf-lesson-title">Booking your first surf lesson?</h2>
+      <p>Look for a beginner lesson before hiring a board on your own. Ask the school what’s included, where to meet, what swimming ability you’ll need and what happens if conditions aren’t suitable. If you’re booking for children, check minimum ages and whether an adult needs to join.</p>
+      <ul>
+        <li><a href="/surf-lessons/fistral/">Surf lessons at Fistral Beach, Cornwall</a></li>
+        <li><a href="/surf-lessons/polzeath/">Surf lessons at Polzeath, Cornwall</a></li>
+        <li><a href="/surf-lessons/caswell-bay/">Surf lessons at Caswell Bay, Gower</a></li>
+      </ul>
+      <p>Choose a region below, or see <a href="#surf-camps">UK surf camps and multi-day courses</a> if you want more than one session.</p>
+    </section>
     <section class="hire-section">
       <div class="shell hire-grid">
         
@@ -166,8 +187,17 @@
         </a>
       </div>
     </section>
+    <section class="shell surf-camp-plan" id="surf-camps" aria-labelledby="surf-camps-title">
+      <h2 id="surf-camps-title">UK surf camps and multi-day courses</h2>
+      <p>If you want several days in the water, decide whether you’d prefer a camp that includes your stay or a course where you arrange your own accommodation.</p>
+      <ul>
+        <li><strong>Camp with accommodation in Newquay, Cornwall.</strong> <a href="https://cornishwave.com/surf-camps-cornwall/">Cornish Wave’s surf camps</a> combine coaching on Newquay beaches with accommodation at a woodland campsite outside town. Check the activities and meals included on your chosen dates. Read the <a href="/surf-schools/cornish-wave/">Cornish Wave school profile</a> for more about its local lessons.</li>
+        <li><strong>Surf course with a separate stay in Croyde, Devon.</strong> <a href="https://www.surfsouthwest.com/learn-to-surf/weekend-course/">Surf South West’s weekend course</a> lists three lessons with equipment. Plan your <a href="/accommodation/croyde/">Croyde stay</a> separately and use the <a href="/guides/croyde/">Croyde beach guide</a> to check access and local conditions. See the <a href="/surf-schools/surf-south-west/">Surf South West school profile</a> for more about its coaching.</li>
+      </ul>
+      <p>Before paying, confirm the number of coached sessions, kit, transport to the beach and what happens if conditions change. Book the camp or course directly with the provider. If you’re booking the parts separately, use the <a href="/accommodation/#surf-weekend-cost">surf weekend cost guide</a> to budget for your stay and coaching.</p>
+    </section>
   </main>
-<aside class="sb-accommodation-crosslink" aria-label="Accommodation planning"><span>Plan where to stay</span><a href="/accommodation/constantine-bay/">Explore accommodation in Constantine Bay</a></aside>
+<aside class="sb-accommodation-crosslink" aria-label="Accommodation planning"><span>Plan where to stay</span><a href="/accommodation/">Find places to stay by the coast</a></aside>
 <footer class="sb-site-footer">
     <nav class="sb-footer-group" aria-label="Visitor links">
       <a href="/explore.html">Explore</a>

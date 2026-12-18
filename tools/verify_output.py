@@ -6,6 +6,7 @@ import re, json
 from urllib.parse import unquote
 from html import unescape
 from release_validation import local_target, page_references, unlabelled_form_controls
+from release_indexing import NOINDEX_META, NOINDEX_PAGES
 root = Path('dist')
 site = 'https://surfbooker.com'
 # Letter-only forms of the names held in release.py.
@@ -15,6 +16,7 @@ def verify(text, path):
     if blocked.search(normalized):
         raise ValueError(path)
 urls = set()
+rendered_noindex = set()
 titles = {}
 descriptions = {}
 digest = sha256()
@@ -40,7 +42,12 @@ for p in sorted(root.rglob('*')):
     assert len(page_ids) == len(set(page_ids)), p
     for img in re.findall(r'<img\b[^>]*>', text, re.I):
         assert re.search(r'\balt="[^"]*"', img, re.I), (p, img[:160])
-    assert 'noindex' not in text.lower() and 'nofollow' not in text.lower(), p
+    if name in NOINDEX_PAGES:
+        robots = re.findall(r'<meta\s+name="robots"[^>]*>', text, re.I)
+        assert robots == [NOINDEX_META], p
+        rendered_noindex.add(name)
+    else:
+        assert 'noindex' not in text.lower() and 'nofollow' not in text.lower(), p
     desc_match = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', text, re.I)
     assert desc_match and desc_match.group(1).strip(), p
     assert not re.search(r'\b(?:and|with|including|or|the|to|for|its|a|an|across|from|near|beside|between|into|over|under|around|about|at|by|in|on|of)\.$', desc_match.group(1), re.I), p
@@ -72,7 +79,8 @@ for p in sorted(root.rglob('*')):
     assert desc_key not in descriptions, (p, descriptions.get(desc_key))
     titles[title_key] = p
     descriptions[desc_key] = p
-    urls.add(url)
+    if name not in NOINDEX_PAGES:
+        urls.add(url)
     for raw_schema in re.findall(r'<script\b[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', text, re.I|re.S):
         schema = json.loads(raw_schema)
         schema_text = json.dumps(schema, ensure_ascii=False)
@@ -114,7 +122,11 @@ for p, page in references.items():
                 target_ids = references[dest].ids
             assert fragment in target_ids, (p, href)
 locs = [el.text for el in ElementTree.parse(root/'sitemap.xml').iterfind('.//{*}loc')]
-assert sorted(urls) == sorted(locs) and len(urls)>1200
+assert rendered_noindex == NOINDEX_PAGES, sorted(NOINDEX_PAGES - rendered_noindex)
+assert sorted(urls) == sorted(locs), "Sitemap must match the indexable output exactly"
+# Explicitly excluded listings are still valid published pages and were
+# included in the original minimum inventory.
+assert len(urls) + len(rendered_noindex) > 1200, "Published HTML inventory is unexpectedly small"
 assert not (root/'CNAME').exists()
 assert (root/'robots.txt').read_text().splitlines() == ['User-agent: *','Allow: /','Disallow: /scripts/','Disallow: /data/','Disallow: /docs/', 'Sitemap: '+site+'/sitemap.xml']
 print(count,'files',len(urls),'indexable URLs',forms,'Netlify forms including analytics',digest.hexdigest())
