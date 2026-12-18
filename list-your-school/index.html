@@ -65,7 +65,7 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/site-navigation.css">
 <style>
-:root{--sb-ink:#0f2a33;--sb-cyan:#40c1c8;--sb-link:#06788a;--sb-cream:#f5f4ef;--sb-surface:#fffdf8;--sb-muted:#607277;--sb-border:#d9dfdc}
+:root{--sb-ink:#0f2a33;--sb-cyan:#40c1c8;--sb-link:#06788a;--sb-cream:#f5f4ef;--sb-surface:#fffdf8;--sb-muted:#57676c;--sb-border:#d9dfdc}
 body{background:var(--sb-cream);color:var(--sb-ink)}
 .photo-hero{min-height:640px}.photo-hero-copy{max-width:880px}.photo-hero-copy h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(3.6rem,8vw,7rem);line-height:.9;letter-spacing:-.035em;max-width:10ch}.photo-hero-intro{font-size:clamp(1.05rem,2vw,1.3rem);max-width:620px}
 .listing-sales{width:min(1180px,calc(100% - 40px));margin:0 auto;padding:76px 0 24px}.listing-kicker{font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sb-link)}.listing-sales h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(2.7rem,5vw,4.8rem);line-height:.96;letter-spacing:-.025em;margin:10px 0 18px}.listing-lead{max-width:690px;font-size:1.08rem;color:var(--sb-muted)}
@@ -88,7 +88,7 @@ body .business-listing-hero .photo-hero-copy h1{color:#fff;text-shadow:0 2px 8px
   <header class="photo-hero business-listing-hero" style="--photo-hero-image: url('/img/lic-cornwall-holywell-bay-1800.webp')">
     <div class="photo-hero-inner">
       <div class="photo-hero-top">
-        <a href="/" aria-label="Surfbooker home"><img src="/images/brand/logo-transparent-fbs.png" alt="Surfbooker" style="aspect-ratio:1774/887"></a>
+        <a href="/" aria-label="Surfbooker home"><img src="/images/brand/logo-transparent-fbs.png" alt="Surfbooker" style="aspect-ratio:1774/887" srcset="/images/brand/logo-transparent-fbs-384.webp 384w, /images/brand/logo-transparent-fbs-640.webp 640w, /images/brand/logo-transparent-fbs-960.webp 960w, /images/brand/logo-transparent-fbs.png 1774w" sizes="(max-width: 700px) 192px, 256px"></a>
         <nav class="photo-hero-nav" aria-label="Primary navigation">
           <a href="/guides/">Beach guides</a><a href="/surf-lessons/">Surf lessons</a><a href="/surf-hire/">Surf hire</a><a href="/accommodation/">Accommodation</a><a href="/contact/">Contact</a>
         </nav>
@@ -130,7 +130,7 @@ body .business-listing-hero .photo-hero-copy h1{color:#fff;text-shadow:0 2px 8px
               <li>Appear in relevant Surfbooker business results</li>
               <li>Keep your essential listing details accurate</li>
             </ul>
-            <button class="plan-action" type="button" data-select="standard"><span>Choose Standard</span><span aria-hidden="true">→</span></button>
+            <button class="plan-action" type="button" data-select="standard"><span>Choose Standard</span></button>
           </article>
           <article class="plan-card featured" data-plan="featured">
             <span class="plan-tag">Register interest</span>
@@ -144,7 +144,7 @@ body .business-listing-hero .photo-hero-copy h1{color:#fff;text-shadow:0 2px 8px
               <li>Direct enquiries and booking clicks sent straight to your business</li>
               <li>Stand out from standard listings with Featured styling</li>
             </ul>
-            <button class="plan-action" type="button" data-select="featured"><span>Register interest</span><span aria-hidden="true">→</span></button>
+            <button class="plan-action" type="button" data-select="featured"><span>Register interest</span></button>
           </article>
         </div>
         <div class="listing-proof" aria-label="Surfbooker listing benefits">
@@ -169,7 +169,7 @@ body .business-listing-hero .photo-hero-copy h1{color:#fff;text-shadow:0 2px 8px
           <input type="hidden" name="form-name" value="school-listing-enquiry">
           <input type="hidden" name="listing_plan" id="listingPlan" value="standard">
           <input type="hidden" name="billing_frequency" id="billingFrequency" value="monthly">
-          <p class="sr-only"><label>Do not fill this out if you're human: <input name="bot-field"></label></p>
+          <p hidden class="sr-only"><label>Do not fill this out if you're human: <input type="text" name="bot-field" autocomplete="off" tabindex="-1"></label></p>
           <label><span>Name</span><input type="text" name="name" autocomplete="name" required></label>
           <label><span>Business name</span><input type="text" name="school_name" required></label>
           <label><span>Business type</span><select name="business_type" required><option value="">Select a type</option><option value="surf-school">Surf school</option><option value="surf-hire">Surf hire or surf shop</option><option value="accommodation">Accommodation</option><option value="food-drink">Food and drink</option><option value="activity">Attraction or activity</option><option value="other">Other coastal business</option></select></label>
@@ -203,6 +203,7 @@ body .business-listing-hero .photo-hero-copy h1{color:#fff;text-shadow:0 2px 8px
           const price = document.getElementById("featuredPrice");
           const term = document.getElementById("featuredTerm");
           const saving = document.getElementById("savingText");
+          let pendingListing = false;
           let selectedPlan = "standard";
           let billing = "monthly";
           const syncPlans = () => {
@@ -217,6 +218,7 @@ body .business-listing-hero .photo-hero-copy h1{color:#fff;text-shadow:0 2px 8px
               : "<strong>Standard listing selected.</strong> Tell us about your business below.";
           };
           const choose = (plan) => {
+            if (pendingListing) return;
             selectedPlan = plan;
             syncPlans();
             document.getElementById("listing-form-card").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
@@ -227,6 +229,7 @@ body .business-listing-hero .photo-hero-copy h1{color:#fff;text-shadow:0 2px 8px
             card.addEventListener("click", (event) => { if (!event.target.closest("button")) choose(card.dataset.plan); });
           });
           billingButtons.forEach((button) => button.addEventListener("click", () => {
+            if (pendingListing) return;
             billing = button.dataset.billing;
             billingButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
             syncPlans();
@@ -234,14 +237,16 @@ body .business-listing-hero .photo-hero-copy h1{color:#fff;text-shadow:0 2px 8px
           syncPlans();
           form.addEventListener("submit", async (event) => {
             event.preventDefault();
-            const submitButton = form.querySelector('button[type="submit"]');
-            submitButton.disabled = true;
-            status.textContent = selectedPlan === "featured" ? "Registering your interest..." : "Sending your listing...";
+            if (pendingListing) return;
             const data = Object.fromEntries(new FormData(form).entries());
+            const controls = [...form.querySelectorAll('button, input:not([type="hidden"]), select, textarea'), ...billingButtons, ...document.querySelectorAll("[data-select]")].filter((control) => !control.disabled);
+            pendingListing = true;
+            controls.forEach((control) => { control.disabled = true; });
+            status.textContent = data.listing_plan === "featured" ? "Registering your interest..." : "Sending your listing...";
             try {
               const response = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: encode(data) });
               if (!response.ok) throw new Error("Submission failed");
-              status.textContent = selectedPlan === "featured"
+              status.textContent = data.listing_plan === "featured"
                 ? "Thanks. We’ve received your interest in a Featured profile. No payment was taken."
                 : "Thanks. Your free listing has been received for review.";
               selectedPlan = "standard";
@@ -249,10 +254,11 @@ body .business-listing-hero .photo-hero-copy h1{color:#fff;text-shadow:0 2px 8px
               form.reset();
               billingButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.billing === billing)));
               syncPlans();
-            } catch (error) {
-              status.textContent = error?.message || "Your listing could not be sent just now. Please try again or email hello@surfbooker.com.";
+            } catch {
+              status.textContent = "Your listing could not be sent. Your details are still here. Try again or email hello@surfbooker.com.";
             } finally {
-              submitButton.disabled = false;
+              pendingListing = false;
+              controls.forEach((control) => { control.disabled = false; });
             }
           });
         })();

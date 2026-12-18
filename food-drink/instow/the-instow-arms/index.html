@@ -144,7 +144,7 @@
   <header class="food-hero">
     <img src="/images/food-drink/instow/the-instow-arms/instow-arms-road-view.webp" alt="The Instow Arms pub on Marine Parade beside Instow waterfront at dusk" width="1600" height="1200" fetchpriority="high">
     <a class="food-hero-logo" href="/" aria-label="Surfbooker home">
-      <img src="/images/brand/logo-transparent-fbs.png" alt="Surfbooker" width="190" style="aspect-ratio:1774/887" loading="lazy" decoding="async">
+      <img src="/images/brand/logo-transparent-fbs.png" alt="Surfbooker" width="190" style="aspect-ratio:1774/887" loading="lazy" decoding="async" srcset="/images/brand/logo-transparent-fbs-384.webp 384w, /images/brand/logo-transparent-fbs-640.webp 640w, /images/brand/logo-transparent-fbs-960.webp 960w, /images/brand/logo-transparent-fbs.png 1774w" sizes="(max-width: 700px) 192px, 256px">
     </a>
     <div class="food-hero-content">
       <h1>The Instow Arms, Instow</h1>
@@ -342,7 +342,7 @@
           <input type="hidden" name="form-name" value="food-and-drink-enquiry">
           <input type="hidden" name="venue" value="The Instow Arms">
           <input type="hidden" name="destination" value="Instow">
-          <p class="sr-only"><label>Do not fill this out if you are human: <input name="bot-field"></label></p>
+          <p hidden class="sr-only"><label>Do not fill this out if you are human: <input type="text" name="bot-field" autocomplete="off" tabindex="-1"></label></p>
           <label><span>Your name</span><input type="text" name="name" autocomplete="name" required></label>
           <label><span>Email address</span><input type="email" name="email" autocomplete="email" required></label>
           <label class="form-wide"><span>Phone number, optional</span><input type="tel" name="phone" autocomplete="tel"></label>
@@ -385,6 +385,10 @@
 
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
+        if (form.dataset.submitting === "true") return;
+        form.dataset.submitting = "true"; form.setAttribute("aria-busy", "true");
+        const submitButton = form.querySelector('[type="submit"]'); if (submitButton) submitButton.disabled = true;
+        
         status.textContent = "Sending your enquiry...";
 
         try {
@@ -398,7 +402,7 @@
           form.reset();
         } catch (error) {
           status.textContent = "Your enquiry could not be sent just now. Please try again or email hello@surfbooker.com.";
-        }
+        } finally { delete form.dataset.submitting; form.removeAttribute("aria-busy"); if (submitButton) submitButton.disabled = false; }
       });
     })();
   </script>
