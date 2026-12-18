@@ -98,6 +98,11 @@ def normalise_editorial_markup(name, content):
             r'\g<1>?type=surf-school\2', content, flags=re.I)
     return content
 
+# Beach-specific RNLI lifeguard patrol pages and the RNLI beach-safety page are
+# the only general outbound links kept (David, 18 Dec 2026). All other outbound
+# links are still stripped, apart from the credit links below.
+rnli_link = re.compile(r'https://rnli\.org/(?:find-my-nearest/lifeguarded-beaches/[a-z0-9-]+(?:/[a-z0-9-]+)?/?|water-safety/beach-safety/?)$')
+
 def render(name, s, route):
     s = normalise_editorial_markup(name, s)
     s = re.sub(r'<a\b[^>]*href="[^"]*"[^>]*>.*?</a>',lambda m: '' if hold.search(m[0].split('>')[0]) else m[0],s,flags=re.S|re.I)
@@ -120,7 +125,7 @@ def render(name, s, route):
         'https://commons.wikimedia.org/wiki/File:Holywell_Bay.jpg',
     } if name == 'image-credits/index.html' else set()
     s = re.sub(r'<a\b[^>]*href="((?:https?:)?//(?!surfbooker\.com/)[^"]+)"[^>]*>(.*?)</a>',
-               lambda match: match[0] if match[1] in credit_links else match[2],
+               lambda match: match[0] if match[1] in credit_links or rnli_link.match(match[1]) else match[2],
                s, flags=re.S|re.I)
     return s
 
