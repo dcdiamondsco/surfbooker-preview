@@ -10,7 +10,7 @@ from release_indexing import NOINDEX_META, NOINDEX_PAGES
 root = Path('dist')
 site = 'https://surfbooker.com'
 # Letter-only forms of the names held in release.py.
-blocked = re.compile('newdawn|esplanadehotel|fistralbeachhotel|previewsurfbooker|boringdonhall|budockvean|carrickdhuholidaypark|emmausguesthouse')
+blocked = re.compile('newdawn|esplanadehotel|fistralbeachhotel|previewsurfbooker|boringdonhall|budockvean|carrickdhuholidaypark|emmausguesthouse|mounthavenhotel|carnllidilleithyr|lleithyrfarm|prioryview|soarmillcovehotel')
 def verify(text, path):
     normalized = re.sub('[^a-z]', '', unquote(unescape(text)).lower())
     if blocked.search(normalized):
