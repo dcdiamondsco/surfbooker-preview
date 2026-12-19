@@ -13,7 +13,12 @@ origin = 'https://surfbooker.com'
 # Emmaus Guest House: the owner emailed on 12 November 2026 to say they no longer
 # operate as a B&B and asked not to be listed.
 # The Carrick (/accommodation/stays/the-carrick/) is a different, live property.
-hold = re.compile(r'fistral[\W_]*beach[\W_]*hotel|esplanade[\W_]*hotel|new[\W_]*dawn|boringdon[\W_]*hall|budock[\W_]*vean|carrick[\W_]*dhu[\W_]*holiday[\W_]*park|emmaus[\W_]*guest[\W_]*house', re.I)
+# 19 December 2026, David: hold four stays until the owners confirm they are trading:
+# Mount Haven Hotel (website shows a casino page), Carn Llidi at Lleithyr Farm
+# (website redirects elsewhere), Priory View B&B (domain for sale) and Soar Mill
+# Cove Hotel (closed until spring 2027). Carn Llidi the hill and Lleithyr Meadow
+# campsite are separate and stay live.
+hold = re.compile(r'fistral[\W_]*beach[\W_]*hotel|esplanade[\W_]*hotel|new[\W_]*dawn|boringdon[\W_]*hall|budock[\W_]*vean|carrick[\W_]*dhu[\W_]*holiday[\W_]*park|emmaus[\W_]*guest[\W_]*house|mount[\W_]*haven[\W_]*hotel|carn[\W_]*llidi[\W_]*lleithyr|lleithyr[\W_]*farm|priory[\W_]*view|soar[\W_]*mill[\W_]*cove[\W_]*hotel', re.I)
 photo = '/img/lic-cornwall-fistral-beach-1200.webp'
 def check(name, value):
     match = hold.search(unquote(unescape(value)))
