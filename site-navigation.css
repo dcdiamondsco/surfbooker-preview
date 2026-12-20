@@ -361,7 +361,7 @@ header.hero > .sb-primary-nav {
 :is(.dg-hero, .photo-hero, .lesson-hero, .school-hero, .hire-hero, .destination-hero, .area-hero, header.hero, .food-hero, .simple-hero.simple-hero-image, .accommodation-hero) h1 {
   font-family: "Instrument Serif", Georgia, serif !important;
   font-weight: 400 !important;
-  font-size: clamp(2.2rem, 5vw, 3.4rem) !important;
+  font-size: clamp(2.5rem, 5vw, 3.4rem) !important;
   line-height: .95 !important;
   margin: 0 !important;
   max-width: 100% !important;
@@ -604,3 +604,33 @@ html body.destination-guide .section.dark .section-head a.inline-link { color: v
 .location-card-grid .location-card{height:auto}
 .location-card-grid .location-card-copy{min-height:0;flex:0 0 auto;padding:18px 22px}
 .location-card-grid .location-card-title-row{margin-bottom:0}
+
+/* 20 Dec 2026, David chose "make them match": one hero logo size, one section
+   heading style, one body text size and grey, 4px form boxes and no H1 size
+   drop at the 700/701px breakpoint, across stay, region, guide, lesson, hire,
+   school and shop templates. The homepage (home-hero) is not touched. */
+.accommodation-hero-logo img, .dg-brand img, .simple-hero-overlay-logo img,
+.school-hero .hero-logo img, .photo-hero-top > a > img, .destination-hero .brand img {
+  width: 176px !important; max-width: none !important; height: auto !important;
+}
+@media (max-width: 700px) {
+  .accommodation-hero-logo img, .dg-brand img, .simple-hero-overlay-logo img,
+  .school-hero .hero-logo img, .photo-hero-top > a > img, .destination-hero .brand img { width: 138px !important; }
+}
+header.dg-hero ~ main .section-head > h2, .simple-card > h2 {
+  font-family: "Instrument Serif", Georgia, serif !important; font-weight: 400 !important;
+  text-transform: none !important; letter-spacing: -.01em !important; line-height: 1.08 !important;
+  color: #0f2a33 !important; font-size: clamp(2rem, 2.7vw, 2.1rem) !important;
+}
+@media (max-width: 700px) {
+  header.dg-hero ~ main .section-head > h2, .simple-card > h2 { font-size: clamp(1.8rem, 7vw, 2.25rem) !important; }
+}
+.section-head > p, .prose > p, .school-intro p, .details-section .shell > p,
+.coverage-card > p, .simple-card > p:not(.page-note) {
+  color: #435b62 !important; font-size: 17px !important; line-height: 1.75 !important;
+}
+@media (max-width: 700px) {
+  .section-head > p, .prose > p, .school-intro p, .details-section .shell > p,
+  .coverage-card > p, .simple-card > p:not(.page-note) { font-size: 16px !important; }
+}
+main input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), main select, main textarea { border-radius: 4px !important; }
