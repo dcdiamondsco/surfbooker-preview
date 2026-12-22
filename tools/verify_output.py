@@ -55,6 +55,8 @@ for p in sorted(root.rglob('*')):
         head = text.split('</head>',1)[0]
         assert not re.search(r'\b(?:our review|reviewed by Surfbooker|Surfbooker review|reviews?\b)', head, re.I), p
     assert text.count('id="main"') == 1 and text.count('href="#main"') == 1, p
+    # Place lines under titles name a real town or county, never just the country.
+    assert not re.search(r'class="[^"]*\bsb-hero-address\b[^"]*"[^>]*>\s*United Kingdom\s*<', text, re.I), p
     if name.startswith(('guides/','surf-lessons/','surf-hire/','surf-shops/')):
         assert not re.search(r'class="[^"]*\b(?:dg-nav|dg-jump|dg-hero-intro|dg-hero-actions)\b', text, re.I), p
         assert not re.search(r'\bcompare (?:surf schools|schools|surf shops|surf hire|surf lessons)\b', text, re.I), p
