@@ -634,3 +634,43 @@ header.dg-hero ~ main .section-head > h2, .simple-card > h2 {
   .coverage-card > p, .simple-card > p:not(.page-note) { font-size: 16px !important; }
 }
 main input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), main select, main textarea { border-radius: 4px !important; }
+
+/* 22 Dec 2026, David: on phones the logo sits at the top of the screen and is
+   smaller, the same on every page. The logo file has 36% empty space above the
+   artwork, so it is pulled up 8px to leave a 12px gap above the visible logo.
+   It is out of the flow so titles do not depend on its size. */
+@media (max-width: 700px) {
+  html body :is(.home-hero .home-header, .dg-hero .dg-topbar, .photo-hero .photo-hero-inner, .photo-hero-top,
+    .hero-top, .destination-hero .topbar, .sfc-hero .sfc-topbar, .lesson-hero > .shell, .school-hero > .shell,
+    .hire-hero > .shell, .area-hero > .shell, header.hero > .shell) { position: static !important; }
+  html body :is(.home-hero, .dg-hero, .photo-hero, .destination-hero, .sfc-hero, .lesson-hero, .school-hero,
+    .hire-hero, .area-hero, header.hero, .food-hero, .simple-hero-image, .accommodation-hero) { position: relative !important; margin-top: 0 !important; }
+  html body :is(.home-logo, .dg-brand, .photo-hero-top > a, .hero-top > a, .hero-logo, .destination-hero .brand,
+    .sfc-logo, .food-hero-logo, .simple-hero-overlay-logo, .accommodation-hero-logo, header.hero > .logo) {
+    position: absolute !important; inset: -8px auto auto 50% !important; transform: translateX(-50%) !important;
+    z-index: 5; display: block !important; width: 112px !important; max-width: none !important;
+    margin: 0 !important; padding: 0 !important;
+  }
+  html body :is(.home-logo, .dg-brand, .photo-hero-top > a, .hero-top > a, .hero-logo, .destination-hero .brand,
+    .sfc-logo, .food-hero-logo, .simple-hero-overlay-logo, .accommodation-hero-logo, header.hero > .logo) img {
+    display: block; width: 112px !important; max-width: none !important; height: auto !important; margin: 0 !important;
+  }
+}
+/* Guide pages whose title sat straight after the logo: hold it at the bottom
+   of the photo like every other page. */
+@media (max-width: 700px) {
+  html body .destination-hero { display: flex !important; flex-direction: column; }
+  html body .destination-hero .hero-inner { margin-top: auto !important; padding: 0 0 28px !important; }
+  html body header.hero:not(:has(> .logo)) { display: flex !important; align-items: flex-end !important; padding: 0 0 28px !important; }
+  html body header.hero:not(:has(> .logo)) > .shell { flex: 0 1 auto; align-self: flex-end !important; height: auto !important; margin-top: auto !important; margin-bottom: 0 !important; }
+  html body header.hero:not(:has(> .logo)) .hero-copy { padding: 0 !important; margin: 0 !important; }
+}
+/* Phones: pages with a plain header bar instead of a photo, and hire pages
+   where the big photo is missing and the logo was stretched in its place. */
+@media (max-width: 700px) {
+  html body .site-header { min-height: 0 !important; margin-top: 0 !important; padding: 12px 0 !important; border: 0 !important; box-shadow: none !important; background: none !important; justify-content: center !important; }
+  html body .site-header .brand { width: auto !important; margin: 0 auto !important; padding: 0 !important; }
+  html body .site-header .brand img { display: block; width: 112px !important; height: 56px !important; max-width: none !important; min-width: 0 !important; margin: -20px auto -13px !important; object-fit: contain; }
+  html body .site-header .brand img[src*="no-words"] { height: 90px !important; width: 90px !important; margin: -20px auto !important; }
+  html body .dg-hero-media img[src*="/images/brand/"] { display: none !important; }
+}

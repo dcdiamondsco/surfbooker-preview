@@ -1,5 +1,6 @@
 """Build solely from reviewed, tracked static sources. Never run legacy generators."""
 import re, subprocess, shutil, tempfile, os
+from hashlib import sha256
 from pathlib import Path
 from html import unescape
 from xml.sax.saxutils import escape
@@ -114,8 +115,12 @@ def normalise_editorial_markup(name, content):
 # links are still stripped, apart from the credit links below.
 rnli_link = re.compile(r'https://rnli\.org/(?:find-my-nearest/lifeguarded-beaches/[a-z0-9-]+(?:/[a-z0-9-]+)?/?|water-safety/beach-safety/?)$')
 
+# CSS is cached for a day, so the shared stylesheet's address changes with its content.
+nav_css = '/site-navigation.css?v=' + sha256(Path('site-navigation.css').read_bytes()).hexdigest()[:10]
+
 def render(name, s, route):
     s = normalise_editorial_markup(name, s)
+    s = re.sub(r'(<link\b[^>]*\bhref=")/site-navigation\.css(?:\?v=[^"]*)?"', rf'\g<1>{nav_css}"', s)
     s = re.sub(r'<a\b[^>]*href="[^"]*"[^>]*>.*?</a>',lambda m: '' if hold.search(m[0].split('>')[0]) else m[0],s,flags=re.S|re.I)
     s = re.sub(r'<img [^>]*src="/accommodation/stays/(?:fistral-beach-hotel-and-spa|the-esplanade-hotel)/[^>]+>',f'<img src="{photo}" alt="Fistral Beach, Cornwall" fetchpriority="high">',s)
     s = s.replace('fistral-beach-surfers-sunset-', 'lic-cornwall-fistral-beach-')
