@@ -103,6 +103,10 @@ def normalise_editorial_markup(name, content):
         content = re.sub(
             r'(<a\b[^>]*\shref="/list-your-school/)("[^>]*>\s*Add or update your listing\s*</a>)',
             r'\g<1>?type=surf-school\2', content, flags=re.I)
+    # 22 December 2026, David: accommodation owners use the same List your business
+    # page. The link preselects Accommodation on the shared form.
+    content = re.sub(r'(<a\b[^>]*\shref=")/list-your-accommodation/(")',
+                     r'\g<1>/list-your-school/?type=accommodation\2', content, flags=re.I)
     return content
 
 # Beach-specific RNLI lifeguard patrol pages and the RNLI beach-safety page are
