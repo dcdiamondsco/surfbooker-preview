@@ -57,6 +57,11 @@ for p in sorted(root.rglob('*')):
     assert text.count('id="main"') == 1 and text.count('href="#main"') == 1, p
     # Place lines under titles name a real town or county, never just the country.
     assert not re.search(r'class="[^"]*\bsb-hero-address\b[^"]*"[^>]*>\s*United Kingdom\s*<', text, re.I), p
+    # Food and drink venues: full address under the title, no fact strip, "Overview" heading.
+    if name.startswith('food-drink/'):
+        assert re.search(r'</h1>\s*<p class="sb-hero-address">[^<]+ [A-Z]{1,2}\d[A-Z\d]?&nbsp;\d[A-Z]{2}, UK</p>', text), p
+        assert not re.search(r'>\s*At a glance\s*<|class="food-facts"', text, re.I), p
+        assert not re.search(r'>\s*Our (?:review|verdict)\s*<', text, re.I), p
     if name.startswith(('guides/','surf-lessons/','surf-hire/','surf-shops/')):
         assert not re.search(r'class="[^"]*\b(?:dg-nav|dg-jump|dg-hero-intro|dg-hero-actions)\b', text, re.I), p
         assert not re.search(r'\bcompare (?:surf schools|schools|surf shops|surf hire|surf lessons)\b', text, re.I), p
