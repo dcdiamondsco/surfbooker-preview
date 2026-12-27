@@ -2,12 +2,12 @@
 :root {
   --ink: #0f2a33;
   --ink-2: #173b46;
-  --paper: #f5f4ef;
-  --paper-2: #fffdf8;
+  --paper: #ffffff;
+  --paper-2: #ffffff;
   --white: #fff;
   --muted: #57676c;
   --line: #d9dfdc;
-  --accent: #dce9e8;
+  --accent: #ffffff;
   --sand: #efe6d3;
   --radius: 14px;
   --shadow: 0 6px 24px rgba(20, 30, 50, 0.08);
@@ -119,10 +119,10 @@ img { display: block; max-width: 100%; height: auto; }
 .listing-card .lc-meta { font-size: 13px; color: var(--muted); }
 .listing-card .lc-action { margin-top: auto; padding-top: 8px; font-weight: 700; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 .badge { display: inline-flex; align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; padding: 4px 9px; border-radius:4px; background: var(--accent); color: var(--ink); }
-.badge.reviewed { background: #ffe7b3; }
-.badge.partner { background: #d6f0d8; }
+.badge.reviewed { background: #fff; border:1px solid #d9dfdc; }
+.badge.partner { background: #fff; border:1px solid #d9dfdc; }
 .badge.listed { background: var(--accent); }
-.badge.researched { background: #eceff0; color: #43585e; }
+.badge.researched { background: #fff; color: #43585e; border:1px solid #d9dfdc; }
 .dg-rows { display: grid; gap: 10px; }
 .dg-row { background: #fff; border-radius: 14px; padding: 16px 18px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: start; border: 1px solid rgba(15, 42, 51, 0.06); }
 .dg-row h3 { margin: 0; font-size: 16px; }
