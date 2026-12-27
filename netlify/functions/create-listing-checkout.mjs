@@ -1,3 +1,6 @@
+// These Stripe prices are £9.99 a month and £99 a year, for accommodation only.
+// Every other business type is £4.99 a month or £49.99 a year and needs its own
+// Stripe prices before checkout can take payment for it.
 const PRICE_IDS = Object.freeze({
   monthly: "price_1Un24TEwBAVN92hMbp9FlmqT",
   yearly: "price_1Un25REwBAVN92hMSivAsmtn"
@@ -29,6 +32,10 @@ export async function handler(event) {
   const billing = body?.billing === "yearly" ? "yearly" : body?.billing === "monthly" ? "monthly" : "";
   if (!billing) return json(400, { error: "Choose monthly or yearly billing." });
 
+  if (body?.businessType !== "accommodation") {
+    return json(503, { error: "Online payment is not set up for this business type yet." });
+  }
+
   const email = typeof body?.email === "string" ? body.email.trim().slice(0, 254) : "";
   const businessName = typeof body?.businessName === "string" ? body.businessName.trim().slice(0, 120) : "";
   if (!email || !businessName) return json(400, { error: "Business name and email are required." });
@@ -41,8 +48,8 @@ export async function handler(event) {
   params.set("line_items[0][price]", PRICE_IDS[billing]);
   params.set("line_items[0][quantity]", "1");
   params.set("customer_email", email);
-  params.set("success_url", origin + "/list-your-school/?payment=success&session_id={CHECKOUT_SESSION_ID}");
-  params.set("cancel_url", origin + "/list-your-school/?payment=cancelled");
+  params.set("success_url", origin + "/list-your-business/accommodation/?payment=success&session_id={CHECKOUT_SESSION_ID}");
+  params.set("cancel_url", origin + "/list-your-business/accommodation/?payment=cancelled");
   params.set("allow_promotion_codes", "true");
   params.set("subscription_data[metadata][surfbooker_plan]", "featured");
   params.set("subscription_data[metadata][billing_frequency]", billing);

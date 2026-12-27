@@ -11,7 +11,7 @@ for p in sorted(root.rglob('*.html')):
     hero=next((a.get('class') for a in d.find('.//h1').iterancestors() if 'hero' in a.get('class','') and 'inner' not in a.get('class','') and 'content' not in a.get('class','')),None)
     key=(p.parts[1],hero,tuple(d.xpath('//form/@name')),d.find('.//body').get('class'),tuple(d.xpath('//link[@rel="stylesheet"]/@href')))
     pages.setdefault(key,'/'+str(p.relative_to(root)).removesuffix('index.html'))
-paths=sorted(set(pages.values())|{'/accommodation/stays/modern-apartment-westward-ho/','/accommodation/kingsbridge-south-hams/','/guides/fistral/','/guides/saunton/','/accommodation/dog-friendly/','/accommodation/spa-hotels/','/accommodation/fistral-beach/','/surf-lessons/fistral/','/guides/towan-newquay/','/guides/broad-haven/','/accommodation/newquay/','/surf-hire/westward-ho/','/list-your-school/'})
+paths=sorted(set(pages.values())|{'/accommodation/stays/modern-apartment-westward-ho/','/accommodation/kingsbridge-south-hams/','/guides/fistral/','/guides/saunton/','/accommodation/dog-friendly/','/accommodation/spa-hotels/','/accommodation/fistral-beach/','/surf-lessons/fistral/','/guides/towan-newquay/','/guides/broad-haven/','/accommodation/newquay/','/surf-hire/westward-ho/','/list-your-business/'}|{f'/list-your-business/{t}/' for t in ('surf-school','surf-shop','accommodation','food-and-drink','attraction-or-activity','other-business')})
 blocked_stays = frozenset({
     '/accommodation/stays/emmaus-guest-house/',
     '/accommodation/stays/carrick-dhu-holiday-park/',
@@ -65,10 +65,7 @@ with sync_playwright() as pw:
               if(!box.width || box.right>innerWidth+1)result.push('title');
               if(hero){
                 const r=hero.getBoundingClientRect(),loc=hero.querySelector('.sb-hero-address,.property-hero-address,.hero-location');
-                // Business listing has its own approved, taller sales hero.
-                const expectedHeight = hero.classList.contains('business-listing-hero')
-                  ? (innerWidth<=700?380:Math.min(540,Math.max(360,innerWidth*.44)))
-                  : (innerWidth<700?250:340);
+                const expectedHeight = innerWidth<700?250:340;
                 if(Math.abs(r.height-expectedHeight)>1)result.push('hero '+r.height);
                 if(box.top<r.top-1||box.bottom>r.bottom+1)result.push('clipped');
                 if(loc&&(!loc.offsetHeight||loc.getBoundingClientRect().bottom>r.bottom+1))result.push('location');
@@ -78,7 +75,7 @@ with sync_playwright() as pw:
               return result
             }''')
             if path=='/explore.html' and not page.locator('.surf-marker').count():issues.append('map markers')
-            if path=='/list-your-school/' and r'\n' in page.locator('body').inner_text():issues.append('escaped line break')
+            if path.startswith('/list-your-business/') and r'\n' in page.locator('body').inner_text():issues.append('escaped line break')
             if issues:errors.append((w,path,issues))
             for form in page.locator('form[data-netlify]:not([name="site-activity"])').all():
                 name=form.get_attribute('name')

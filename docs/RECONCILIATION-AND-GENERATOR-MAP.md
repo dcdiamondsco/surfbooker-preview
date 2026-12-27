@@ -65,7 +65,7 @@ Lesson and hire duplicates already 301 in production, and the live site does too
 3. **Rwts.** Keep `rwts-rooms-and-resto` in the `apply-stay-layout.mjs` skip set and in the `verify-site.mjs` hand-built exceptions. Do not regenerate that page from property data. Do not remove `.rwts-hero-nav` or the centred hero logo.
 4. **Philema exclusions.** Boringdon Hall and Budock Vean are not pages, not property records, and not image-registry keys in either tree inspected here. The only Philema string in production is the image note on `images/accommodation/properties/fistral-beach-hotel-and-spa/Fistral-Beach-Hotel-From-The-Headland.webp` (hero requested 2026-11-12). There is no code guard. Add an explicit deny list in `build-accommodation.mjs` so a later research import cannot create Boringdon Hall or Budock Vean. Do not add those properties while porting the Fistral Beach Hotel or Esplanade pages.
 5. **Quiksilver Surf School photos.** Do not mark them cleared. This change did not touch image registry status.
-6. **Prices.** Do not change £99/year or £9.99/month. School lesson prices in the profile pages were not edited.
+6. **Prices.** Do not change £99/year or £9.99/month (accommodation), or £49.99/year or £4.99/month (all other business types, David 27 Dec 2026). School lesson prices in the profile pages were not edited.
 7. **Preview isolation.** Never copy preview `robots.txt`, `CNAME`, or `noindex, nofollow` into the production patch. `build-sitemap.mjs` drops every `noindex` URL, so a copied noindex would also remove live URLs from the sitemap. `guides/westward-ho/index.html` in preview was corrected to `noindex` for the preview site only.
 
 ## Patch order when a production change is actually authorised

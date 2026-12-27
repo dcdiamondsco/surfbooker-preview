@@ -99,15 +99,15 @@ def normalise_editorial_markup(name, content):
         content = normalise_destination(content)
     content = re.sub(r'(<a\b[^>]*\shref="/list-your-school/"[^>]*>)\s*(?:List or upgrade your surf school|List your surf business)\s*(</a>)',
                      r'\g<1>List your business\2', content, flags=re.I)
-    # Only the contextual lesson CTA preselects Surf school on the shared form.
+    # 27 December 2026, David: each business type has its own listing page under
+    # /list-your-business/. Lesson pages link to the surf school one.
     if name.startswith('surf-lessons/'):
         content = re.sub(
-            r'(<a\b[^>]*\shref="/list-your-school/)("[^>]*>\s*Add or update your listing\s*</a>)',
-            r'\g<1>?type=surf-school\2', content, flags=re.I)
-    # 22 December 2026, David: accommodation owners use the same List your business
-    # page. The link preselects Accommodation on the shared form.
-    content = re.sub(r'(<a\b[^>]*\shref=")/list-your-accommodation/(")',
-                     r'\g<1>/list-your-school/?type=accommodation\2', content, flags=re.I)
+            r'(<a\b[^>]*\shref=")/list-your-school/("[^>]*>\s*Add or update your listing\s*</a>)',
+            r'\g<1>/list-your-business/surf-school/\2', content, flags=re.I)
+    for old, new in (('/list-your-accommodation/', '/list-your-business/accommodation/'),
+                     ('/list-your-school/', '/list-your-business/')):
+        content = re.sub(rf'(<a\b[^>]*\shref="){old}(")', rf'\g<1>{new}\2', content, flags=re.I)
     return content
 
 # Beach-specific RNLI lifeguard patrol pages and the RNLI beach-safety page are

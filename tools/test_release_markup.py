@@ -68,10 +68,17 @@ class EditorialMarkupTests(unittest.TestCase):
         self.assertEqual(result, head.replace("Compare surf hire", "Find surf hire")
                          + link.replace(">Compare schools<", ">Find surf schools<") + script)
 
-    def test_accommodation_listing_links_use_the_business_page(self):
+    def test_accommodation_listing_links_use_the_accommodation_page(self):
         source = '<a class="button" href="/list-your-accommodation/">List your accommodation</a>'
         self.assertEqual(normalise_editorial_markup("contact/index.html", source),
-                         source.replace("/list-your-accommodation/", "/list-your-school/?type=accommodation"))
+                         source.replace("/list-your-accommodation/", "/list-your-business/accommodation/"))
+
+    def test_listing_links_use_the_page_for_the_business_type(self):
+        footer = '<a href="/list-your-school/">List or upgrade your surf school</a>'
+        update = '<a href="/list-your-school/">Add or update your listing</a>'
+        result = normalise_editorial_markup("surf-lessons/bay/index.html", footer + update)
+        self.assertEqual(result, '<a href="/list-your-business/">List your business</a>'
+                         '<a href="/list-your-business/surf-school/">Add or update your listing</a>')
 
 
 if __name__ == "__main__":
