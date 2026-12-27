@@ -680,3 +680,34 @@ html body .home-hero .hero-content { top: 128px !important; bottom: auto !import
 @media (max-width: 700px) {
   html body .home-hero .hero-content { top: 76px !important; bottom: auto !important; }
 }
+
+/* 27 Dec 2026, David: the same logo on every page. Wider screens: 176px, same
+   place, no shadow. Phones: 132px, set above. Plain header bars use the dark
+   tagline file because the white tagline would not show on cream. */
+html body .home-logo img { filter: none !important; }
+html body .dg-hero-media img[src*="/images/brand/"] { display: none !important; }
+@media (min-width: 701px) {
+  html body :is(.home-hero .home-header, .dg-hero .dg-topbar, .photo-hero .photo-hero-inner, .photo-hero-top,
+    .hero-top, .destination-hero .topbar, .sfc-hero .sfc-topbar, .lesson-hero > .shell, .school-hero > .shell,
+    .hire-hero > .shell, .area-hero > .shell, header.hero > .shell) { position: static !important; }
+  html body :is(.home-hero, .dg-hero, .photo-hero, .destination-hero, .sfc-hero, .lesson-hero, .school-hero,
+    .hire-hero, .area-hero, header.hero, .food-hero, .simple-hero-image, .accommodation-hero) { position: relative !important; }
+  html body header.hero { margin-top: 0 !important; }
+  html body :is(.home-logo, .dg-brand, .photo-hero-top > a, .hero-top > a, .hero-logo, .destination-hero .brand,
+    .sfc-logo, .food-hero-logo, .simple-hero-overlay-logo, .accommodation-hero-logo, header.hero > .logo) {
+    position: absolute !important; inset: 18px auto auto 50% !important; transform: translateX(-50%) !important;
+    z-index: 5; display: block !important; width: 176px !important; max-width: none !important;
+    margin: 0 !important; padding: 0 !important;
+  }
+  html body :is(.home-logo, .dg-brand, .photo-hero-top > a, .hero-top > a, .hero-logo, .destination-hero .brand,
+    .sfc-logo, .food-hero-logo, .simple-hero-overlay-logo, .accommodation-hero-logo, header.hero > .logo) img {
+    display: block; width: 176px !important; max-width: none !important; height: auto !important; margin: 0 !important;
+  }
+  html body .destination-hero { display: flex !important; flex-direction: column; }
+  html body .destination-hero .hero-inner { margin-top: auto !important; padding-top: 0 !important; padding-bottom: 28px !important; }
+  html body header.hero:not(:has(> .logo)) { display: flex !important; align-items: flex-end !important; padding: 0 0 28px !important; }
+  html body header.hero:not(:has(> .logo)) > .shell { flex: 0 1 auto; align-self: flex-end !important; height: auto !important; margin-top: auto !important; margin-bottom: 0 !important; }
+  html body header.hero:not(:has(> .logo)) .hero-copy { padding: 0 !important; margin: 0 !important; }
+  html body .site-header .brand { width: auto !important; margin: 0 auto !important; }
+  html body .site-header .brand img { display: block; width: 176px !important; height: 88px !important; max-width: none !important; min-width: 0 !important; margin: 0 auto !important; object-fit: contain; }
+}
