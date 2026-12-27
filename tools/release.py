@@ -115,6 +115,20 @@ def normalise_editorial_markup(name, content):
 # links are still stripped, apart from the credit links below.
 rnli_link = re.compile(r'https://rnli\.org/(?:find-my-nearest/lifeguarded-beaches/[a-z0-9-]+(?:/[a-z0-9-]+)?/?|water-safety/beach-safety/?)$')
 
+# Paid Featured profiles keep one link to the business's own website; Standard
+# listings keep none (David, 27 Dec 2026). Add each profile when it goes live:
+# {'surf-schools/example/index.html': 'https://www.example.co.uk/'}
+featured_websites = {}
+
+def keep_or_strip_link(name, credit_links, match):
+    url = match[1]
+    if url in credit_links or rnli_link.match(url):
+        return match[0]
+    if url == featured_websites.get(name):
+        # Paid links must be marked as sponsored for Google.
+        return f'<a href="{url}" rel="sponsored noopener">{match[2]}</a>'
+    return match[2]
+
 # CSS is cached for a day, so the shared stylesheet's address changes with its content.
 nav_css = '/site-navigation.css?v=' + sha256(Path('site-navigation.css').read_bytes()).hexdigest()[:10]
 
@@ -141,7 +155,7 @@ def render(name, s, route):
         'https://commons.wikimedia.org/wiki/File:Holywell_Bay.jpg',
     } if name == 'image-credits/index.html' else set()
     s = re.sub(r'<a\b[^>]*href="((?:https?:)?//(?!surfbooker\.com/)[^"]+)"[^>]*>(.*?)</a>',
-               lambda match: match[0] if match[1] in credit_links or rnli_link.match(match[1]) else match[2],
+               lambda match: keep_or_strip_link(name, credit_links, match),
                s, flags=re.S|re.I)
     return s
 
