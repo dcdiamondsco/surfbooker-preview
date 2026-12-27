@@ -711,3 +711,32 @@ html body .dg-hero-media img[src*="/images/brand/"] { display: none !important; 
   html body .site-header .brand { width: auto !important; margin: 0 auto !important; }
   html body .site-header .brand img { display: block; width: 176px !important; height: 88px !important; max-width: none !important; min-width: 0 !important; margin: 0 auto !important; object-fit: contain; }
 }
+
+/* 27 Dec 2026, David: square corners everywhere, plain white backgrounds, content full page width */
+@media (min-width: 1px) {
+  html body * { border-radius: 0 !important; }
+  html body .sb-site-footer,
+  html body .sb-accommodation-crosslink,
+  html body .finder-card-featured,
+  html body .finder-filter.is-active {
+    background: #fff !important;
+    color: #17343d !important;
+    border: 1px solid #d9dfdc !important;
+  }
+  html body .sb-site-footer a,
+  html body .sb-accommodation-crosslink a,
+  html body .sb-accommodation-crosslink span,
+  html body .finder-card-featured *,
+  html body .finder-filter.is-active { color: #17343d !important; }
+  html body .sb-footer-business { border-color: #d9dfdc !important; }
+  html body :is(.food-hero-logo, .dg-brand, .hero-logo, .home-logo) img[src*="dark"],
+  html body .sb-site-footer img[src*="dark-tagline"] { filter: none !important; }
+  html body :is(.shell, .food-shell, .page-shell, .simple-shell, .dg-shell, .school-shell, .accommodation-content) {
+    width: 100% !important; max-width: none !important; box-sizing: border-box !important;
+    padding-left: 24px !important; padding-right: 24px !important;
+  }
+  html body .sb-nav-header, html body .sb-site-footer, html body .sb-accommodation-crosslink,
+  html body .home-hero .hero-content {
+    width: 100% !important; max-width: none !important; box-sizing: border-box !important;
+  }
+}
