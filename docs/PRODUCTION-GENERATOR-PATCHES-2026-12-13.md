@@ -344,7 +344,7 @@ Run this on a production working branch. Do not push until the owner asks. Do no
 8. Confirm zero preview `noindex` on URLs that should stay in the sitemap. `build-sitemap.mjs` drops every `noindex` URL.
 9. Diff `surf-shops/new-dawn-organics/`, `surf-shops/six-foot-and-clean/`, `accommodation/stays/rwts-rooms-and-resto/`, the Esplanade and Fistral official anchors, and `guides/westwardho!/` before any deploy.
 10. Confirm Boringdon Hall and Budock Vean were not created.
-11. Confirm Quiksilver photos were not marked cleared and that £99/year and £9.99/month (accommodation) and £49.99/year and £4.99/month (all other business types, David 27 Dec 2026) were not changed.
+11. Confirm Quiksilver photos were not marked cleared and that £99/year and £9.99/month (accommodation, and food and drink) and £49.99/year and £4.99/month (all other business types, David 27 Dec 2026) were not changed.
 12. Confirm `/accommodation/stays/the-headland-hotel-and-spa/`, `/accommodation/stays/bedruthan-hotel-and-spa-2/`, and `/accommodation/stays/fistral-beach-hotel-and-spa-2/` return 301 to the kept slug, and that stay canonicals do not include `?destination=`.
 13. Production `robots.txt` stays `Allow: /` with the existing `Disallow` lines for `/scripts/`, `/data/`, and `/docs/`. It must not become preview's `Disallow: /`. Production HTML must not gain `<meta name="robots" content="noindex, nofollow">` on pages that should be indexed. `CNAME` must not become `preview.surfbooker.com`.
 
