@@ -57,6 +57,10 @@ for p in sorted(root.rglob('*')):
     assert text.count('id="main"') == 1 and text.count('href="#main"') == 1, p
     # Place lines under titles name a real town or county, never just the country.
     assert not re.search(r'class="[^"]*\bsb-hero-address\b[^"]*"[^>]*>\s*United Kingdom\s*<', text, re.I), p
+    # Owner sign-up panels sit on guest pages; keep Google from quoting them.
+    assert 'be considered for a Surfbooker accommodation listing' not in text, p
+    for panel in re.findall(r'<section\b[^>]*\baccommodation-cta\b[^>]*>', text, re.I):
+        assert 'data-nosnippet' in panel, (p, panel)
     # Food and drink venues: full address under the title, no fact strip, "Overview" heading.
     if name.startswith('food-drink/'):
         assert re.search(r'</h1>\s*<p class="sb-hero-address">[^<]+ [A-Z]{1,2}\d[A-Z\d]?&nbsp;\d[A-Z]{2}, UK</p>', text), p
