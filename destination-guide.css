@@ -94,7 +94,7 @@ img { display: block; max-width: 100%; height: auto; }
 .dg-figure figcaption a { color: inherit; }
 .dg-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 34px; align-items: center; margin-top: 34px; }
 .dg-split .dg-figure { margin: 0; }
-.dg-split h3 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 34px; margin: 0 0 12px; }
+.dg-split :is(h2, h3) { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 34px; margin: 0 0 12px; }
 .dg-photo-needed { border: 2px dashed #b9c7c6; border-radius: var(--radius); padding: 26px; color: var(--muted); background: rgba(255, 255, 255, 0.5); font-size: 14px; line-height: 1.6; }
 
 /* CARDS */
