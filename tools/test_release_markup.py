@@ -4,6 +4,7 @@ from unittest.mock import patch
 
 # release.py selects the repository as its working directory at import time.
 with patch("os.chdir"):
+    import release
     from release import normalise_editorial_markup
 
 SHARED = '<a class="sb-skip-link" href="#main">Skip to content</a>'
@@ -79,6 +80,15 @@ class EditorialMarkupTests(unittest.TestCase):
         result = normalise_editorial_markup("surf-lessons/bay/index.html", footer + update)
         self.assertEqual(result, '<a href="/list-your-business/">List your business</a>'
                          '<a href="/list-your-business/surf-school/">Add or update your listing</a>')
+
+    def test_only_featured_profiles_keep_their_website_link(self):
+        name = "surf-schools/example/index.html"
+        website = '<a class="button" href="https://www.example.co.uk/">Website</a>'
+        other = '<a href="https://www.example.com/">Other</a>'
+        self.assertEqual(release.render(name, website + other, "/surf-schools/example/"), "WebsiteOther")
+        with patch.dict(release.featured_websites, {name: "https://www.example.co.uk/"}):
+            self.assertEqual(release.render(name, website + other, "/surf-schools/example/"),
+                             '<a href="https://www.example.co.uk/" rel="sponsored noopener">Website</a>Other')
 
 
 if __name__ == "__main__":
