@@ -9,8 +9,8 @@
 /Logo%20no%20words%20transparent.png  /images/brand/logo-no-words-transparent.png  301!
 /Logo%20transparent%20FBS.png  /images/brand/logo-transparent-fbs.png  301!
 
-/list-your-surf-school  /list-your-school/  301!
-/list-your-surf-school/*  /list-your-school/  301!
+/list-your-surf-school  /list-your-business/surf-school/  301!
+/list-your-surf-school/*  /list-your-business/surf-school/  301!
 
 # Duplicate location URLs: one page per beach (13 Oct 2026)
 /surf-lessons/crantock-beach/* /surf-lessons/crantock/ 301!
@@ -163,3 +163,5 @@ http://www.surfbooker.co.uk/* https://surfbooker.com/:splat 301!
 /guides/surfing-widemouth-bay/ /guides/widemouth-bay/ 301!
 /guides/surfing-woolacombe/ /guides/woolacombe/ 301!
 /guides/westwardho!/ /guides/westward-ho/ 301!
+/list-your-accommodation/ /list-your-business/accommodation/ 301!
+/list-your-school/ /list-your-business/ 301!

@@ -173,7 +173,6 @@
 <url><loc>https://surfbooker.com/accommodation/stays/carbis-bay-and-spa-hotel/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/stays/carbis-bay-holidays/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/stays/carlill-guesthouse/</loc></url>
-<url><loc>https://surfbooker.com/accommodation/stays/carn-llidi-lleithyr-farm/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/stays/carnmarth-hotel/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/stays/castellmarch/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/stays/castle-house-manorbier-castle/</loc></url>
@@ -329,7 +328,6 @@
 <url><loc>https://surfbooker.com/accommodation/stays/moorview-house/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/stays/mory-house/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/stays/mother-ivey-s-bay-holiday-park/</loc></url>
-<url><loc>https://surfbooker.com/accommodation/stays/mount-haven-hotel/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/stays/mount-oriel/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/stays/mount-pleasant-eco-park/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/stays/mulgrave-estate-cottages/</loc></url>
@@ -392,7 +390,6 @@
 <url><loc>https://surfbooker.com/accommodation/stays/premier-inn-bournemouth-east-boscombe/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/stays/premier-inn-christchurch-highcliffe/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/stays/premier-inn-scarborough-north-bay/</loc></url>
-<url><loc>https://surfbooker.com/accommodation/stays/priory-view-b-and-b/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/stays/purbeck-house-hotel/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/stays/putsborough-manor-holiday-cottages/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/stays/queens-hotel/</loc></url>
@@ -441,7 +438,6 @@
 <url><loc>https://surfbooker.com/accommodation/stays/sinai-house/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/stays/skerryview-self-catering/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/stays/smedmore-caravan-site/</loc></url>
-<url><loc>https://surfbooker.com/accommodation/stays/soar-mill-cove-hotel/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/stays/southbourne-holiday-lets/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/stays/southwood-cottage-newgale/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/stays/spyglass-and-kettle/</loc></url>
@@ -634,7 +630,6 @@
 <url><loc>https://surfbooker.com/accommodation/stays/woolacombe-bay-holiday-park/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/stays/woolacombe-bay-hotel/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/stays/woolacombe-sands-holiday-park/</loc></url>
-<url><loc>https://surfbooker.com/accommodation/stays/worms-head-hotel/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/stays/yellow-sands-cottages/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/stays/yha-broad-haven/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/stays/yha-manorbier/</loc></url>
@@ -651,6 +646,7 @@
 <url><loc>https://surfbooker.com/accommodation/trevaunance-cove/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/tynemouth-longsands/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/wales/</loc></url>
+<url><loc>https://surfbooker.com/accommodation/walk-to-the-beach/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/watergate-bay/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/west-wittering/</loc></url>
 <url><loc>https://surfbooker.com/accommodation/westward-ho/</loc></url>
@@ -665,6 +661,7 @@
 <url><loc>https://surfbooker.com/explore.html</loc></url>
 <url><loc>https://surfbooker.com/food-and-drink/</loc></url>
 <url><loc>https://surfbooker.com/food-drink/clevedon/teatro-lounge/</loc></url>
+<url><loc>https://surfbooker.com/food-drink/haverfordwest/forbidden-florist/</loc></url>
 <url><loc>https://surfbooker.com/food-drink/instow/the-instow-arms/</loc></url>
 <url><loc>https://surfbooker.com/food-drink/westward-ho/cabana/</loc></url>
 <url><loc>https://surfbooker.com/food-drink/westward-ho/tea-on-the-green/</loc></url>
@@ -675,8 +672,11 @@
 <url><loc>https://surfbooker.com/guides/bamburgh/</loc></url>
 <url><loc>https://surfbooker.com/guides/bantham/</loc></url>
 <url><loc>https://surfbooker.com/guides/beadnell-bay/</loc></url>
+<url><loc>https://surfbooker.com/guides/beginner-surf-holidays-uk/</loc></url>
 <url><loc>https://surfbooker.com/guides/belhaven-bay/</loc></url>
 <url><loc>https://surfbooker.com/guides/benone-strand/</loc></url>
+<url><loc>https://surfbooker.com/guides/best-time-uk-surf-holiday/</loc></url>
+<url><loc>https://surfbooker.com/guides/best-uk-surf-beaches/</loc></url>
 <url><loc>https://surfbooker.com/guides/bigbury-on-sea/</loc></url>
 <url><loc>https://surfbooker.com/guides/boscombe-pier/</loc></url>
 <url><loc>https://surfbooker.com/guides/bournemouth/</loc></url>
@@ -761,6 +761,7 @@
 <url><loc>https://surfbooker.com/guides/southbourne/</loc></url>
 <url><loc>https://surfbooker.com/guides/southern-england/</loc></url>
 <url><loc>https://surfbooker.com/guides/summerleaze/</loc></url>
+<url><loc>https://surfbooker.com/guides/surf-trip-itineraries/</loc></url>
 <url><loc>https://surfbooker.com/guides/swanage/</loc></url>
 <url><loc>https://surfbooker.com/guides/thurso-east/</loc></url>
 <url><loc>https://surfbooker.com/guides/thurso/</loc></url>
@@ -784,8 +785,13 @@
 <url><loc>https://surfbooker.com/how-we-list-businesses/</loc></url>
 <url><loc>https://surfbooker.com/image-credits/</loc></url>
 <url><loc>https://surfbooker.com/</loc></url>
-<url><loc>https://surfbooker.com/list-your-accommodation/</loc></url>
-<url><loc>https://surfbooker.com/list-your-school/</loc></url>
+<url><loc>https://surfbooker.com/list-your-business/accommodation/</loc></url>
+<url><loc>https://surfbooker.com/list-your-business/attraction-or-activity/</loc></url>
+<url><loc>https://surfbooker.com/list-your-business/food-and-drink/</loc></url>
+<url><loc>https://surfbooker.com/list-your-business/</loc></url>
+<url><loc>https://surfbooker.com/list-your-business/other-business/</loc></url>
+<url><loc>https://surfbooker.com/list-your-business/surf-school/</loc></url>
+<url><loc>https://surfbooker.com/list-your-business/surf-shop/</loc></url>
 <url><loc>https://surfbooker.com/privacy/</loc></url>
 <url><loc>https://surfbooker.com/surf-hire/balevullin-tiree/</loc></url>
 <url><loc>https://surfbooker.com/surf-hire/ballycastle-beach/</loc></url>
@@ -1161,6 +1167,4 @@
 <url><loc>https://surfbooker.com/surf-shops/wales/rhossili-bay/</loc></url>
 <url><loc>https://surfbooker.com/surf-shops/wales/whitesands/</loc></url>
 <url><loc>https://surfbooker.com/terms/</loc></url>
-<url><loc>https://surfbooker.com/guides/best-uk-surf-beaches/</loc></url>
-<url><loc>https://surfbooker.com/guides/best-time-uk-surf-holiday/</loc></url>
 </urlset>
