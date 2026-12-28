@@ -206,23 +206,23 @@
 }
 
 .food-index-page .food-region-wales {
-  background-image: linear-gradient(135deg, #0f4c5c 0%, #1b7f8c 100%);
+  background-image: url("/img/lic-uk-destinations-llangennith-800.webp");
 }
 
 .food-index-page .food-region-scotland {
-  background-image: linear-gradient(135deg, #1d3557 0%, #3a6e8f 100%);
+  background-image: url("/img/lic-uk-destinations-balevullin-tiree-480.webp");
 }
 
 .food-index-page .food-region-northern-ireland {
-  background-image: linear-gradient(135deg, #24423a 0%, #3f7a63 100%);
+  background-image: url("/img/lic-uk-destinations-portrush-east-strand-800.webp");
 }
 
 .food-index-page .food-region-northeast {
-  background-image: linear-gradient(135deg, #2f3e46 0%, #52796f 100%);
+  background-image: url("/img/lic-uk-destinations-tynemouth-longsands-480.webp");
 }
 
 .food-index-page .food-region-southern {
-  background-image: linear-gradient(135deg, #5c4b3b 0%, #b07d4f 100%);
+  background-image: url("/img/lic-uk-destinations-kimmeridge-bay-480.webp");
 }
 
 .food-index-page .food-region-card-copy {
