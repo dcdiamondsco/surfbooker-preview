@@ -66,6 +66,9 @@ for p in sorted(root.rglob('*')):
         assert re.search(r'</h1>\s*<p class="sb-hero-address">[^<]+ [A-Z]{1,2}\d[A-Z\d]?&nbsp;\d[A-Z]{2}</p>', text), p
         assert not re.search(r'>\s*At a glance\s*<|class="food-facts"', text, re.I), p
         assert not re.search(r'>\s*Our (?:review|verdict)\s*<', text, re.I), p
+    # Stay pages describe the place in paragraphs, with no fact list (David, 28 Dec 2026).
+    if name.startswith('accommodation/stays/'):
+        assert not re.search(r'>\s*Practical property details|property-fact-grid"', text, re.I), p
     # Beach guides open straight into the text, with no "at a glance" title or tiles.
     if name.startswith('guides/'):
         assert not re.search(r'<h[1-6]\b[^>]*>[^<]*\bat a glance\b|class="dg-glance', text, re.I), p
