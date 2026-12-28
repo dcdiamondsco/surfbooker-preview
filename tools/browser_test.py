@@ -60,7 +60,7 @@ with sync_playwright() as pw:
                 const h2=document.querySelector('.section-head h2');
                 if(h2){const s=getComputedStyle(h2);if(s.fontFamily.includes('Instrument Serif')||s.textTransform!=='uppercase')result.push('section heading style')}
                 const card=document.querySelector('.listing-card');
-                if(card&&parseFloat(getComputedStyle(card).borderRadius)<13)result.push('card radius');
+                if(card&&parseFloat(getComputedStyle(card).borderRadius)>0)result.push('card radius');
               }
               if(!box.width || box.right>innerWidth+1)result.push('title');
               if(hero){

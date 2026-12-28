@@ -120,9 +120,13 @@ rnli_link = re.compile(r'https://rnli\.org/(?:find-my-nearest/lifeguarded-beache
 # {'surf-schools/example/index.html': 'https://www.example.co.uk/'}
 featured_websites = {}
 
+# Stays with a "Visit the official website" link in the header photo, as on the
+# Esplanade and Fistral Beach Hotel pages (David asked for Rwts, 28 Dec 2026).
+official_sites = {'accommodation/stays/rwts-rooms-and-resto/index.html': 'https://www.rwts.uk/'}
+
 def keep_or_strip_link(name, credit_links, match):
     url = match[1]
-    if url in credit_links or rnli_link.match(url):
+    if url in credit_links or rnli_link.match(url) or url == official_sites.get(name):
         return match[0]
     if url == featured_websites.get(name):
         # Paid links must be marked as sponsored for Google.
