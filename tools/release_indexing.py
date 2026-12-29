@@ -6,6 +6,8 @@ Do not copy this policy into generated site assets.
 """
 
 NOINDEX_PAGES = frozenset({
+    # Where Stripe sends a business after it pays for a Featured listing.
+    'list-your-business/thank-you/index.html',
     'accommodation/stays/27-the-terrace/index.html',
     'accommodation/stays/bantham-holiday-cottages/index.html',
     'accommodation/stays/beacon-country-house-hotel/index.html',
