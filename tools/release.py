@@ -6,6 +6,7 @@ from html import unescape
 from xml.sax.saxutils import escape
 from urllib.parse import unquote
 from release_indexing import NOINDEX_META, NOINDEX_PAGES
+from guide_photos import add_guide_photos
 
 os.chdir(Path(__file__).resolve().parents[1])
 origin = 'https://surfbooker.com'
@@ -197,7 +198,7 @@ def build(out):
             urls.append(route)
         for old,new in aliases.items():
             if old in s: s=s.replace(old,new)
-        s=render(name,s,route)
+        s=add_guide_photos(name,render(name,s,route))
         check(name,s)
         dest.write_text(s)
     if rendered_noindex != NOINDEX_PAGES:

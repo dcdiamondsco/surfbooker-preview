@@ -1,0 +1,1668 @@
+{
+ "/guides/balevullin-tiree/": [
+  {
+   "source": "/img/lic-uk-destinations-balevullin-tiree-640.webp",
+   "image": "/img/guide-cards/balevullin-tiree",
+   "widths": [
+    480,
+    640
+   ],
+   "alt": "Balevullin beach on Tiree with sand dunes, machair and the Atlantic beyond"
+  },
+  {
+   "source": "/images/commons/balevullin/129252374.webp",
+   "image": "/img/guide-cards/balevullin-tiree-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Evening light on the beach at Balevullin"
+  }
+ ],
+ "/guides/ballycastle/": [
+  {
+   "source": "/img/lic-uk-destinations-ballycastle-beach-640.webp",
+   "image": "/img/guide-cards/ballycastle",
+   "widths": [
+    480,
+    640
+   ],
+   "alt": "Ballycastle beach with Fair Head in the distance"
+  },
+  {
+   "source": "/images/commons/ballycastle/158083726.webp",
+   "image": "/img/guide-cards/ballycastle-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Beach at Ballycastle"
+  }
+ ],
+ "/guides/bamburgh/": [
+  {
+   "source": "/images/commons/bamburgh/115733934.webp",
+   "image": "/img/guide-cards/bamburgh",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Sand Dunes at Bamburgh"
+  },
+  {
+   "source": "/images/commons/bamburgh/130518507.webp",
+   "image": "/img/guide-cards/bamburgh-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Bamburgh Beach"
+  }
+ ],
+ "/guides/bantham/": [
+  {
+   "source": "/guides/bantham/holiday makers on beach.jpeg",
+   "image": "/img/guide-cards/bantham",
+   "widths": [
+    480,
+    638
+   ],
+   "alt": "Surfers on Bantham beach with Burgh Island behind"
+  },
+  {
+   "source": "/images/commons/bantham/127600894.webp",
+   "image": "/img/guide-cards/bantham-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Bantham Beach looking towards Burgh Island"
+  }
+ ],
+ "/guides/beadnell-bay/": [
+  {
+   "source": "/images/commons/beadnell/125912512.webp",
+   "image": "/img/guide-cards/beadnell-bay",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "The Beach, Beadnell Bay"
+  },
+  {
+   "source": "/images/commons/beadnell/125912558.webp",
+   "image": "/img/guide-cards/beadnell-bay-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "View of Beadnell Harbour from the Beach of Beadnell Bay"
+  }
+ ],
+ "/guides/belhaven-bay/": [
+  {
+   "source": "/img/lic-uk-destinations-belhaven-bay-640.webp",
+   "image": "/img/guide-cards/belhaven-bay",
+   "widths": [
+    480
+   ],
+   "alt": "Belhaven Bay at low tide with the estuary and the hills of East Lothian behind"
+  },
+  {
+   "source": "/images/commons/belhaven/138373756.webp",
+   "image": "/img/guide-cards/belhaven-bay-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "The beach at Belhaven Bay"
+  }
+ ],
+ "/guides/benone-strand/": [
+  {
+   "source": "/images/commons/benone/168522958.webp",
+   "image": "/img/guide-cards/benone-strand",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Benone beach"
+  }
+ ],
+ "/guides/bigbury-on-sea/": [
+  {
+   "source": "/guides/bigbury-on-sea/zoomed out view.jpeg",
+   "image": "/img/guide-cards/bigbury-on-sea",
+   "widths": [
+    480,
+    750
+   ],
+   "alt": "Burgh Island seen from Bigbury-on-Sea"
+  },
+  {
+   "source": "/images/commons/bigbury-on-sea/106236603.webp",
+   "image": "/img/guide-cards/bigbury-on-sea-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Burgh Island from Bigbury Bay"
+  }
+ ],
+ "/guides/boscombe-pier/": [
+  {
+   "source": "/img/lic-uk-destinations-boscombe-pier-1200.webp",
+   "image": "/img/guide-cards/boscombe-pier",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Boscombe Pier stretching out over the beach"
+  },
+  {
+   "source": "/images/commons/boscombe/144922452.webp",
+   "image": "/img/guide-cards/boscombe-pier-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Boscombe beach from pier"
+  }
+ ],
+ "/guides/bournemouth/": [
+  {
+   "source": "/img/lic-uk-destinations-bournemouth-1200.webp",
+   "image": "/img/guide-cards/bournemouth",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Bournemouth beach and pier from the cliffs"
+  }
+ ],
+ "/guides/bracklesham-bay/": [
+  {
+   "source": "/images/commons/bracklesham/141298426.webp",
+   "image": "/img/guide-cards/bracklesham-bay",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Bracklesham Bay Beach"
+  }
+ ],
+ "/guides/brighton/": [
+  {
+   "source": "/img/lic-uk-destinations-brighton-1200.webp",
+   "image": "/img/guide-cards/brighton",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Brighton seafront and pier"
+  }
+ ],
+ "/guides/broad-haven/": [
+  {
+   "source": "/guides/broad-haven/broad-haven-hero-1200.webp",
+   "image": "/img/guide-cards/broad-haven",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Broad Haven beach with waves rolling in at sunset, Pembrokeshire"
+  }
+ ],
+ "/guides/castlerock/": [
+  {
+   "source": "/img/lic-uk-destinations-castlerock-1200.webp",
+   "image": "/img/guide-cards/castlerock",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Castlerock beach with dunes and the village behind"
+  },
+  {
+   "source": "/images/commons/castlerock/55164885.webp",
+   "image": "/img/guide-cards/castlerock-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Castlerock Beach at sunset"
+  }
+ ],
+ "/guides/caswell-bay/": [
+  {
+   "source": "/img/lic-uk-destinations-caswell-bay-640.webp",
+   "image": "/img/guide-cards/caswell-bay",
+   "widths": [
+    480,
+    640
+   ],
+   "alt": "Caswell Bay with green cliffs and the beach on an overcast day"
+  },
+  {
+   "source": "/images/commons/caswell/132938569.webp",
+   "image": "/img/guide-cards/caswell-bay-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "The beach at Caswell Bay"
+  }
+ ],
+ "/guides/cayton-bay/": [
+  {
+   "source": "/images/commons/cayton/110706827.webp",
+   "image": "/img/guide-cards/cayton-bay",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Cayton Bay beach"
+  },
+  {
+   "source": "/images/commons/cayton/112568280.webp",
+   "image": "/img/guide-cards/cayton-bay-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Cayton Bay Sands"
+  }
+ ],
+ "/guides/challaborough/": [
+  {
+   "source": "/guides/challaborough/ariel beach and town.jpg",
+   "image": "/img/guide-cards/challaborough",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Challaborough beach and holiday park from the air"
+  },
+  {
+   "source": "/images/commons/challaborough/118335707.webp",
+   "image": "/img/guide-cards/challaborough-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Challaborough Beach"
+  }
+ ],
+ "/guides/coldingham-bay/": [
+  {
+   "source": "/img/lic-uk-destinations-coldingham-bay-1200.webp",
+   "image": "/img/guide-cards/coldingham-bay",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Coldingham Bay with its sandy beach, beach huts and rocky headland"
+  }
+ ],
+ "/guides/combe-martin/": [
+  {
+   "source": "/img/lic-uk-destinations-combe-martin-640.webp",
+   "image": "/img/guide-cards/combe-martin",
+   "widths": [
+    480,
+    640
+   ],
+   "alt": "Combe Martin beach at the foot of green hills, with the village behind it"
+  }
+ ],
+ "/guides/compton-bay/": [
+  {
+   "source": "/images/commons/compton/138873029.webp",
+   "image": "/img/guide-cards/compton-bay",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Compton Bay at low tide"
+  },
+  {
+   "source": "/images/commons/compton/138874428.webp",
+   "image": "/img/guide-cards/compton-bay-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "The beach at Compton Bay"
+  }
+ ],
+ "/guides/constantine-bay/": [
+  {
+   "source": "/images/commons/constantine/164253429.webp",
+   "image": "/img/guide-cards/constantine-bay",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Constantine Bay Beach"
+  }
+ ],
+ "/guides/cornwall/": [
+  {
+   "source": "/img/lic-cornwall-watergate-bay-1200.webp",
+   "image": "/img/guide-cards/cornwall",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Watergate Bay, Cornwall"
+  }
+ ],
+ "/guides/crantock/": [
+  {
+   "source": "/img/lic-cornwall-crantock-beach-1200.webp",
+   "image": "/img/guide-cards/crantock",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Crantock Beach with the Gannel channel, wet sand and rocky headland under a blue sky"
+  },
+  {
+   "source": "/images/commons/crantock/14593445.webp",
+   "image": "/img/guide-cards/crantock-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Pentire Point East from Crantock Beach"
+  }
+ ],
+ "/guides/croyde/": [
+  {
+   "source": "/img/guides-croyde-croyde-clifftop-1200.webp",
+   "image": "/img/guide-cards/croyde",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Cliff top path above Croyde Bay"
+  },
+  {
+   "source": "/images/commons/putsborough/105392936.webp",
+   "image": "/img/guide-cards/croyde-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Croyde Beach"
+  }
+ ],
+ "/guides/dalmore-bay-lewis/": [
+  {
+   "source": "/img/lic-uk-destinations-dalmore-bay-lewis-640.webp",
+   "image": "/img/guide-cards/dalmore-bay-lewis",
+   "widths": [
+    480,
+    640
+   ],
+   "alt": "Dalmore beach on the Isle of Lewis with dunes and rocky headlands"
+  },
+  {
+   "source": "/images/commons/dalmore/173083412.webp",
+   "image": "/img/guide-cards/dalmore-bay-lewis-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Dalmore Bay, Isle of Lewis"
+  }
+ ],
+ "/guides/downhill/": [
+  {
+   "source": "/img/lic-uk-destinations-downhill-beach-640.webp",
+   "image": "/img/guide-cards/downhill",
+   "widths": [
+    480,
+    640
+   ],
+   "alt": "Downhill Beach with Mussenden Temple on the cliff above"
+  },
+  {
+   "source": "/images/commons/downhill/55164782.webp",
+   "image": "/img/guide-cards/downhill-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Downhill Beach at low tide"
+  }
+ ],
+ "/guides/druridge-bay/": [
+  {
+   "source": "/images/commons/druridge/144990287.webp",
+   "image": "/img/guide-cards/druridge-bay",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Beach at Druridge Bay"
+  }
+ ],
+ "/guides/dunnet-bay/": [
+  {
+   "source": "/images/commons/dunnet/119544094.webp",
+   "image": "/img/guide-cards/dunnet-bay",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Waves on Dunnet Beach"
+  },
+  {
+   "source": "/images/commons/dunnet/119532643.webp",
+   "image": "/img/guide-cards/dunnet-bay-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Dunnet Beach"
+  }
+ ],
+ "/guides/east-wittering/": [
+  {
+   "source": "/img/lic-uk-destinations-east-wittering-800.webp",
+   "image": "/img/guide-cards/east-wittering",
+   "widths": [
+    480,
+    796
+   ],
+   "alt": "East Wittering beach with groynes"
+  }
+ ],
+ "/guides/eastbourne/": [
+  {
+   "source": "/images/commons/eastbourne/157891834.webp",
+   "image": "/img/guide-cards/eastbourne",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Eastbourne beach and pier"
+  },
+  {
+   "source": "/images/commons/eastbourne/157867326.webp",
+   "image": "/img/guide-cards/eastbourne-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Waves crashing into a groyne at Eastbourne beach, East Sussex"
+  }
+ ],
+ "/guides/filey-bay/": [
+  {
+   "source": "/images/commons/filey/105640725.webp",
+   "image": "/img/guide-cards/filey-bay",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Muston Sands from the end of Filey promenade"
+  }
+ ],
+ "/guides/fistral/": [
+  {
+   "source": "/img/fistral-bay-evening-otto-domes-1200.webp",
+   "image": "/img/guide-cards/fistral",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Surfers carrying their boards out of the sea at Fistral Beach, Newquay, in golden evening light"
+  },
+  {
+   "source": "/images/commons/fistral/109832443.webp",
+   "image": "/img/guide-cards/fistral-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Fistral Beach in Newquay"
+  }
+ ],
+ "/guides/fraserburgh/": [
+  {
+   "source": "/img/lic-uk-destinations-fraserburgh-800.webp",
+   "image": "/img/guide-cards/fraserburgh",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Fraserburgh beach curving away from the town towards the dunes"
+  },
+  {
+   "source": "/images/commons/fraserburgh/151386015.webp",
+   "image": "/img/guide-cards/fraserburgh-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Beach, Fraserburgh Bay"
+  }
+ ],
+ "/guides/freshwater-bay-isle-of-wight/": [
+  {
+   "source": "/img/lic-uk-destinations-freshwater-bay-isle-of-wight-1200.webp",
+   "image": "/img/guide-cards/freshwater-bay-isle-of-wight",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Freshwater Bay cove with chalk cliffs"
+  }
+ ],
+ "/guides/freshwater-east/": [
+  {
+   "source": "/img/lic-uk-destinations-freshwater-east-1200.webp",
+   "image": "/img/guide-cards/freshwater-east",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Freshwater East beach with a stream crossing the sand and Trewent Point headland behind"
+  }
+ ],
+ "/guides/freshwater-west/": [
+  {
+   "source": "/img/lic-uk-destinations-freshwater-west-640.webp",
+   "image": "/img/guide-cards/freshwater-west",
+   "widths": [
+    480,
+    640
+   ],
+   "alt": "Long sandy beach and dunes at Freshwater West, Pembrokeshire, on a bright day"
+  },
+  {
+   "source": "/images/commons/freshwater-west/155452593.webp",
+   "image": "/img/guide-cards/freshwater-west-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Freshwater West Beach, Pembrokeshire"
+  }
+ ],
+ "/guides/great-western/": [
+  {
+   "source": "/img/lic-cornwall-great-western-beach-1024.webp",
+   "image": "/img/guide-cards/great-western",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Great Western Beach in Newquay seen from the cliff path at low tide"
+  },
+  {
+   "source": "/images/commons/great-western/128733259.webp",
+   "image": "/img/guide-cards/great-western-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Great Western Beach"
+  }
+ ],
+ "/guides/gwithian-godrevy/": [
+  {
+   "source": "/images/commons/gwithian/134978909.webp",
+   "image": "/img/guide-cards/gwithian-godrevy",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Gwithian beach from Peter's Point"
+  },
+  {
+   "source": "/images/commons/gwithian/148137881.webp",
+   "image": "/img/guide-cards/gwithian-godrevy-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Gwithian beach at St Gothian Sands"
+  }
+ ],
+ "/guides/harlyn-bay/": [
+  {
+   "source": "/img/lic-cornwall-harlyn-bay-1200.webp",
+   "image": "/img/guide-cards/harlyn-bay",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Waves rolling into Harlyn Bay under a sky of white clouds"
+  }
+ ],
+ "/guides/hayle-towans/": [
+  {
+   "source": "/img/lic-cornwall-hayle-towans-1024.webp",
+   "image": "/img/guide-cards/hayle-towans",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Hayle Towans beach seen from the dunes, with St Ives Bay beyond"
+  }
+ ],
+ "/guides/hells-mouth-porth-neigwl/": [
+  {
+   "source": "/images/commons/hells-mouth/155860379.webp",
+   "image": "/img/guide-cards/hells-mouth-porth-neigwl",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Sandy beach, Porth Neigwl"
+  }
+ ],
+ "/guides/highcliffe/": [
+  {
+   "source": "/img/lic-uk-destinations-highcliffe-640.webp",
+   "image": "/img/guide-cards/highcliffe",
+   "widths": [
+    480,
+    640
+   ],
+   "alt": "Highcliffe beach with groynes and the Isle of Wight in the distance"
+  },
+  {
+   "source": "/images/commons/highcliffe/189362954.webp",
+   "image": "/img/guide-cards/highcliffe-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Steps to the beach, Highcliffe-on-Sea, near Christchurch"
+  }
+ ],
+ "/guides/holywell-bay/": [
+  {
+   "source": "/img/lic-cornwall-holywell-bay-1200.webp",
+   "image": "/img/guide-cards/holywell-bay",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Holywell Bay from the clifftop, with golden sand, the dunes and Gull Rocks offshore"
+  }
+ ],
+ "/guides/ilfracombe/": [
+  {
+   "source": "/img/lic-uk-destinations-ilfracombe-640.webp",
+   "image": "/img/guide-cards/ilfracombe",
+   "widths": [
+    480,
+    640
+   ],
+   "alt": "Ilfracombe seen from Hillsborough, with the harbour, Lantern Hill and Capstone Hill beside the sea"
+  }
+ ],
+ "/guides/joss-bay/": [
+  {
+   "source": "/img/lic-uk-destinations-joss-bay-1200.webp",
+   "image": "/img/guide-cards/joss-bay",
+   "widths": [
+    480,
+    662
+   ],
+   "alt": "Joss Bay between chalk cliffs"
+  }
+ ],
+ "/guides/kimmeridge-bay/": [
+  {
+   "source": "/images/commons/kimmeridge/172112938.webp",
+   "image": "/img/guide-cards/kimmeridge-bay",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Clavell Tower from the low cliff behind Kimmeridge Bay"
+  }
+ ],
+ "/guides/langland-bay/": [
+  {
+   "source": "/images/commons/langland/106243701.webp",
+   "image": "/img/guide-cards/langland-bay",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Langland Bay in April"
+  },
+  {
+   "source": "/images/commons/langland/185506143.webp",
+   "image": "/img/guide-cards/langland-bay-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Wales Coast Path at Langland Bay"
+  }
+ ],
+ "/guides/llangennith/": [
+  {
+   "source": "/img/lic-uk-destinations-llangennith-1200.webp",
+   "image": "/img/guide-cards/llangennith",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Sandy path through marram-covered dunes leading to Llangennith beach under a stormy sky"
+  }
+ ],
+ "/guides/lossiemouth/": [
+  {
+   "source": "/images/commons/lossiemouth/169494641.webp",
+   "image": "/img/guide-cards/lossiemouth",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "East Beach, Lossiemouth"
+  }
+ ],
+ "/guides/lynmouth/": [
+  {
+   "source": "/guides/_licensed-images/uk-destinations/lynmouth.jpg",
+   "image": "/img/guide-cards/lynmouth",
+   "widths": [
+    480,
+    640
+   ],
+   "alt": "Lynmouth seafront"
+  },
+  {
+   "source": "/images/commons/lynmouth/106375512.webp",
+   "image": "/img/guide-cards/lynmouth-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "The Eastern Beach at Lynmouth"
+  }
+ ],
+ "/guides/machrihanish/": [
+  {
+   "source": "/images/commons/machrihanish/137139492.webp",
+   "image": "/img/guide-cards/machrihanish",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Machrihanish beach where the river meets the sand"
+  }
+ ],
+ "/guides/manorbier/": [
+  {
+   "source": "/img/lic-uk-destinations-manorbier-640.webp",
+   "image": "/img/guide-cards/manorbier",
+   "widths": [
+    480,
+    640
+   ],
+   "alt": "A lone figure at the water's edge on Manorbier beach on a calm grey day"
+  },
+  {
+   "source": "/images/commons/manorbier/137114478.webp",
+   "image": "/img/guide-cards/manorbier-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "The Pembrokeshire Coast Path at Manorbier Bay"
+  }
+ ],
+ "/guides/marloes-sands/": [
+  {
+   "source": "/img/lic-uk-destinations-marloes-sands-1057.webp",
+   "image": "/img/guide-cards/marloes-sands",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Path down the valley to Marloes Sands with Gateholm island in the distance"
+  },
+  {
+   "source": "/images/commons/marloes/137393423.webp",
+   "image": "/img/guide-cards/marloes-sands-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "The Pembrokeshire Coast Path near Marloes Sands"
+  }
+ ],
+ "/guides/mawgan-porth/": [
+  {
+   "source": "/img/lic-cornwall-mawgan-porth-1200.webp",
+   "image": "/img/guide-cards/mawgan-porth",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Mawgan Porth beach at low tide with the headland beyond"
+  },
+  {
+   "source": "/images/commons/mawgan-porth/107389064.webp",
+   "image": "/img/guide-cards/mawgan-porth-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Mawgan Porth Beach in March"
+  }
+ ],
+ "/guides/melvich/": [
+  {
+   "source": "/img/lic-uk-destinations-melvich-1200.webp",
+   "image": "/img/guide-cards/melvich",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Melvich Bay with the Halladale River and dunes on Scotland's north coast"
+  },
+  {
+   "source": "/images/commons/melvich/144354803.webp",
+   "image": "/img/guide-cards/melvich-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Approaching the Beach on Melvich Bay"
+  }
+ ],
+ "/guides/newgale/": [
+  {
+   "source": "/images/commons/newgale/113596856.webp",
+   "image": "/img/guide-cards/newgale",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Shingle beach at Newgale Sands"
+  },
+  {
+   "source": "/images/commons/newgale/114770352.webp",
+   "image": "/img/guide-cards/newgale-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Newgale beach"
+  }
+ ],
+ "/guides/nolton-haven/": [
+  {
+   "source": "/img/lic-uk-destinations-nolton-haven-640.webp",
+   "image": "/img/guide-cards/nolton-haven",
+   "widths": [
+    480,
+    640
+   ],
+   "alt": "Nolton Haven cove at low tide with rocks in the foreground and houses above the beach"
+  },
+  {
+   "source": "/images/commons/nolton-haven/143218531.webp",
+   "image": "/img/guide-cards/nolton-haven-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Nolton Haven from the Pembrokeshire Coast Path"
+  }
+ ],
+ "/guides/north-devon/": [
+  {
+   "source": "/img/lic-saunton-1200.webp",
+   "image": "/img/guide-cards/north-devon",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Saunton Sands, North Devon"
+  }
+ ],
+ "/guides/oxwich-bay/": [
+  {
+   "source": "/img/lic-uk-destinations-oxwich-bay-1200.webp",
+   "image": "/img/guide-cards/oxwich-bay",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Rocky foreshore and sandy beach of Oxwich Bay under cloud"
+  }
+ ],
+ "/guides/pease-bay/": [
+  {
+   "source": "/img/lic-uk-destinations-pease-bay-640.webp",
+   "image": "/img/guide-cards/pease-bay",
+   "widths": [
+    480,
+    640
+   ],
+   "alt": "Pease Bay with its sandy beach, holiday park and red sandstone headlands"
+  },
+  {
+   "source": "/images/commons/pease/112987665.webp",
+   "image": "/img/guide-cards/pease-bay-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Pease Bay and its red cliffs"
+  }
+ ],
+ "/guides/perranporth/": [
+  {
+   "source": "/img/lic-cornwall-perranporth-1024.webp",
+   "image": "/img/guide-cards/perranporth",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Perranporth beach at low tide with the rock arch and Chapel Rock area"
+  }
+ ],
+ "/guides/polzeath/": [
+  {
+   "source": "/img/lic-cornwall-polzeath-1000.webp",
+   "image": "/img/guide-cards/polzeath",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Families on the wide sands of Polzeath beach under a deep blue sky"
+  },
+  {
+   "source": "/images/commons/polzeath/113042069.webp",
+   "image": "/img/guide-cards/polzeath-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Houses overlooking Hayle Bay"
+  }
+ ],
+ "/guides/port-eynon/": [
+  {
+   "source": "/img/lic-uk-destinations-port-eynon-1200.webp",
+   "image": "/img/guide-cards/port-eynon",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Families and a beach kite on the sand at Port Eynon, with the village above"
+  }
+ ],
+ "/guides/porthmeor/": [
+  {
+   "source": "/images/commons/porthmeor/108135728.webp",
+   "image": "/img/guide-cards/porthmeor",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Porthmeor Beach, St Ives, from the air"
+  },
+  {
+   "source": "/images/commons/porthmeor/108135730.webp",
+   "image": "/img/guide-cards/porthmeor-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Porthmeor Beach and St Ives from the air"
+  }
+ ],
+ "/guides/porthtowan/": [
+  {
+   "source": "/img/lic-cornwall-porthtowan-640.webp",
+   "image": "/img/guide-cards/porthtowan",
+   "widths": [
+    480,
+    640
+   ],
+   "alt": "Porthtowan beach with dunes, the clifftop and buildings above"
+  },
+  {
+   "source": "/images/commons/porthtowan/106919763.webp",
+   "image": "/img/guide-cards/porthtowan-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Porthtowan beach"
+  }
+ ],
+ "/guides/portrush-east-strand/": [
+  {
+   "source": "/img/lic-uk-destinations-portrush-east-strand-1200.webp",
+   "image": "/img/guide-cards/portrush-east-strand",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Portrush East Strand beach curving east from the town towards the dunes"
+  },
+  {
+   "source": "/images/commons/portrush-east/121608674.webp",
+   "image": "/img/guide-cards/portrush-east-strand-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Curran Strand beach, Portrush"
+  }
+ ],
+ "/guides/portrush-west-strand/": [
+  {
+   "source": "/img/lic-uk-destinations-portrush-west-strand-640.webp",
+   "image": "/img/guide-cards/portrush-west-strand",
+   "widths": [
+    480,
+    640
+   ],
+   "alt": "Portrush West Strand with the promenade and town behind"
+  },
+  {
+   "source": "/images/commons/portrush-west/144427537.webp",
+   "image": "/img/guide-cards/portrush-west-strand-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "West Bay Portrush"
+  }
+ ],
+ "/guides/portstewart-strand/": [
+  {
+   "source": "/img/lic-uk-destinations-portstewart-strand-640.webp",
+   "image": "/img/guide-cards/portstewart-strand",
+   "widths": [
+    480,
+    640
+   ],
+   "alt": "Portstewart Strand with cars parked on the sand and dunes behind"
+  },
+  {
+   "source": "/images/commons/portstewart/130444000.webp",
+   "image": "/img/guide-cards/portstewart-strand-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Portstewart Strand"
+  }
+ ],
+ "/guides/praa-sands/": [
+  {
+   "source": "/img/lic-cornwall-praa-sands-640.webp",
+   "image": "/img/guide-cards/praa-sands",
+   "widths": [
+    480,
+    640
+   ],
+   "alt": "Praa Sands beach with rock armour in the foreground and the bay beyond"
+  }
+ ],
+ "/guides/putsborough/": [
+  {
+   "source": "/guides/putsborough/beach wide shot main.jpeg",
+   "image": "/img/guide-cards/putsborough",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Putsborough Sands and the bay towards Woolacombe"
+  },
+  {
+   "source": "/images/commons/putsborough/114645805.webp",
+   "image": "/img/guide-cards/putsborough-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Putsborough Sands, from Napps Cliff"
+  }
+ ],
+ "/guides/redcar/": [
+  {
+   "source": "/img/lic-uk-destinations-redcar-640.webp",
+   "image": "/img/guide-cards/redcar",
+   "widths": [
+    480,
+    640
+   ],
+   "alt": "Redcar beach and seafront"
+  },
+  {
+   "source": "/images/commons/redcar/164829888.webp",
+   "image": "/img/guide-cards/redcar-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Surf and sand, Redcar"
+  }
+ ],
+ "/guides/rest-bay-porthcawl/": [
+  {
+   "source": "/img/lic-uk-destinations-rest-bay-porthcawl-1200.webp",
+   "image": "/img/guide-cards/rest-bay-porthcawl",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Rest Bay seen from the coastal path, with rocky foreshore, grassland and the watersports centre"
+  }
+ ],
+ "/guides/rhosneigr/": [
+  {
+   "source": "/img/lic-uk-destinations-rhosneigr-640.webp",
+   "image": "/img/guide-cards/rhosneigr",
+   "widths": [
+    480,
+    640
+   ],
+   "alt": "Windsurfers off the rocky shore at Rhosneigr, Anglesey"
+  },
+  {
+   "source": "/images/commons/rhosneigr/114584130.webp",
+   "image": "/img/guide-cards/rhosneigr-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Rhosneigr Beach"
+  }
+ ],
+ "/guides/rhossili-bay/": [
+  {
+   "source": "/img/lic-uk-destinations-rhossili-bay-1200.webp",
+   "image": "/img/guide-cards/rhossili-bay",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Rhossili Bay seen from the cliffs, with the long sandy beach and Rhossili Down beyond"
+  }
+ ],
+ "/guides/runswick-bay/": [
+  {
+   "source": "/img/lic-uk-destinations-runswick-bay-1200.webp",
+   "image": "/img/guide-cards/runswick-bay",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Runswick Bay with the village cottages above the beach"
+  }
+ ],
+ "/guides/saltburn/": [
+  {
+   "source": "/img/lic-uk-destinations-saltburn-640.webp",
+   "image": "/img/guide-cards/saltburn",
+   "widths": [
+    480,
+    628
+   ],
+   "alt": "Saltburn pier and beach below the cliffs"
+  },
+  {
+   "source": "/images/commons/saltburn/158336272.webp",
+   "image": "/img/guide-cards/saltburn-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "The beach seen from the slipway, Saltburn-by-the-Sea"
+  }
+ ],
+ "/guides/sandsend/": [
+  {
+   "source": "/img/lic-uk-destinations-sandsend-1200.webp",
+   "image": "/img/guide-cards/sandsend",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Sandsend beach and village"
+  }
+ ],
+ "/guides/saunton/": [
+  {
+   "source": "/guides/saunton/Cliff top view.jpg",
+   "image": "/img/guide-cards/saunton",
+   "widths": [
+    480,
+    612
+   ],
+   "alt": "Saunton Sands from the cliff top"
+  },
+  {
+   "source": "/images/commons/saunton/107562104.webp",
+   "image": "/img/guide-cards/saunton-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Rocks on Saunton Beach by the Cliff"
+  }
+ ],
+ "/guides/scarborough-north-bay/": [
+  {
+   "source": "/img/lic-uk-destinations-scarborough-north-bay-1200.webp",
+   "image": "/img/guide-cards/scarborough-north-bay",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Scarborough North Bay with the castle headland"
+  }
+ ],
+ "/guides/scotland/": [
+  {
+   "source": "/img/lic-uk-destinations-thurso-beach-1200.webp",
+   "image": "/img/guide-cards/scotland",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Thurso beach, Scotland"
+  }
+ ],
+ "/guides/sennen-cove/": [
+  {
+   "source": "/img/lic-cornwall-sennen-cove-672.webp",
+   "image": "/img/guide-cards/sennen-cove",
+   "widths": [
+    480,
+    672
+   ],
+   "alt": "Aerial view of the long sandy beach at Sennen and the turquoise sea"
+  },
+  {
+   "source": "/images/commons/sennen-cove/108258495.webp",
+   "image": "/img/guide-cards/sennen-cove-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Sennen Beach from the air"
+  }
+ ],
+ "/guides/shanklin/": [
+  {
+   "source": "/img/lic-uk-destinations-shanklin-1200.webp",
+   "image": "/img/guide-cards/shanklin",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Shanklin beach and esplanade"
+  }
+ ],
+ "/guides/shoreham/": [
+  {
+   "source": "/img/lic-uk-destinations-shoreham-1200.webp",
+   "image": "/img/guide-cards/shoreham",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Shoreham Beach shingle and sea"
+  }
+ ],
+ "/guides/south-shields/": [
+  {
+   "source": "/img/lic-uk-destinations-south-shields-640.webp",
+   "image": "/img/guide-cards/south-shields",
+   "widths": [
+    480,
+    576
+   ],
+   "alt": "Sandhaven Beach at South Shields with the seafront behind"
+  },
+  {
+   "source": "/images/commons/south-shields/126442522.webp",
+   "image": "/img/guide-cards/south-shields-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Herd Sand beach at South Shields"
+  }
+ ],
+ "/guides/southbourne/": [
+  {
+   "source": "/images/commons/southbourne/161737957.webp",
+   "image": "/img/guide-cards/southbourne",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Southbourne Coast"
+  },
+  {
+   "source": "/images/commons/southbourne/171333587.webp",
+   "image": "/img/guide-cards/southbourne-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Beach huts on the seafront, Southbourne, near Bournemouth"
+  }
+ ],
+ "/guides/summerleaze/": [
+  {
+   "source": "/img/lic-cornwall-summerleaze-1200.webp",
+   "image": "/img/guide-cards/summerleaze",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Summerleaze Beach in Bude at low tide with houses and the breakwater behind"
+  }
+ ],
+ "/guides/swanage/": [
+  {
+   "source": "/img/lic-uk-destinations-swanage-1200.webp",
+   "image": "/img/guide-cards/swanage",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Swanage beach and bay"
+  }
+ ],
+ "/guides/thurso-east/": [
+  {
+   "source": "/img/lic-uk-destinations-thurso-east-640.webp",
+   "image": "/img/guide-cards/thurso-east",
+   "widths": [
+    480,
+    640
+   ],
+   "alt": "Thurso, Caithness"
+  },
+  {
+   "source": "/images/commons/thurso-east/150185097.webp",
+   "image": "/img/guide-cards/thurso-east-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Evening on the sands at Thurso"
+  }
+ ],
+ "/guides/thurso/": [
+  {
+   "source": "/img/lic-uk-destinations-thurso-beach-1200.webp",
+   "image": "/img/guide-cards/thurso",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Thurso Beach and promenade with the town behind"
+  }
+ ],
+ "/guides/towan-newquay/": [
+  {
+   "source": "/img/lic-cornwall-towan-beach-1200.webp",
+   "image": "/img/guide-cards/towan-newquay",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Towan Beach in Newquay with turquoise water and the town above"
+  }
+ ],
+ "/guides/trevaunance-cove/": [
+  {
+   "source": "/img/lic-cornwall-trevaunance-cove-1200.webp",
+   "image": "/img/guide-cards/trevaunance-cove",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Trevaunance Cove seen from the coast path, with houses on the valley sides"
+  }
+ ],
+ "/guides/tynemouth-longsands/": [
+  {
+   "source": "/images/commons/tynemouth/132374171.webp",
+   "image": "/img/guide-cards/tynemouth-longsands",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Looking across Long Sands from Sharpness Point"
+  },
+  {
+   "source": "/images/commons/tynemouth/115742717.webp",
+   "image": "/img/guide-cards/tynemouth-longsands-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Sea View from the Long Sands"
+  }
+ ],
+ "/guides/wales/gower/": [
+  {
+   "source": "/img/lic-uk-destinations-rhossili-bay-1200.webp",
+   "image": "/img/guide-cards/gower",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Rhossili Bay, Gower"
+  }
+ ],
+ "/guides/wales/north-wales/": [
+  {
+   "source": "/images/commons/hells-mouth/155856318.webp",
+   "image": "/img/guide-cards/north-wales",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Wales Coast Path heading towards Porth Neigwl"
+  }
+ ],
+ "/guides/wales/pembrokeshire/": [
+  {
+   "source": "/img/lic-uk-destinations-marloes-sands-1057.webp",
+   "image": "/img/guide-cards/pembrokeshire",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Marloes Sands, Pembrokeshire"
+  },
+  {
+   "source": "/images/commons/newgale/114770352.webp",
+   "image": "/img/guide-cards/pembrokeshire-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Newgale beach"
+  }
+ ],
+ "/guides/wales/south-wales-coast/": [
+  {
+   "source": "/img/lic-uk-destinations-rest-bay-porthcawl-1200.webp",
+   "image": "/img/guide-cards/south-wales-coast",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Rest Bay, Porthcawl"
+  }
+ ],
+ "/guides/watergate-bay/": [
+  {
+   "source": "/img/lic-cornwall-watergate-bay-1200.webp",
+   "image": "/img/guide-cards/watergate-bay",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "The long beach at Watergate Bay seen from the clifftop on a bright day"
+  }
+ ],
+ "/guides/west-wittering/": [
+  {
+   "source": "/images/commons/west-wittering/130603992.webp",
+   "image": "/img/guide-cards/west-wittering",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Beach and beach huts, West Wittering"
+  }
+ ],
+ "/guides/westward-ho/": [
+  {
+   "source": "/guides/westward-ho/westward ho 1.jpeg",
+   "image": "/img/guide-cards/westward-ho",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Pebble ridge and beach at Westward Ho!"
+  },
+  {
+   "source": "/images/commons/westward-ho/114171390.webp",
+   "image": "/img/guide-cards/westward-ho-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Stroll on the beach, Westward Ho!"
+  }
+ ],
+ "/guides/whitby/": [
+  {
+   "source": "/images/commons/whitby/109382960.webp",
+   "image": "/img/guide-cards/whitby",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "View along the coast, Whitby"
+  },
+  {
+   "source": "/images/commons/whitby/136633772.webp",
+   "image": "/img/guide-cards/whitby-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Beach huts on the promenade at Whitby"
+  }
+ ],
+ "/guides/white-park-bay/": [
+  {
+   "source": "/img/lic-uk-destinations-white-park-bay-1200.webp",
+   "image": "/img/guide-cards/white-park-bay",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "White Park Bay's curve of sand between headlands on the North Antrim coast"
+  },
+  {
+   "source": "/images/commons/white-park/122438854.webp",
+   "image": "/img/guide-cards/white-park-bay-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Boulder beach beneath the cliffs between Whitepark Strand and Portbraddan"
+  }
+ ],
+ "/guides/whiterocks/": [
+  {
+   "source": "/img/lic-uk-destinations-whiterocks-640.webp",
+   "image": "/img/guide-cards/whiterocks",
+   "widths": [
+    480,
+    640
+   ],
+   "alt": "Whiterocks beach with white limestone cliffs and arches"
+  },
+  {
+   "source": "/images/commons/whiterocks/133069979.webp",
+   "image": "/img/guide-cards/whiterocks-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "White Rocks Bay, Portrush"
+  }
+ ],
+ "/guides/whitesands/": [
+  {
+   "source": "/img/lic-uk-destinations-whitesands-640.webp",
+   "image": "/img/guide-cards/whitesands",
+   "widths": [
+    480,
+    640
+   ],
+   "alt": "Whitesands Bay on a grey day with Carn Llidi rising behind the beach"
+  },
+  {
+   "source": "/images/commons/whitesands/151946567.webp",
+   "image": "/img/guide-cards/whitesands-2",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "High tide, Whitesands Bay, St David's"
+  }
+ ],
+ "/guides/widemouth-bay/": [
+  {
+   "source": "/img/lic-cornwall-widemouth-bay-1200.webp",
+   "image": "/img/guide-cards/widemouth-bay",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Waves breaking along Widemouth Bay with low cliffs and farmland behind"
+  }
+ ],
+ "/guides/woolacombe/": [
+  {
+   "source": "/images/commons/woolacombe/113227147.webp",
+   "image": "/img/guide-cards/woolacombe",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Lone Surfer at Woolacombe Beach"
+  },
+  {
+   "source": "/guides/woolacombe/ariel whole beach.avif",
+   "image": "/img/guide-cards/woolacombe-2",
+   "widths": [
+    480
+   ],
+   "alt": "Woolacombe beach from the air"
+  }
+ ]
+}
