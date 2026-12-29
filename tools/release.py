@@ -142,8 +142,14 @@ def keep_or_strip_link(name, credit_links, match):
 # CSS is cached for a day, so the shared stylesheet's address changes with its content.
 nav_css = '/site-navigation.css?v=' + sha256(Path('site-navigation.css').read_bytes()).hexdigest()[:10]
 
+# The payment button lives in these files, so an old cached copy must not linger.
+listing_assets = {f'"/{f}"': f'"/{f}?v={sha256(Path(f).read_bytes()).hexdigest()[:10]}"'
+                  for f in ('listing-pages.js', 'listing-pages.css')}
+
 def render(name, s, route):
     s = normalise_editorial_markup(name, s)
+    for old, new in listing_assets.items():
+        s = s.replace(old, new)
     s = re.sub(r'(<link\b[^>]*\bhref=")/site-navigation\.css(?:\?v=[^"]*)?"', rf'\g<1>{nav_css}"', s)
     s = re.sub(r'<a\b[^>]*href="[^"]*"[^>]*>.*?</a>',lambda m: '' if hold.search(m[0].split('>')[0]) else m[0],s,flags=re.S|re.I)
     s = re.sub(r'<img [^>]*src="/accommodation/stays/(?:fistral-beach-hotel-and-spa|the-esplanade-hotel)/[^>]+>',f'<img src="{photo}" alt="Fistral Beach, Cornwall" fetchpriority="high">',s)
