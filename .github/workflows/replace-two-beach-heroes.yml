@@ -1,0 +1,33 @@
+name: Replace two beach hero photos on preview
+on:
+  push:
+    branches: [replace-two-beach-heroes]
+    paths: [.github/workflows/replace-two-beach-heroes.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Update normal preview main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git show HEAD:tools/replace_two_beach_heroes.py > "$RUNNER_TEMP/replace.py"
+          for attempt in 1 2 3 4; do
+            git fetch origin main
+            git checkout -B preview-publish origin/main
+            python "$RUNNER_TEMP/replace.py"
+            git add img/hero-photos guides/combe-martin/index.html guides/freshwater-west/index.html
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Replace Combe Martin and Freshwater West hero photos"
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
