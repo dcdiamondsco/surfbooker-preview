@@ -3,7 +3,7 @@
 }
 
 .food-index-page .food-index-hero > img {
-  object-position: center 54%;
+  object-position: center 48%;
 }
 
 .food-index-page .food-index-hero h1 {
@@ -618,3 +618,17 @@
 :root:not(#sb):not(#sb):not(#sb) body.food-index-page main .food-review-card-copy { padding-bottom: 8px !important; }
 :root:not(#sb):not(#sb):not(#sb) body.food-index-page main .food-review-card h3 { margin: 0 !important; line-height: 1.2 !important; }
 :root:not(#sb):not(#sb):not(#sb) body.food-index-page main .food-review-card-grid { row-gap: 40px !important; }
+
+/* A thin box round each venue so its title and photo clearly belong together (David, 29 Dec 2026).
+   Only on this page: the rest of the site stays without boxes. */
+:root:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.food-index-page main .food-review-card-grid { gap: 32px !important; }
+:root:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.food-index-page main .food-review-card { border: 1px solid #8fa5aa !important; }
+:root:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.food-index-page main .food-review-card-copy { padding: 14px 16px !important; }
+@media (max-width: 700px) {
+  :root:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.food-index-page main .food-review-card-grid { gap: 16px 10px !important; padding: 0 10px !important; }
+  :root:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.food-index-page main .food-review-card-copy { padding: 10px !important; }
+}
+/* On phones, move in on the plate so the dark sauce pots are not behind the logo. */
+@media (max-width: 700px) {
+  .food-index-page .food-index-hero > img { transform: scale(1.43); transform-origin: 33% 88%; }
+}
