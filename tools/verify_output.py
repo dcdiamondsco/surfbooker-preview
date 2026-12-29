@@ -9,7 +9,7 @@ from release_validation import local_target, page_references, unlabelled_form_co
 from destination_photos import add_destination_photos
 from school_photos import add_business_photos, add_school_photos
 from place_photos import add_place_photos
-from trip_help import NOT_ON
+from trip_help import BUTTON, NOT_ON
 from release_indexing import NOINDEX_META, NOINDEX_PAGES
 root = Path('dist')
 site = 'https://surfbooker.com'
@@ -95,8 +95,8 @@ for p in sorted(root.rglob('*')):
     assert add_business_photos(name, text) == text, (p, 'surf business without its photo tile')
     # Every place linked near the bottom of a page shows its photo (David, 29 Dec 2026).
     assert add_place_photos(text) == text, (p, 'place link without a photo')
-    # Every visitor page has one "Need help with a surf trip?" button above the footer (David, 29 Dec 2026).
-    assert text.count('class="sb-trip-help"') == (0 if name.startswith(NOT_ON) else 1), (p, 'surf trip help button')
+    # Every visitor page has one "Need help?" button above the footer (David, 29 Dec 2026).
+    assert text.count(BUTTON) == (0 if name.startswith(NOT_ON) else 1), (p, 'surf trip help button')
     # Stay pages describe the place in paragraphs, with no fact list (David, 28 Dec 2026).
     if name.startswith('accommodation/stays/'):
         assert not re.search(r'>\s*Practical property details|property-fact-grid"', text, re.I), p
