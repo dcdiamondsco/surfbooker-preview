@@ -7,6 +7,7 @@ from xml.sax.saxutils import escape
 from urllib.parse import unquote
 from release_indexing import NOINDEX_META, NOINDEX_PAGES
 from guide_photos import add_guide_photos
+from destination_photos import add_destination_photos
 
 os.chdir(Path(__file__).resolve().parents[1])
 origin = 'https://surfbooker.com'
@@ -183,7 +184,7 @@ def build(out):
         if src.suffix!='.html':
             if src.suffix in ('.js','.css'): check(name,src.read_text())
             if src.suffix in ('.css','.js'):
-                dest.write_text(src.read_text().replace('fistral-beach-surfers-sunset-', 'lic-cornwall-fistral-beach-'))
+                dest.write_text(add_destination_photos(name, src.read_text().replace('fistral-beach-surfers-sunset-', 'lic-cornwall-fistral-beach-')) if name == 'surf-destinations.js' else src.read_text().replace('fistral-beach-surfers-sunset-', 'lic-cornwall-fistral-beach-'))
             else: shutil.copyfile(src,dest)
             continue
         route='/'+name.removesuffix('index.html')
@@ -198,7 +199,7 @@ def build(out):
             urls.append(route)
         for old,new in aliases.items():
             if old in s: s=s.replace(old,new)
-        s=add_guide_photos(name,render(name,s,route))
+        s=add_destination_photos(name,add_guide_photos(name,render(name,s,route)))
         check(name,s)
         dest.write_text(s)
     if rendered_noindex != NOINDEX_PAGES:
