@@ -25,6 +25,7 @@ jobs:
             git fetch origin main
             git checkout -B preview-publish origin/main
             git checkout origin/photo-quality-current-preview -- img/clean
+            mkdir -p tools
             cp "$RUNNER_TEMP/prepare.py" tools/prepare_photo_quality_latest.py
             python tools/prepare_photo_quality_latest.py
             git add img/clean '*.html'
