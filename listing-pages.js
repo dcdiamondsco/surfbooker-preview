@@ -1,11 +1,12 @@
 (() => {
   // Stripe Payment Links, keyed by the Featured price shown on the page.
-  // Test links only ever run off the live site; live links only ever run on it.
   // A price with no link falls back to registering interest through the form.
-  const LIVE_PAYMENT_LINKS = { "4.99": "", "49.99": "", "9.99": "", "99": "" };
-  const TEST_PAYMENT_LINKS = { "4.99": "", "49.99": "", "9.99": "", "99": "" };
-  const isLiveSite = /^(www\.)?surfbooker\.com$/.test(window.location.hostname);
-  const paymentLinks = isLiveSite ? LIVE_PAYMENT_LINKS : TEST_PAYMENT_LINKS;
+  const PAYMENT_LINKS = {
+    "4.99": "https://buy.stripe.com/aFa6oH5Bz3iRe8OdlR8og00",
+    "49.99": "https://buy.stripe.com/7sY3cv4xvcTrd4Ka9F8og01",
+    "9.99": "https://buy.stripe.com/9B6aEX5BzdXv7KqchN8og02",
+    "99": "https://buy.stripe.com/7sYcN54xvbPnfcSftZ8og03"
+  };
   const form = document.getElementById("school-listing-enquiry-form");
   const status = document.getElementById("school-listing-enquiry-status");
   const prefill = new URLSearchParams(window.location.search);
@@ -25,7 +26,7 @@
   const featuredButton = document.querySelector('[data-select="featured"]');
   const businessType = form.elements.namedItem("business_type").value;
   const paymentUrl = () => {
-    const link = paymentLinks[billing === "yearly" ? yearly : monthly];
+    const link = PAYMENT_LINKS[billing === "yearly" ? yearly : monthly];
     if (!link) return "";
     const url = new URL(link);
     // Shows on the payment in Stripe, so we know which kind of business paid.
