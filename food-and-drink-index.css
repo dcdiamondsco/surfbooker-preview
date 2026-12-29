@@ -3,7 +3,7 @@
 }
 
 .food-index-page .food-index-hero > img {
-  object-position: center 48%;
+  object-position: center 45%;
 }
 
 .food-index-page .food-index-hero h1 {
@@ -627,8 +627,4 @@
 @media (max-width: 700px) {
   :root:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.food-index-page main .food-review-card-grid { gap: 16px 10px !important; padding: 0 10px !important; }
   :root:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.food-index-page main .food-review-card-copy { padding: 10px !important; }
-}
-/* On phones, move in on the plate so the dark sauce pots are not behind the logo. */
-@media (max-width: 700px) {
-  .food-index-page .food-index-hero > img { transform: scale(1.43); transform-origin: 33% 88%; }
 }
