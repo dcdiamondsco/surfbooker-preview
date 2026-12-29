@@ -56,6 +56,8 @@ for p in sorted(root.rglob('*')):
         head = text.split('</head>',1)[0]
         assert not re.search(r'\b(?:our review|reviewed by Surfbooker|Surfbooker review|reviews?\b)', head, re.I), p
     assert text.count('id="main"') == 1 and text.count('href="#main"') == 1, p
+    # Stay cards link from the name and photo, with no "View stay" label (David, 29 Dec 2026).
+    assert not re.search(r'>\s*View stay\s*<', text, re.I), p
     # Place lines under titles name a real town or county, never just the country.
     assert not re.search(r'class="[^"]*\bsb-hero-address\b[^"]*"[^>]*>\s*United Kingdom\s*<', text, re.I), p
     # Owner sign-up panels sit on guest pages; keep Google from quoting them.
