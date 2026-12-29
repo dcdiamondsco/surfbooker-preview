@@ -12,6 +12,13 @@ from pathlib import Path
 
 photos = json.loads((Path(__file__).resolve().parents[1] / 'data/destination-photos.json').read_text())
 site = 'https://surfbooker.com'
+# Pages David wants with their own header photo instead of the beach's.
+page_headers = {
+    # 29 Dec 2026, David: the Ho! Surf shopfront is the large photo on the Westward Ho! hire page.
+    'surf-hire/westward-ho/index.html': {
+        'image': '/img/ho-surf-front', 'sizes': [[1600, 900]], 'position': 'left top',
+        'alt': 'Ho! Surf shopfront overlooking Westward Ho! Beach'},
+}
 # Folder names that differ from the beach's guide folder.
 aliases = {'fistral-beach': 'fistral', 'gwithian': 'gwithian-godrevy', 'sennen': 'sennen-cove',
            'crantock-beach': 'crantock', 'summerleaze-beach': 'summerleaze', 'porthmeor-beach': 'porthmeor',
@@ -104,4 +111,5 @@ def add_destination_photos(name, text):
                       lambda m: m[1] + file(photos[beach(m[2])[1]], 480) if beach(m[2])[1] else m[0], text)
     text = card.sub(swap_card, text)
     slug = beach(name)[1]
-    return swap_header(text, photos[slug]) if slug else text
+    photo = page_headers.get(name) or photos.get(slug)
+    return swap_header(text, photo) if photo else text
