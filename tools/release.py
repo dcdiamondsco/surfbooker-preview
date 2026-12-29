@@ -12,6 +12,7 @@ from school_photos import add_business_photos, add_school_photos
 from place_photos import add_place_photos
 from trip_help import add_trip_help
 from repeat_photos import swap_repeats
+from held_for_now import is_held, remove_held
 
 os.chdir(Path(__file__).resolve().parents[1])
 origin = 'https://surfbooker.com'
@@ -27,8 +28,9 @@ origin = 'https://surfbooker.com'
 # campsite are separate and stay live.
 # 20 December 2026, David: hold The Worm's Head (Rhossili) while its rooms are
 # unavailable. Worm's Head the headland stays live.
-hold = re.compile(r'fistral[\W_]*beach[\W_]*hotel|esplanade[\W_]*hotel|new[\W_]*dawn|boringdon[\W_]*hall|budock[\W_]*vean|carrick[\W_]*dhu[\W_]*holiday[\W_]*park|emmaus[\W_]*guest[\W_]*house|mount[\W_]*haven[\W_]*hotel|carn[\W_]*llidi[\W_]*lleithyr|lleithyr[\W_]*farm|priory[\W_]*view|soar[\W_]*mill[\W_]*cove[\W_]*hotel|worms[\W_]*head[\W_]*hotel|hotel[\W_]*california|fort[\W_]*inn[\W_]*rooms', re.I)
-photo = '/img/lic-cornwall-fistral-beach-1200.webp'
+# Fistral Beach Hotel and The Esplanade were released on 29 December 2026 (David:
+# "fistral pages are good to go").
+hold = re.compile(r'new[\W_]*dawn|boringdon[\W_]*hall|budock[\W_]*vean|carrick[\W_]*dhu[\W_]*holiday[\W_]*park|emmaus[\W_]*guest[\W_]*house|mount[\W_]*haven[\W_]*hotel|carn[\W_]*llidi[\W_]*lleithyr|lleithyr[\W_]*farm|priory[\W_]*view|soar[\W_]*mill[\W_]*cove[\W_]*hotel|worms[\W_]*head[\W_]*hotel|hotel[\W_]*california|fort[\W_]*inn[\W_]*rooms', re.I)
 def check(name, value):
     match = hold.search(unquote(unescape(value)))
     if match or 'preview.surfbooker.com' in value.lower():
@@ -128,6 +130,8 @@ featured_websites = {}
 official_sites = {
     'accommodation/stays/rwts-rooms-and-resto/index.html': 'https://www.rwts.uk/',
     'accommodation/stays/newberry-beach-lodge/index.html': 'https://www.newberrybeachlodge.co.uk/',
+    'accommodation/stays/fistral-beach-hotel-and-spa/index.html': 'https://fistralbeachhotel.co.uk/',
+    'accommodation/stays/the-esplanade-hotel/index.html': 'https://esplanadehotelnewquay.co.uk/',
 }
 
 def keep_or_strip_link(name, credit_links, match):
@@ -152,7 +156,6 @@ def render(name, s, route):
         s = s.replace(old, new)
     s = re.sub(r'(<link\b[^>]*\bhref=")/site-navigation\.css(?:\?v=[^"]*)?"', rf'\g<1>{nav_css}"', s)
     s = re.sub(r'<a\b[^>]*href="[^"]*"[^>]*>.*?</a>',lambda m: '' if hold.search(m[0].split('>')[0]) else m[0],s,flags=re.S|re.I)
-    s = re.sub(r'<img [^>]*src="/accommodation/stays/(?:fistral-beach-hotel-and-spa|the-esplanade-hotel)/[^>]+>',f'<img src="{photo}" alt="Fistral Beach, Cornwall" fetchpriority="high">',s)
     s = s.replace('fistral-beach-surfers-sunset-', 'lic-cornwall-fistral-beach-')
     s = re.sub(r'<p class="dg-(?:hero-credit|credits)">[^\n]*?The Esplanade Hotel.*?</p>','<p class="dg-credits"><a href="/image-credits/">Image credits</a></p>',s)
     s = re.sub(r'<meta\s+name="robots"[^>]+>', '', s,flags=re.I)
@@ -187,7 +190,7 @@ def build(out):
     for name in sorted(subprocess.check_output(['git','ls-files','-z']).decode().split('\0')):
         src=Path(name)
         if src.suffix.lower() not in '.html .css .js .webp .jpg .jpeg .avif .png .ico'.split(): continue
-        if hold.search(unquote(name)) or 'fistral-beach-surfers-sunset-' in name: continue
+        if hold.search(unquote(name)) or 'fistral-beach-surfers-sunset-' in name or is_held(name): continue
         dest=out/name
         dest.parent.mkdir(exist_ok=True,parents=True)
         if src.is_symlink(): raise ValueError(name)
@@ -198,7 +201,7 @@ def build(out):
             else: shutil.copyfile(src,dest)
             continue
         route='/'+name.removesuffix('index.html')
-        s=src.read_text()
+        s=remove_held(name,src.read_text())
         if re.search('http-equiv="refresh"',s,re.I):
             moves[route]=re.search(r'url=([^"]+)',s,re.I)[1]
             continue

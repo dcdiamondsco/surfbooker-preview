@@ -11,11 +11,12 @@ from school_photos import add_business_photos, add_school_photos
 from place_photos import add_place_photos
 from trip_help import BUTTON, NOT_ON
 from repeat_photos import differs_only_by_spares, repeats
+from held_for_now import HELD
 from release_indexing import NOINDEX_META, NOINDEX_PAGES
 root = Path('dist')
 site = 'https://surfbooker.com'
 # Letter-only forms of the names held in release.py.
-blocked = re.compile('newdawn|esplanadehotel|fistralbeachhotel|previewsurfbooker|boringdonhall|budockvean|carrickdhuholidaypark|emmausguesthouse|mounthavenhotel|carnllidilleithyr|lleithyrfarm|prioryview|soarmillcovehotel|wormsheadhotel|hotelcalifornia|fortinnrooms')
+blocked = re.compile('newdawn|sandycovehotel|westbeachone|previewsurfbooker|boringdonhall|budockvean|carrickdhuholidaypark|emmausguesthouse|mounthavenhotel|carnllidilleithyr|lleithyrfarm|prioryview|soarmillcovehotel|wormsheadhotel|hotelcalifornia|fortinnrooms')
 def verify(text, path):
     normalized = re.sub('[^a-z]', '', unquote(unescape(text)).lower())
     if blocked.search(normalized):
@@ -36,6 +37,7 @@ for p in sorted(root.rglob('*')):
     if p.suffix not in ('.js','.css','.xml','.html','.txt',''): continue
     text = p.read_text()
     verify(text,p)
+    assert not any(page in text for page in HELD), (p, 'held page mentioned')
     if p.suffix != '.html': continue
     if name == '404.html':
         assert 'noindex' in text
@@ -91,7 +93,7 @@ for p in sorted(root.rglob('*')):
     assert not re.search(r'>\s*Overview\s*<', text), (p, 'Overview label')
     # Every card linking to a beach guide, surf lessons or surf hire shows a photo (David, 29 Dec 2026).
     for card in re.findall(r'<a class="(?:plan-card|nearby-card)[^"]*" href="(?:/guides/[^"#]+/|/surf-(?:lessons|hire)/[^"#]*)".*?</a>', text, re.S):
-        assert '<img' in card, (p, card[:120])
+        assert '<img' in card or '--card-image:url(' in card, (p, card[:120])
     # Each beach has one photo, used everywhere the beach is pictured (David, 29 Dec 2026).
     assert differs_only_by_spares(text, add_destination_photos(name, text)), (p, 'beach photo differs from data/destination-photos.json')
     # Every surf school card sits on its beach photo (David, 29 Dec 2026).
