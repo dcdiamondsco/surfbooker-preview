@@ -109,7 +109,8 @@ def run(root, output, production):
             if not p.canonical: flags.append("missing_canonical")
             elif p.canonical!=url: flags.append("canonical_differs_from_path_review")
             if not p.lang: flags.append("missing_lang")
-            if not inbound[rel] and rel!="index.html": flags.append("no_static_inbound_links_review")
+            # Businesses only reach the thank-you page from Stripe, after paying.
+            if not inbound[rel] and rel not in ("index.html","list-your-business/thank-you/index.html"): flags.append("no_static_inbound_links_review")
             if production:
                 if rel in NOINDEX_PAGES:
                     if "noindex" not in robots: flags.append("expected_noindex_missing")

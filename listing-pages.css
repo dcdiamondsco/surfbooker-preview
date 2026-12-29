@@ -31,3 +31,4 @@ body .business-listing-hero .photo-hero-copy h1{color:#fff;text-shadow:0 2px 8px
 :root:not(#sb).listing-page #listing-form-card{background:#fff!important;border-color:var(--sb-border)!important}
 :root:not(#sb).listing-page .sb-site-footer{background:#fff!important;border:0!important;border-top:1px solid #d9dfdc!important;box-shadow:none!important}
 :root:not(#sb).listing-page .sb-site-footer *{color:#0f2a33!important}
+.plan-payment-note{margin:12px 0 0;font-size:.88rem;line-height:1.45;color:#bdc9cc}
