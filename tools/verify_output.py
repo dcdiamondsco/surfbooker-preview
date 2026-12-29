@@ -10,6 +10,7 @@ from destination_photos import add_destination_photos
 from school_photos import add_business_photos, add_school_photos
 from place_photos import add_place_photos
 from trip_help import BUTTON, NOT_ON
+from repeat_photos import differs_only_by_spares, repeats
 from release_indexing import NOINDEX_META, NOINDEX_PAGES
 root = Path('dist')
 site = 'https://surfbooker.com'
@@ -88,13 +89,15 @@ for p in sorted(root.rglob('*')):
     for card in re.findall(r'<a class="(?:plan-card|nearby-card)[^"]*" href="(?:/guides/[^"#]+/|/surf-(?:lessons|hire)/[^"#]*)".*?</a>', text, re.S):
         assert '<img' in card, (p, card[:120])
     # Each beach has one photo, used everywhere the beach is pictured (David, 29 Dec 2026).
-    assert add_destination_photos(name, text) == text, (p, 'beach photo differs from data/destination-photos.json')
+    assert differs_only_by_spares(text, add_destination_photos(name, text)), (p, 'beach photo differs from data/destination-photos.json')
     # Every surf school card sits on its beach photo (David, 29 Dec 2026).
-    assert add_school_photos(text) == text, (p, 'school card differs from data/school-photos.json')
+    assert differs_only_by_spares(text, add_school_photos(text)), (p, 'school card differs from data/school-photos.json')
     # Surf schools, hire and shops with no page are photo tiles too, not plain text rows (David, 29 Dec 2026).
-    assert add_business_photos(name, text) == text, (p, 'surf business without its photo tile')
+    assert differs_only_by_spares(text, add_business_photos(name, text)), (p, 'surf business without its photo tile')
     # Every place linked near the bottom of a page shows its photo (David, 29 Dec 2026).
-    assert add_place_photos(text) == text, (p, 'place link without a photo')
+    assert differs_only_by_spares(text, add_place_photos(text)), (p, 'place link without a photo')
+    # No page shows the same photo twice (David, 29 Dec 2026).
+    assert not repeats(text), (p, 'same photo twice', repeats(text))
     # Region links read "Devon beach guides" (David, 29 Dec 2026).
     assert not re.search(r'>\s*beach guides in [A-Z]', text) and not re.search(r'>\s*Beach guides in ', text), (p, 'beach guides wording')
     # Every visitor page has one "Need help?" button above the footer (David, 29 Dec 2026).
