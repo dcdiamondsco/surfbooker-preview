@@ -1359,3 +1359,8 @@ a.property-card:hover {
 .area-place p{margin:14px 0 0}
 .area-place-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2!important;object-fit:cover}
 @media (max-width:700px){.area-place-grid{grid-template-columns:minmax(0,1fr);gap:44px}.area-place-photo{display:block;margin:0 calc(50% - 50vw)}}
+
+/* Dog photo in "Staying with a dog?" sections */
+.dog-section-photo{display:block;max-width:580px;margin:0 0 14px}
+.dog-section-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+@media (max-width:700px){.dog-section-photo{max-width:none;margin:0 calc(50% - 50vw) 14px}}
