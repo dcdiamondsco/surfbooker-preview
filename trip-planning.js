@@ -47,7 +47,7 @@
         var link = card.querySelector('a[href]');
         if (!link) return;
         var photo = photos.get(new URL(link.getAttribute('href'), location.origin).pathname.toLowerCase());
-        if (photo && /^\/img\/[a-z0-9%._-]+$/i.test(photo)) card.style.backgroundImage = 'url("' + photo + '")';
+        if (photo && /^\/img\/[a-z0-9%._\/-]+$/i.test(photo)) card.style.backgroundImage = 'url("' + photo + '")';
         else if (!card.style.backgroundImage && card.className === 'finder-card' && !photoDestinations) {
           card.style.backgroundImage = 'url("' + tileImages[index % tileImages.length] + '")';
         }
