@@ -677,3 +677,7 @@ body.food-venue-page {
   }
 
 }
+
+/* David, 29 Dec 2026: the Instow Arms header shows the lower part of the photo
+   (terrace, umbrellas and lights), not the sky and roof. */
+.instow-arms-page .food-hero > img { object-position: center 88%; }
