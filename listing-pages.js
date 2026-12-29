@@ -5,7 +5,9 @@
     "4.99": "https://buy.stripe.com/aFa6oH5Bz3iRe8OdlR8og00",
     "49.99": "https://buy.stripe.com/7sY3cv4xvcTrd4Ka9F8og01",
     "9.99": "https://buy.stripe.com/9B6aEX5BzdXv7KqchN8og02",
-    "99": "https://buy.stripe.com/7sYcN54xvbPnfcSftZ8og03"
+    "99": "https://buy.stripe.com/7sYcN54xvbPnfcSftZ8og03",
+    "19.99": "https://buy.stripe.com/bJeeVdfc9dXve8O95B8og04",
+    "199": "https://buy.stripe.com/eVq4gz9RP4mV5Ci3Lh8og05"
   };
   const form = document.getElementById("school-listing-enquiry-form");
   const status = document.getElementById("school-listing-enquiry-status");
