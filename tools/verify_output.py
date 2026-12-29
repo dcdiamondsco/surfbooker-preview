@@ -95,6 +95,8 @@ for p in sorted(root.rglob('*')):
     assert add_business_photos(name, text) == text, (p, 'surf business without its photo tile')
     # Every place linked near the bottom of a page shows its photo (David, 29 Dec 2026).
     assert add_place_photos(text) == text, (p, 'place link without a photo')
+    # Region links read "Devon beach guides" (David, 29 Dec 2026).
+    assert not re.search(r'>\s*beach guides in [A-Z]', text) and not re.search(r'>\s*Beach guides in ', text), (p, 'beach guides wording')
     # Every visitor page has one "Need help?" button above the footer (David, 29 Dec 2026).
     assert text.count(BUTTON) == (0 if name.startswith(NOT_ON) else 1), (p, 'surf trip help button')
     # Stay pages describe the place in paragraphs, with no fact list (David, 28 Dec 2026).
