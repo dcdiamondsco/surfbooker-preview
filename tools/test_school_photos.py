@@ -34,7 +34,8 @@ class SchoolPhotos(unittest.TestCase):
         out = add_business_photos(page, plain.format('Saunton Surf Hire', 'Board &amp; wetsuit hire'))
         self.assertIn(file(photos['saunton'], 800), out)
         self.assertIn('class="dg-rows business-tiles"', out)
-        self.assertIn('<h3>Saunton Surf Hire</h3></div></div><p>Details</p>', out)
+        self.assertIn('<h3>Saunton Surf Hire</h3></div></div></div>', out)
+        self.assertNotIn('Details', out)
         self.assertEqual(add_business_photos(page, out), out)
         # One photo per business, whichever beach page it is on.
         self.assertIn(file(photos['croyde'], 800), add_business_photos(page, plain.format('Saltrock', 'Surf clothing shop')))
