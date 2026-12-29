@@ -921,19 +921,27 @@
   "credit": "Photo: Colin Smith, CC BY-SA 2.0, via Wikimedia Commons"
  },
  "lynmouth": {
-  "image": "/img/lic-uk-destinations-lynmouth",
+  "image": "/img/destinations/lynmouth",
   "sizes": [
    [
     480,
-    360
+    225
    ],
    [
-    640,
-    480
+    800,
+    375
+   ],
+   [
+    1200,
+    562
+   ],
+   [
+    1920,
+    900
    ]
   ],
-  "alt": "Lynmouth beach and river mouth seen from above",
-  "credit": "Photo: Diane Sambrook, CC BY-SA 2.0, via Wikimedia Commons"
+  "alt": "Lynmouth seafront below green hills under a blue sky",
+  "credit": "Photo: Paula Dagnall, Unsplash"
  },
  "machrihanish": {
   "image": "/img/lic-uk-destinations-machrihanish",

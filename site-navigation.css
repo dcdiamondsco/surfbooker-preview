@@ -933,3 +933,25 @@ html body .dg-hero-media img[src*="/images/brand/"] { display: none !important; 
 @media (max-width: 700px) {
   :root:not(#sb, .listing-page) body main .coverage-grid:has(> .has-guide-photo) { grid-template-columns: minmax(0, 1fr) !important; }
 }
+
+/* 29 Dec 2026, David: every title sits right above its own photo, with a clear gap before the next place.
+   Titles line up against the photo, so a short one in a row is not left floating. */
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main :is(.property-card-grid, .location-card-grid, .food-card-grid, .food-review-grid, .food-review-card-grid, .food-order-grid, .plan-card-grid, .nearby-grid, .coverage-grid, .base-link-grid, .tile-grid, .sfc-grid, .sfc-waxes, .dog-stays, .area-place-grid, .trip-stay-grid, .trip-food-grid, .burrows-strip, .listing-grid:has(> .listing-card:not(.has-school-photo) > img)):has(> * img) { gap: 60px 32px !important; align-items: stretch !important; }
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main :is(.property-card, .location-card, .food-card, .food-review-card, .sfc-product, .sfc-wax-card, .action-tile.has-image):has(img) > :is(.property-card-copy, .location-card-copy, .food-card-copy, .food-review-card-copy, .activity-tile-copy, .sfc-product > div, .sfc-wax-card > div) { justify-content: flex-end !important; padding-bottom: 8px !important; }
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main :is(.property-card, .location-card, .food-card, .food-review-card, .sfc-product, .sfc-wax-card, .action-tile.has-image):has(img) > :is(.property-card-copy, .location-card-copy, .food-card-copy, .food-review-card-copy, .activity-tile-copy, .sfc-product > div, .sfc-wax-card > div) > * { margin-bottom: 0 !important; }
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main :is(.property-card, .location-card, .food-card, .food-review-card, .sfc-product, .sfc-wax-card, .action-tile.has-image):has(img) > :is(.property-card-copy, .location-card-copy, .food-card-copy, .food-review-card-copy, .activity-tile-copy, .sfc-product > div, .sfc-wax-card > div) > * + * { margin-top: 4px !important; }
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main .property-card-copy > .property-card-tags { display: none !important; }
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main :is(a.has-guide-photo, .dog-stay):not(.has-school-photo) { display: flex !important; flex-direction: column !important; justify-content: flex-end !important; }
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main :is(a.has-guide-photo, .dog-stay):not(.has-school-photo) > img { margin-top: 8px !important; }
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main :is(a.has-guide-photo, .dog-stay):not(.has-school-photo) > :not(img) { flex: 0 0 auto !important; margin-top: 0 !important; margin-bottom: 0 !important; padding-bottom: 0 !important; }
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main :is(a.has-guide-photo, .dog-stay):not(.has-school-photo) > :not(img) + :not(img) { margin-top: 4px !important; }
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main .dog-stay > img { padding-top: 0 !important; }
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main .listing-card:has(> img):not(.has-school-photo, .has-guide-photo) { height: 100% !important; }
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main .listing-card:has(> img):not(.has-school-photo, .has-guide-photo) > :is(.school-listing-content, .listing-card-body, .lc-body, .provider-body) { order: -1 !important; display: flex !important; flex-direction: column !important; align-items: flex-start; flex: 1 0 auto !important; justify-content: flex-end !important; padding: 0 0 8px !important; }
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main .listing-card:has(> img):not(.has-school-photo, .has-guide-photo) > :is(.school-listing-content, .listing-card-body, .lc-body, .provider-body) > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main .listing-card:has(> img):not(.has-school-photo, .has-guide-photo) > :is(.school-listing-content, .listing-card-body, .lc-body, .provider-body) > * + * { margin-top: 4px !important; }
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main .listing-card:has(> img):not(.has-school-photo, .has-guide-photo) > img { margin-top: 0 !important; flex: 0 0 auto !important; }
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main .listing-card:has(> img):not(.has-school-photo, .has-guide-photo) > img { height: auto !important; aspect-ratio: 3 / 2 !important; object-fit: cover; }
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main .listing-card:has(> img):not(.has-school-photo, .has-guide-photo) .listing-actions:not(:has(*)) { display: none !important; }
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main .listing-grid + h3 { margin-top: 40px !important; }
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main .listing-card.has-guide-photo:not(.has-school-photo) > .lc-body { padding-left: 0 !important; padding-right: 0 !important; }
