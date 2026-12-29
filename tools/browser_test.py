@@ -11,7 +11,7 @@ for p in sorted(root.rglob('*.html')):
     hero=next((a.get('class') for a in d.find('.//h1').iterancestors() if 'hero' in a.get('class','') and 'inner' not in a.get('class','') and 'content' not in a.get('class','')),None)
     key=(p.parts[1],hero,tuple(d.xpath('//form/@name')),d.find('.//body').get('class'),tuple(d.xpath('//link[@rel="stylesheet"]/@href')))
     pages.setdefault(key,'/'+str(p.relative_to(root)).removesuffix('index.html'))
-paths=sorted(set(pages.values())|{'/accommodation/stays/modern-apartment-westward-ho/','/accommodation/kingsbridge-south-hams/','/guides/fistral/','/guides/saunton/','/accommodation/dog-friendly/','/accommodation/spa-hotels/','/accommodation/fistral-beach/','/surf-lessons/fistral/','/guides/towan-newquay/','/guides/broad-haven/','/accommodation/newquay/','/surf-hire/westward-ho/','/list-your-business/'}|{f'/list-your-business/{t}/' for t in ('surf-school','surf-shop','accommodation','food-and-drink','attraction-or-activity','other-business')})
+paths=sorted(set(pages.values())|{'/accommodation/stays/modern-apartment-westward-ho/','/accommodation/kingsbridge-south-hams/','/guides/fistral/','/guides/saunton/','/accommodation/dog-friendly/','/accommodation/spa-hotels/','/accommodation/fistral-beach/','/surf-lessons/fistral/','/guides/towan-newquay/','/guides/broad-haven/','/accommodation/newquay/','/surf-hire/westward-ho/','/list-your-business/'}|{f'/list-your-business/{t}/' for t in ('surf-school','surf-shop','accommodation','food-and-drink','attraction-or-activity','other-business','free-first-year')})
 blocked_stays = frozenset({
     '/accommodation/stays/emmaus-guest-house/',
     '/accommodation/stays/carrick-dhu-holiday-park/',
