@@ -1,0 +1,35 @@
+name: Publish photo improvements to normal preview
+on:
+  push:
+    branches: [photo-quality-current-preview]
+    paths: [.github/workflows/publish-photo-quality-preview.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Apply to latest preview main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git show origin/photo-quality-current-preview:tools/prepare_photo_quality_latest.py > "$RUNNER_TEMP/prepare.py"
+          for attempt in 1 2 3 4; do
+            git fetch origin main
+            git checkout -B preview-publish origin/main
+            git checkout origin/photo-quality-current-preview -- img/clean
+            cp "$RUNNER_TEMP/prepare.py" tools/prepare_photo_quality_latest.py
+            python tools/prepare_photo_quality_latest.py
+            git add img/clean '*.html'
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Improve responsive photo quality across preview"
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
