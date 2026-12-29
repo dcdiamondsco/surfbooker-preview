@@ -66,8 +66,8 @@ for p in sorted(root.rglob('*')):
         assert re.search(r'</h1>\s*<p class="sb-hero-address">[^<]+ [A-Z]{1,2}\d[A-Z\d]?&nbsp;\d[A-Z]{2}</p>', text), p
         assert not re.search(r'>\s*At a glance\s*<|class="food-facts"', text, re.I), p
         assert not re.search(r'>\s*Our (?:review|verdict)\s*<', text, re.I), p
-    # Every card linking to a beach guide shows a photo (David, 29 Dec 2026).
-    for card in re.findall(r'<a class="(?:plan-card|nearby-card)[^"]*" href="/guides/[^"#]+/".*?</a>', text, re.S):
+    # Every card linking to a beach guide, surf lessons or surf hire shows a photo (David, 29 Dec 2026).
+    for card in re.findall(r'<a class="(?:plan-card|nearby-card)[^"]*" href="(?:/guides/[^"#]+/|/surf-(?:lessons|hire)/[^"#]*)".*?</a>', text, re.S):
         assert '<img' in card, (p, card[:120])
     # Stay pages describe the place in paragraphs, with no fact list (David, 28 Dec 2026).
     if name.startswith('accommodation/stays/'):

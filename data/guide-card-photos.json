@@ -1664,5 +1664,49 @@
    ],
    "alt": "Woolacombe beach from the air"
   }
+ ],
+ "/surf-lessons/": [
+  {
+   "source": "/images/Surf lessons.jpg",
+   "image": "/img/guide-cards/surf-lessons",
+   "widths": [
+    480,
+    612
+   ],
+   "alt": "A surf lesson group in red vests sitting on their boards on wet sand"
+  }
+ ],
+ "/surf-hire/": [
+  {
+   "source": "/images/Surf Hire.jpg",
+   "image": "/img/guide-cards/surf-hire",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "A row of surfboards against a blue sky"
+  }
+ ],
+ "/surf-hire/north-devon/": [
+  {
+   "source": "/images/north-devon-surf-school.webp",
+   "image": "/img/guide-cards/north-devon-surf-hire",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Surf hire sign outside North Devon Surf School in Westward Ho!"
+  }
+ ],
+ "/surf-hire/westward-ho/": [
+  {
+   "source": "/images/north-devon-surf-school.webp",
+   "image": "/img/guide-cards/north-devon-surf-hire",
+   "widths": [
+    480,
+    800
+   ],
+   "alt": "Surf hire sign outside North Devon Surf School in Westward Ho!"
+  }
  ]
 }

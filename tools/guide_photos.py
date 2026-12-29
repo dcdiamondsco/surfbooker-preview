@@ -1,7 +1,9 @@
-"""Add a photo to every card that links to a beach guide (David, 29 Dec 2026).
+"""Add a photo to every card that links to a beach guide, surf lessons or surf hire (David, 29 Dec 2026).
 
 Photos and their alt text live in data/guide-card-photos.json. Where a guide has
 two photos, the second is used on pages that already show the first one.
+Lessons and hire links use the /surf-lessons/ or /surf-hire/ photo unless their
+own page is listed.
 """
 import json, re
 from html import escape, unescape
@@ -9,7 +11,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 photos = json.loads(Path('data/guide-card-photos.json').read_text())
-guide_card = re.compile(r'(<a class="(?:plan-card|nearby-card))(" href="(/guides/[^"#]+/)"[^>]*>)((?:(?!</a>).)*)(</a>)', re.S)
+guide_card = re.compile(r'(<a class="(?:plan-card|nearby-card))(" href="(/guides/[^"#]+/|/surf-(?:lessons|hire)/(?:[^"#]+/)?)"[^>]*>)((?:(?!</a>).)*)(</a>)', re.S)
 img_src = re.compile(r'<img\b[^>]*?\bsrc="([^"]+)"', re.I)
 
 def photo_key(path):
@@ -22,7 +24,7 @@ def add_guide_photos(name, text):
     def add(match):
         if '<img' in match[4]:
             return match[0]
-        options = photos.get(match[3])
+        options = photos.get(match[3]) or photos.get(re.sub(r'^(/surf-(?:lessons|hire)/).*', r'\1', match[3]))
         if not options:
             raise ValueError((name, 'no card photo for', match[3]))
         photo = next((p for p in options if photo_key(p['source']) not in shown), options[0])

@@ -880,10 +880,10 @@ html body .dg-hero-media img[src*="/images/brand/"] { display: none !important; 
   :root:not(#sb, .listing-page) body main .action-tile:not(.has-image)::before { width: 100vw !important; margin-left: calc(50% - 50vw) !important; }
 }
 
-/* 29 Dec 2026, David: links to beach guides show a photo, under the name and description. */
+/* 29 Dec 2026, David: links to beach guides show a photo, under the name. */
 :root:not(#sb, .listing-page) body main a.has-guide-photo { display: flex !important; flex-direction: column !important; }
 :root:not(#sb, .listing-page) body main a.has-guide-photo > img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin-top: auto; }
-:root:not(#sb, .listing-page) body main a.has-guide-photo > p { margin: 0 0 14px !important; }
+:root:not(#sb, .listing-page) body main a.has-guide-photo > :is(h3, p):has(+ img) { margin: 0 0 14px !important; }
 @media (max-width: 700px) {
   :root:not(#sb, .listing-page) body main :is(.plan-card-grid, .nearby-grid):has(> .has-guide-photo) { grid-template-columns: minmax(0, 1fr) !important; }
 }
