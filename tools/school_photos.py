@@ -1,7 +1,8 @@
 """Put a beach photo behind every surf school card (David, 29 Dec 2026).
 
-data/school-photos.json names one photo per school, used on every page: the photo
-of a beach where it teaches (from data/destination-photos.json), or the school's own.
+data/school-photos.json names one photo per school, used on every page: the school's own, or
+a spare photo of a beach where it teaches ("spare": "beach/number", data/spare-photos.json).
+Never the beach's main photo: that is the page header, and photos must not repeat.
 A school's hire cards use the same photo. The look is in site-navigation.css.
 
 Each tile shows only the business name, at the bottom of the photo (David, 29 Dec 2026).
@@ -13,6 +14,7 @@ import json, re
 from html import escape, unescape
 from pathlib import Path
 from destination_photos import aliases, file, photos as beaches, srcset
+from repeat_photos import spares
 
 schools = json.loads((Path(__file__).resolve().parents[1] / 'data/school-photos.json').read_text())
 del schools['_note']
@@ -30,8 +32,12 @@ surf_type = re.compile(r'^(?!caf|coffee).*(?:surf|hire|watersport|paddleboard|be
 page_beach = re.compile(r'(?:guides|surf-lessons|surf-hire|surf-shops/[a-z-]+)/([a-z-]+)/index\.html$')
 
 def photo_tag(slug):
-    entry = schools.get(slug) or {'beach': slug}
-    photo = beaches[entry['beach']] if 'beach' in entry else entry
+    entry = schools.get(slug) or ({'spare': slug} if '/' in slug else {'beach': slug})
+    if 'spare' in entry:
+        place, number = entry['spare'].split('/')
+        photo = next(s for s in spares[place] if s['image'].endswith(f'/{place}-{number}'))
+    else:
+        photo = beaches[entry['beach']] if 'beach' in entry else entry
     width, height = photo['sizes'][-1]
     if 'file' in photo:
         source = f'src="{photo["file"]}"'
@@ -78,7 +84,7 @@ def add_business_photos(route, text):
         name = match['name'] or match['name2']
         if match['type'] and not surf_type.search(unescape(match['type'])): return match[0]
         photo = businesses.get(unescape(name), place)
-        if photo not in schools and photo not in beaches: raise ValueError(('no photo for business', route, name))
+        if not photo or (photo not in schools and photo not in beaches and '/' not in photo): raise ValueError(('no photo for business', route, name))
         return (f'<div class="dg-row business-row"><div class="business-tile has-school-photo">{photo_tag(photo)}'
                 f'<div class="school-card-copy"><h3>{name}</h3></div></div></div>')
     text = row.sub(tile, text)
