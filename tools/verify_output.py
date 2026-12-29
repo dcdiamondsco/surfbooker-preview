@@ -150,6 +150,9 @@ for p in sorted(root.rglob('*')):
             unlabelled = unlabelled_form_controls(body)
             assert not unlabelled, (p, unlabelled[:6])
         forms += 1
+# One teal for every clickable button, set once at the end of site-navigation.css (David, 29 Dec 2026).
+nav_css = (root/'site-navigation.css').read_text()
+assert re.search(r'body :is\(\.btn, \.button, [^{]*\.plan-help-link[^{]*\{\s*background: #40c1c8 !important', nav_css), 'one button colour'
 references = {p: page_references(text) for p,text in html_pages}
 for p, page in references.items():
     for asset in page.assets:

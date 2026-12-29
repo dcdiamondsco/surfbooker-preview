@@ -961,12 +961,13 @@ html body .dg-hero-media img[src*="/images/brand/"] { display: none !important; 
 
 /* 29 Dec 2026, David: every clickable button on the site is the same blue with dark text. In a pair or row
    of choices, the ones you can click are blue and the one already chosen is dark. */
-:root:not(#sb):not(#sb):not(#sb) body :is(.btn, .button, .rwts-avail-btn, .rwts-menu-trigger, .sb-trip-help a, .region-button, .party-counter-button, .billing-toggle button, button[type="submit"], input[type="submit"]) {
-  background: #40c1c8 !important; border-color: #40c1c8 !important; color: #0f2a33 !important; text-shadow: none !important;
+:root:not(#sb):not(#sb):not(#sb) body :is(.btn, .button, .rwts-avail-btn, .rwts-menu-trigger, .sb-trip-help a, .plan-help-link, .region-button, .party-counter-button, .billing-toggle button, button[type="submit"], input[type="submit"]) {
+  background: #40c1c8 !important; border-color: #40c1c8 !important; color: #0f2a33 !important; text-shadow: none !important; font-weight: 700 !important;
 }
-:root:not(#sb):not(#sb):not(#sb) body :is(.btn, .button, .rwts-avail-btn, .rwts-menu-trigger, .sb-trip-help a, .region-button, .party-counter-button, .billing-toggle button, button[type="submit"]) * { color: inherit !important; }
+:root:not(#sb):not(#sb):not(#sb) body main .accommodation-cta .button { margin-left: 0 !important; }
+:root:not(#sb):not(#sb):not(#sb) body :is(.btn, .button, .rwts-avail-btn, .rwts-menu-trigger, .sb-trip-help a, .plan-help-link, .region-button, .party-counter-button, .billing-toggle button, button[type="submit"]) * { color: inherit !important; }
 @media (hover: hover) {
-  :root:not(#sb):not(#sb):not(#sb) body :is(.btn, .button, .rwts-avail-btn, .rwts-menu-trigger, .sb-trip-help a, .region-button, .party-counter-button, .billing-toggle button, .plan-action, button[type="submit"], input[type="submit"]):hover { background: #5fd0d6 !important; border-color: #5fd0d6 !important; }
+  :root:not(#sb):not(#sb):not(#sb) body :is(.btn, .button, .rwts-avail-btn, .rwts-menu-trigger, .sb-trip-help a, .plan-help-link, .region-button, .party-counter-button, .billing-toggle button, .plan-action, button[type="submit"], input[type="submit"]):hover { background: #5fd0d6 !important; border-color: #5fd0d6 !important; }
 }
 :root:not(#sb):not(#sb):not(#sb) body :is(.region-button.active, .billing-toggle button[aria-pressed="true"], .rwts-menu-trigger[aria-expanded="true"]) {
   background: #0f2a33 !important; border-color: #0f2a33 !important; color: #fff !important; cursor: default;
