@@ -1303,7 +1303,7 @@
         <span class="popup-label">${escapeMapText(region)}</span>
         <h3>${escapeMapText(spot.title)}</h3>
         <p>${escapeMapText(spot.description || "See the guide for beach access and local surf information.")}</p>
-        <a class="popup-link" href="${escapeMapText(spot.url)}">Read the surf guide</a>
+        <a class="popup-link" href="${escapeMapText(spot.url)}">Read the beach guide</a>
       `;
       const links = mapJourneys[spot.url.replace(/^\/guides\/|\/$/g, "")] || {};
       const group = document.createElement("div");
