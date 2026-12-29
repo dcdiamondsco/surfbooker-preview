@@ -514,22 +514,7 @@ body :is(.section-head, .section-heading) > p {
     --sb-body-size: 1rem;
   }
 }
-/* Shared keyboard navigation; visible on focus without shifting the page. */
-.sb-skip-link {
-  position: fixed;
-  top: 12px;
-  left: 12px;
-  z-index: 10000;
-  padding: 12px 16px;
-  background: #fff;
-  color: #0f2a33;
-  border: 2px solid #0f2a33;
-  border-radius: 4px;
-  font-weight: 700;
-  text-decoration: underline;
-  transform: translateY(calc(-100% - 20px));
-}
-.sb-skip-link:focus { transform: none; outline: 3px solid #0f2a33; outline-offset: 3px; }
+/* Shared keyboard navigation. */
 .sb-primary-nav a:focus-visible, .home-header .sb-primary-nav a:focus-visible,
 .sb-site-footer a:focus-visible {
   outline: 2px solid currentColor;
@@ -764,7 +749,7 @@ html body .dg-hero-media img[src*="/images/brand/"] { display: none !important; 
     .food-region-card, .teatro-stop-card, .rwts-surf-photo, .feature-image, .photo-banner,
     .leaflet-container, .map-wrap, .google-stars, .sfc-scale) *,
   /* controls and media */
-  :is(button, .btn, .button, .rwts-avail-btn, .sb-skip-link, input, select, textarea, option, svg, img, video, iframe),
+  :is(button, .btn, .button, .rwts-avail-btn, input, select, textarea, option, svg, img, video, iframe),
   :is(button, .btn, .button, svg) *) {
   background-color: transparent !important; background-image: none !important;
   border-color: transparent !important; box-shadow: none !important;
@@ -955,3 +940,14 @@ html body .dg-hero-media img[src*="/images/brand/"] { display: none !important; 
 :root:not(#sb, .listing-page):not(#sb):not(#sb) body main .listing-card:has(> img):not(.has-school-photo, .has-guide-photo) .listing-actions:not(:has(*)) { display: none !important; }
 :root:not(#sb, .listing-page):not(#sb):not(#sb) body main .listing-grid + h3 { margin-top: 40px !important; }
 :root:not(#sb, .listing-page):not(#sb):not(#sb) body main .listing-card.has-guide-photo:not(.has-school-photo) > .lc-body { padding-left: 0 !important; padding-right: 0 !important; }
+
+/* 29 Dec 2026, David: surf hire, school and shop tiles show only the name at the bottom of the photo.
+   Businesses with no page of their own get the same tile, with their details as plain text under it. */
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main .business-tiles { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)) !important; gap: 32px !important; align-items: start !important; }
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main .business-row { display: block !important; }
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main .business-row > p { margin: 12px 0 0 !important; }
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main :is(.listing-grid, .listings-grid, .provider-grid):has(> .has-school-photo) { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)) !important; gap: 32px !important; margin-top: 20px !important; }
+@media (max-width: 700px) {
+  :root:not(#sb, .listing-page):not(#sb):not(#sb) body main :is(.listing-grid, .listings-grid, .provider-grid):has(> .has-school-photo) { grid-template-columns: minmax(0, 1fr) !important; row-gap: 14px !important; }
+  :root:not(#sb, .listing-page):not(#sb):not(#sb) body main .business-tiles { grid-template-columns: minmax(0, 1fr) !important; }
+}

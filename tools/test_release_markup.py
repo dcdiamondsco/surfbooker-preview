@@ -7,10 +7,6 @@ with patch("os.chdir"):
     import release
     from release import normalise_editorial_markup
 
-SHARED = '<a class="sb-skip-link" href="#main">Skip to content</a>'
-LEGACY = '<a class="skip-link" href="#main">Skip to content</a>'
-MAIN = '<main id="main" tabindex="-1"></main>'
-
 
 class EditorialMarkupTests(unittest.TestCase):
     def test_enquiry_labels_do_not_change_delivery_fields(self):
@@ -32,20 +28,6 @@ class EditorialMarkupTests(unittest.TestCase):
             '<label>Your enquiry</label><button type="submit">Send enquiry</button></form>'
         )
         self.assertEqual(normalise_editorial_markup("accommodation/index.html", source), source)
-
-    def test_keeps_one_accessible_skip_link_in_destination_pages(self):
-        self.assertEqual(normalise_editorial_markup("guides/bay/index.html", SHARED + LEGACY + MAIN), SHARED + MAIN)
-
-    def test_does_not_remove_only_skip_link_or_touch_unverified_markup(self):
-        for name, source in (
-            ("guides/bay/index.html", LEGACY + MAIN),
-            ("guides/bay/index.html", SHARED + LEGACY),
-            ("contact/index.html", SHARED + LEGACY + MAIN),
-        ):
-            with self.subTest(name=name, source=source):
-                self.assertEqual(normalise_editorial_markup(name, source), source)
-
-
 
     def test_removes_only_retired_destination_blocks(self):
         retired = (

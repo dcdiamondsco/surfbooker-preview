@@ -8,7 +8,7 @@ from urllib.parse import unquote
 from release_indexing import NOINDEX_META, NOINDEX_PAGES
 from guide_photos import add_guide_photos
 from destination_photos import add_destination_photos
-from school_photos import add_school_photos
+from school_photos import add_business_photos, add_school_photos
 from place_photos import add_place_photos
 
 os.chdir(Path(__file__).resolve().parents[1])
@@ -38,8 +38,6 @@ def check(name, value):
 enquiry_form = re.compile(r'<form\b(?P<attrs>[^>]*)>.*?</form\s*>', re.I | re.S)
 enquiry_label = re.compile(r'(>\s*)Your enquiry(\s*<)', re.I)
 enquiry_submit = re.compile(r'(<button\b[^>]*\btype=["\x27]submit["\x27][^>]*>\s*)Send enquiry(\s*</button\s*>)', re.I)
-shared_skip_link = '<a class="sb-skip-link" href="#main">Skip to content</a>'
-legacy_skip_link = '<a class="skip-link" href="#main">Skip to content</a>'
 
 def normalise_enquiry(match):
     attrs = match['attrs']
@@ -98,8 +96,6 @@ def normalise_destination(content):
 def normalise_editorial_markup(name, content):
     content = enquiry_form.sub(normalise_enquiry, content)
     if name.startswith(destination_prefixes):
-        if shared_skip_link in content and re.search(r'<main\b[^>]*\bid="main"', content, re.I):
-            content = content.replace(legacy_skip_link, '')
         content = normalise_destination(content)
     content = re.sub(r'(<a\b[^>]*\shref="/list-your-school/"[^>]*>)\s*(?:List or upgrade your surf school|List your surf business)\s*(</a>)',
                      r'\g<1>List your business\2', content, flags=re.I)
@@ -211,7 +207,7 @@ def build(out):
             urls.append(route)
         for old,new in aliases.items():
             if old in s: s=s.replace(old,new)
-        s=add_school_photos(add_place_photos(add_destination_photos(name,add_guide_photos(name,render(name,s,route)))))
+        s=add_business_photos(name,add_school_photos(add_place_photos(add_destination_photos(name,add_guide_photos(name,render(name,s,route))))))
         check(name,s)
         dest.write_text(s)
     if rendered_noindex != NOINDEX_PAGES:

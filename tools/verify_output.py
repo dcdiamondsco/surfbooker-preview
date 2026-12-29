@@ -7,7 +7,7 @@ from urllib.parse import unquote
 from html import unescape
 from release_validation import local_target, page_references, unlabelled_form_controls
 from destination_photos import add_destination_photos
-from school_photos import add_school_photos
+from school_photos import add_business_photos, add_school_photos
 from place_photos import add_place_photos
 from release_indexing import NOINDEX_META, NOINDEX_PAGES
 root = Path('dist')
@@ -57,7 +57,9 @@ for p in sorted(root.rglob('*')):
     if name.startswith('accommodation/stays/') and re.search(r'\bReview pending\b', text, re.I):
         head = text.split('</head>',1)[0]
         assert not re.search(r'\b(?:our review|reviewed by Surfbooker|Surfbooker review|reviews?\b)', head, re.I), p
-    assert text.count('id="main"') == 1 and text.count('href="#main"') == 1, p
+    assert text.count('id="main"') == 1, p
+    # 29 Dec 2026, David: no "Skip to content" button on any page.
+    assert 'href="#main"' not in text and 'skip to content' not in text.lower(), (p, 'skip link')
     # Stay cards link from the name and photo, with no "View stay" label (David, 29 Dec 2026).
     assert not re.search(r'>\s*View stay\s*<', text, re.I), p
     # 29 December 2026, David: no website addresses beside business names.
@@ -88,6 +90,8 @@ for p in sorted(root.rglob('*')):
     assert add_destination_photos(name, text) == text, (p, 'beach photo differs from data/destination-photos.json')
     # Every surf school card sits on its beach photo (David, 29 Dec 2026).
     assert add_school_photos(text) == text, (p, 'school card differs from data/school-photos.json')
+    # Surf schools, hire and shops with no page are photo tiles too, not plain text rows (David, 29 Dec 2026).
+    assert add_business_photos(name, text) == text, (p, 'surf business without its photo tile')
     # Every place linked near the bottom of a page shows its photo (David, 29 Dec 2026).
     assert add_place_photos(text) == text, (p, 'place link without a photo')
     # Stay pages describe the place in paragraphs, with no fact list (David, 28 Dec 2026).
