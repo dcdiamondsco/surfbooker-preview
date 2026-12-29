@@ -15,9 +15,9 @@
   "height": 480
  },
  "aurora-bed-and-breakfast": {
-  "alt": "The coast near Thurso Beach",
-  "width": 720,
-  "height": 480
+  "alt": "Thurso Bay, Scrabster and Holborn Head - on a fine day",
+  "width": 840,
+  "height": 560
  },
  "beach-house-hotel": {
   "alt": "The coast near Beadnell Bay",
@@ -30,19 +30,19 @@
   "height": 408
  },
  "beacon-cottage-farm-touring-park": {
-  "alt": "The coast near St Agnes",
-  "width": 720,
-  "height": 480
+  "alt": "Flowers in garden above Trevaunance Cove near St Agnes",
+  "width": 960,
+  "height": 640
  },
  "beacon-country-house-hotel": {
-  "alt": "The coast near St Agnes",
-  "width": 720,
-  "height": 480
+  "alt": "Trevaunance Cove",
+  "width": 960,
+  "height": 640
  },
  "beadnell-bay-camping-and-caravanning-club-site": {
-  "alt": "The coast near Beadnell Bay",
-  "width": 720,
-  "height": 480
+  "alt": "Waves in Beadnell Bay",
+  "width": 960,
+  "height": 640
  },
  "beadnell-towers": {
   "alt": "The coast near Beadnell Bay",
@@ -60,9 +60,9 @@
   "height": 480
  },
  "bedruthan-hotel-and-spa": {
-  "alt": "The coast near Mawgan Porth",
-  "width": 720,
-  "height": 480
+  "alt": "Mawgan Porth Beach from Berryl's Point",
+  "width": 960,
+  "height": 640
  },
  "big-domain": {
   "alt": "The coast near Newquay",
@@ -80,14 +80,14 @@
   "height": 480
  },
  "bosavern-house": {
-  "alt": "The coast near Sennen Cove Beach",
-  "width": 720,
-  "height": 480
+  "alt": "Whitesand Bay",
+  "width": 960,
+  "height": 640
  },
  "braddicks-holiday-park": {
-  "alt": "The coast near Westward Ho!",
-  "width": 639,
-  "height": 426
+  "alt": "Westward Ho! - Lone Walker",
+  "width": 960,
+  "height": 640
  },
  "brodawel-camping-and-caravan-park": {
   "alt": "The coast near Rest Bay, Porthcawl",
@@ -125,9 +125,9 @@
   "height": 480
  },
  "castle-house-manorbier-castle": {
-  "alt": "The coast near Manorbier",
-  "width": 720,
-  "height": 480
+  "alt": "The Pembrokeshire Coast Path at Manorbier Bay",
+  "width": 960,
+  "height": 640
  },
  "catboat-cottage": {
   "alt": "The coast near Appledore",
@@ -135,9 +135,9 @@
   "height": 480
  },
  "cayton-bay-holiday-park-parkdean-resorts": {
-  "alt": "The coast near Cayton Bay",
-  "width": 639,
-  "height": 426
+  "alt": "Lebberston Cliff across Cayton Bay",
+  "width": 960,
+  "height": 640
  },
  "celtic-camping-and-bunkhouses": {
   "alt": "The coast near Whitesands",
@@ -160,9 +160,9 @@
   "height": 480
  },
  "chapel-porth-farm-campsite": {
-  "alt": "The coast near Porthtowan",
-  "width": 639,
-  "height": 426
+  "alt": "Cliffs above Porth Towan",
+  "width": 960,
+  "height": 640
  },
  "clavell-tower-landmark-trust": {
   "alt": "The coast near Kimmeridge Bay",
@@ -180,9 +180,9 @@
   "height": 480
  },
  "compton-farm": {
-  "alt": "The coast near Compton Bay",
-  "width": 639,
-  "height": 426
+  "alt": "Compton Bay, Geologically interesting cliffs 1",
+  "width": 960,
+  "height": 640
  },
  "cornish-escapes": {
   "alt": "The coast near St Ives",
@@ -190,9 +190,9 @@
   "height": 480
  },
  "cornish-gems-gwithian-homes": {
-  "alt": "The coast near Gwithian and Godrevy",
-  "width": 639,
-  "height": 426
+  "alt": "View towards Godrevy Island",
+  "width": 960,
+  "height": 640
  },
  "cornish-riviera-holidays": {
   "alt": "The coast near St Ives",
@@ -200,14 +200,14 @@
   "height": 480
  },
  "coswarth-house": {
-  "alt": "The coast near Constantine Bay",
-  "width": 720,
-  "height": 480
+  "alt": "Constantine Bay Beach",
+  "width": 960,
+  "height": 640
  },
  "crantock-bay-holidays": {
-  "alt": "The coast near Crantock Beach",
-  "width": 720,
-  "height": 480
+  "alt": "Pentire Point East from Crantock Beach",
+  "width": 960,
+  "height": 640
  },
  "crantock-beach-holiday-park": {
   "alt": "The coast near Crantock Beach",
@@ -220,14 +220,14 @@
   "height": 480
  },
  "cresswell-towers-holiday-park": {
-  "alt": "The coast near Druridge Bay",
-  "width": 639,
-  "height": 426
+  "alt": "Beach at Druridge Bay",
+  "width": 960,
+  "height": 640
  },
  "croft-acre-holiday-cottages": {
-  "alt": "The coast near Port Eynon",
-  "width": 720,
-  "height": 480
+  "alt": "Cliffs at Port Eynon Point",
+  "width": 960,
+  "height": 640
  },
  "crown-spa-hotel-scarborough-by-compass-hospitality": {
   "alt": "The coast near Scarborough North Bay",
@@ -245,14 +245,14 @@
   "height": 480
  },
  "dinosaur-farm-holidays": {
-  "alt": "The coast near Compton Bay",
-  "width": 720,
-  "height": 480
+  "alt": "Compton Bay, Geologically interesting cliffs 2",
+  "width": 960,
+  "height": 640
  },
  "drakes": {
-  "alt": "The coast near Brighton",
-  "width": 720,
-  "height": 480
+  "alt": "Shoreham Beach",
+  "width": 960,
+  "height": 640
  },
  "driftwood": {
   "alt": "The coast near Rhosneigr",
@@ -275,9 +275,9 @@
   "height": 480
  },
  "easewell-farm-holiday-park": {
-  "alt": "The coast near Woolacombe",
-  "width": 639,
-  "height": 426
+  "alt": "General view of Mortehoe",
+  "width": 960,
+  "height": 640
  },
  "east-beach-hotel": {
   "alt": "The coast near Eastbourne",
@@ -315,9 +315,9 @@
   "height": 480
  },
  "felin-traeth-cottage": {
-  "alt": "The coast near Rhosneigr",
-  "width": 720,
-  "height": 480
+  "alt": "Rhosneigr Beach",
+  "width": 960,
+  "height": 640
  },
  "fistral-beach-hotel-and-spa": {
   "alt": "Fistral Beach Hotel and Spa on the hill above Fistral Beach, Newquay, with surfers in the water",
@@ -340,9 +340,9 @@
   "height": 480
  },
  "fullerton-arms": {
-  "alt": "The coast near White Park Bay",
-  "width": 720,
-  "height": 480
+  "alt": "Ballycastle harbour, Northern Ireland",
+  "width": 960,
+  "height": 640
  },
  "gara-rock": {
   "alt": "The coast near Bantham",
@@ -350,24 +350,24 @@
   "height": 266
  },
  "gearrannan-blackhouse-village": {
-  "alt": "The coast near Dalmore Bay, Lewis",
-  "width": 639,
-  "height": 426
+  "alt": "Waves breaking at Dalmore",
+  "width": 960,
+  "height": 640
  },
  "gees-camp-site": {
-  "alt": "The coast near Bracklesham Bay",
-  "width": 720,
-  "height": 480
+  "alt": "Beach, Bracklesham Bay",
+  "width": 960,
+  "height": 640
  },
  "glamping-at-the-paddocks": {
-  "alt": "The coast near Manorbier",
-  "width": 720,
-  "height": 480
+  "alt": "The Pembrokeshire Coast Path at Manorbier Bay",
+  "width": 960,
+  "height": 640
  },
  "glebe-house-and-cottage": {
-  "alt": "The coast near Bamburgh",
-  "width": 720,
-  "height": 480
+  "alt": "On Bamburgh beach",
+  "width": 960,
+  "height": 640
  },
  "glororum-caravan-park": {
   "alt": "The coast near Bamburgh",
@@ -375,19 +375,19 @@
   "height": 480
  },
  "godrevy-park-club-campsite": {
-  "alt": "The coast near Gwithian and Godrevy",
-  "width": 720,
-  "height": 480
+  "alt": "Shore near Peter's Point",
+  "width": 960,
+  "height": 640
  },
  "golden-sands-holiday-park": {
-  "alt": "The coast near Druridge Bay",
-  "width": 720,
-  "height": 480
+  "alt": "Beach at Chibburn Links, Druridge Bay",
+  "width": 960,
+  "height": 640
  },
  "grange-farm": {
-  "alt": "The coast near Compton Bay",
-  "width": 720,
-  "height": 480
+  "alt": "Compton Bay, Geologically interesting cliffs 3",
+  "width": 960,
+  "height": 640
  },
  "greystead-bamburgh": {
   "alt": "The coast near Bamburgh",
@@ -395,9 +395,9 @@
   "height": 480
  },
  "gupton-farm-campsite": {
-  "alt": "The coast near Freshwater West",
-  "width": 639,
-  "height": 426
+  "alt": "Lifeguards look-out cabin at Freshwater West beach",
+  "width": 960,
+  "height": 640
  },
  "gwel-an-mor-widemouth-bay": {
   "alt": "The coast near Widemouth Bay",
@@ -405,14 +405,14 @@
   "height": 480
  },
  "gwithian-farm-campsite": {
-  "alt": "The coast near Gwithian",
-  "width": 720,
-  "height": 480
+  "alt": "Hayle, Sand Dunes",
+  "width": 960,
+  "height": 640
  },
  "hael-farm-cottages-port-eynon-beach-cottage": {
-  "alt": "The coast near Port Eynon",
-  "width": 720,
-  "height": 480
+  "alt": "Wales Coast Path between Overton Mere and Overton Cliff",
+  "width": 960,
+  "height": 640
  },
  "harbour-hotel-brighton": {
   "alt": "The coast near Brighton",
@@ -470,14 +470,14 @@
   "height": 480
  },
  "kitewell": {
-  "alt": "The coast near Freshwater West",
-  "width": 720,
-  "height": 480
+  "alt": "Bay west of Gravel Bay",
+  "width": 960,
+  "height": 640
  },
  "lands-end-hotel": {
-  "alt": "Sennen Cove in west Cornwall",
-  "width": 672,
-  "height": 448
+  "alt": "Whitesand Bay",
+  "width": 960,
+  "height": 640
  },
  "little-hill-end-barn-pilton-moor": {
   "alt": "The coast near Llangennith, Gower",
@@ -505,19 +505,19 @@
   "height": 480
  },
  "machrihanish-holiday-park": {
-  "alt": "The coast near Machrihanish",
-  "width": 720,
-  "height": 480
+  "alt": "Where the Machrihanish Water reaches the shore",
+  "width": 960,
+  "height": 640
  },
  "malmaison-brighton": {
-  "alt": "The coast near Brighton",
-  "width": 720,
-  "height": 480
+  "alt": "Shoreham Harbour (River Adur) - Shoreham Beach side",
+  "width": 960,
+  "height": 640
  },
  "manorbier-country-park": {
-  "alt": "The coast near Manorbier",
-  "width": 720,
-  "height": 480
+  "alt": "View across the dunes to the sea from Manorbier Castle",
+  "width": 960,
+  "height": 640
  },
  "mansion-house": {
   "alt": "The coast near Scarborough North Bay",
@@ -570,9 +570,9 @@
   "height": 480
  },
  "mulgrave-estate-cottages": {
-  "alt": "The coast near Sandsend",
-  "width": 720,
-  "height": 480
+  "alt": "View across the bay, Sandsend",
+  "width": 960,
+  "height": 640
  },
  "mullion-cove-hotel-and-spa": {
   "alt": "The coast near Mullion and the Lizard",
@@ -590,9 +590,9 @@
   "height": 480
  },
  "newgale-campsite": {
-  "alt": "The coast near Newgale",
-  "width": 720,
-  "height": 480
+  "alt": "Lifeguards at Newgale Sands",
+  "width": 960,
+  "height": 640
  },
  "newgale-holidays": {
   "alt": "Newgale Beach",
@@ -605,19 +605,19 @@
   "height": 480
  },
  "newquay-holiday-park": {
-  "alt": "The coast near Watergate Bay",
-  "width": 720,
-  "height": 480
+  "alt": "Watergate Bay, north of Newquay",
+  "width": 960,
+  "height": 640
  },
  "nolton-cross-holiday-park": {
-  "alt": "The coast near Nolton Haven",
-  "width": 720,
-  "height": 480
+  "alt": "Nolton Haven from the Pembrokeshire Coast Path",
+  "width": 960,
+  "height": 640
  },
  "nolton-haven-mill-the-mill-house": {
-  "alt": "The coast near Nolton Haven",
-  "width": 720,
-  "height": 480
+  "alt": "Nolton Haven at low tide",
+  "width": 960,
+  "height": 640
  },
  "north-bay-guest-accommodation": {
   "alt": "The coast near Scarborough North Bay",
@@ -625,9 +625,9 @@
   "height": 480
  },
  "nunnington-farm-camp-site": {
-  "alt": "The coast near West Wittering",
-  "width": 528,
-  "height": 352
+  "alt": "View from improved sea defences towards East Head",
+  "width": 960,
+  "height": 640
  },
  "ocean-surf-lodge": {
   "alt": "The coast near Newquay",
@@ -650,9 +650,9 @@
   "height": 480
  },
  "pease-bay-holiday-park": {
-  "alt": "The coast near Pease Bay",
-  "width": 639,
-  "height": 426
+  "alt": "Cove Harbour view",
+  "width": 960,
+  "height": 640
  },
  "penhalt-farm-holiday-park": {
   "alt": "The coast near Widemouth Bay",
@@ -790,9 +790,9 @@
   "height": 480
  },
  "sandhaven-beach-chalets": {
-  "alt": "The coast near South Shields",
-  "width": 639,
-  "height": 426
+  "alt": "Beach segregation on Herd Sand",
+  "width": 960,
+  "height": 640
  },
  "sandy-acres-lodge": {
   "alt": "The coast near Hayle",
@@ -810,14 +810,14 @@
   "height": 480
  },
  "scotts-farm-camping-site": {
-  "alt": "The coast near East Wittering",
-  "width": 720,
-  "height": 480
+  "alt": "West Wittering beach scene",
+  "width": 960,
+  "height": 640
  },
  "seafield-holiday-park-braddicks": {
-  "alt": "The coast near Northam",
-  "width": 720,
-  "height": 480
+  "alt": "On the shore at Lower Cleave",
+  "width": 960,
+  "height": 640
  },
  "seal-bay-resort": {
   "alt": "The coast near Bracklesham Bay",
@@ -830,9 +830,9 @@
   "height": 480
  },
  "sennen-cove-camping-and-caravanning-club-site": {
-  "alt": "The coast near Sennen",
-  "width": 720,
-  "height": 480
+  "alt": "Sennen Cove, Cornwall",
+  "width": 960,
+  "height": 640
  },
  "sennen-rise": {
   "alt": "The coast near Sennen",
@@ -850,9 +850,9 @@
   "height": 480
  },
  "southwood-cottage-newgale": {
-  "alt": "Newgale Beach and coast",
-  "width": 720,
-  "height": 480
+  "alt": "Newgale Sands",
+  "width": 960,
+  "height": 640
  },
  "square-townhouse": {
   "alt": "The coast near Brighton",
@@ -890,39 +890,39 @@
   "height": 480
  },
  "stowford-farm-meadows": {
-  "alt": "The coast near Woolacombe",
-  "width": 600,
-  "height": 400
+  "alt": "Woolacombe Sand",
+  "width": 960,
+  "height": 640
  },
  "stubcroft-farm-campsite": {
-  "alt": "The coast near Bracklesham Bay",
-  "width": 720,
-  "height": 480
+  "alt": "Empty seat on East Wittering beach",
+  "width": 960,
+  "height": 640
  },
  "sunset-b-and-b": {
-  "alt": "The coast near Broad Haven",
-  "width": 720,
-  "height": 480
+  "alt": "View of the beach from The Point",
+  "width": 960,
+  "height": 640
  },
  "surfside-polzeath": {
-  "alt": "The coast near Polzeath",
-  "width": 720,
-  "height": 480
+  "alt": "Polzeath",
+  "width": 960,
+  "height": 640
  },
  "the-albion": {
-  "alt": "The coast near Freshwater Bay",
-  "width": 720,
-  "height": 480
+  "alt": "View across Freshwater Bay, Isle of Wight",
+  "width": 960,
+  "height": 640
  },
  "the-atlantic-st-ives": {
-  "alt": "The coast near St Ives",
-  "width": 720,
-  "height": 480
+  "alt": "Tate St Ives",
+  "width": 960,
+  "height": 640
  },
  "the-bamburgh-castle-inn-the-inn-collection-group": {
-  "alt": "The coast near Beadnell Bay",
-  "width": 720,
-  "height": 480
+  "alt": "Sunset at Beadnell Bay",
+  "width": 960,
+  "height": 640
  },
  "the-bath-hotel": {
   "alt": "The coast near Lynmouth",
@@ -960,9 +960,9 @@
   "height": 480
  },
  "the-beresford-hotel": {
-  "alt": "The coast near Newquay",
-  "width": 720,
-  "height": 480
+  "alt": "Sea view from Great Western Beach, Newquay",
+  "width": 960,
+  "height": 640
  },
  "the-blue-ball-inn-countisbury": {
   "alt": "The coast near Lynmouth",
@@ -970,9 +970,9 @@
   "height": 480
  },
  "the-brendon-arms-rooms": {
-  "alt": "The coast near Bude",
-  "width": 720,
-  "height": 480
+  "alt": "The seawater pool at Bude, and the bay",
+  "width": 960,
+  "height": 640
  },
  "the-burlington-hotel": {
   "alt": "The coast near Eastbourne",
@@ -980,9 +980,9 @@
   "height": 480
  },
  "the-burrows": {
-  "alt": "The coast near Freshwater East",
-  "width": 720,
-  "height": 480
+  "alt": "Sand dune at Broomhill Burrows",
+  "width": 960,
+  "height": 640
  },
  "the-cape-cornwall-club": {
   "alt": "Aerial view of the Cape Cornwall golf course, headland and Brisons rocks",
@@ -990,9 +990,9 @@
   "height": 480
  },
  "the-claxton-hotel": {
-  "alt": "The coast near Redcar",
-  "width": 720,
-  "height": 480
+  "alt": "Redcar Rocks",
+  "width": 960,
+  "height": 640
  },
  "the-commercial-hotel-st-just": {
   "alt": "The coast near Sennen",
@@ -1010,9 +1010,9 @@
   "height": 480
  },
  "the-driftwood-spars-rooms": {
-  "alt": "The coast near St Agnes",
-  "width": 720,
-  "height": 480
+  "alt": "Trevaunance Cove",
+  "width": 960,
+  "height": 640
  },
  "the-edgcumbe-hotel": {
   "alt": "The coast near Bude",
@@ -1045,9 +1045,9 @@
   "height": 480
  },
  "the-george-inn": {
-  "alt": "The coast near Braunton",
-  "width": 612,
-  "height": 408
+  "alt": "Beach huts, Saunton Sands",
+  "width": 666,
+  "height": 444
  },
  "the-godolphin-arms-marazion": {
   "alt": "Double room at The Godolphin Arms with a large bed, floral armchairs and a sea view through the sash windows",
@@ -1075,14 +1075,14 @@
   "height": 480
  },
  "the-grosvenor-guest-house": {
-  "alt": "The coast near Bude",
-  "width": 720,
-  "height": 480
+  "alt": "The tide is out at Bude Haven, and revealing Summerleaze Beach, near Bude",
+  "width": 960,
+  "height": 640
  },
  "the-haggard": {
-  "alt": "The coast near Manorbier",
-  "width": 720,
-  "height": 480
+  "alt": "Collapsing coastal cliffs at Manorbier",
+  "width": 960,
+  "height": 640
  },
  "the-harbour-hotel": {
   "alt": "The coast near Newquay",
@@ -1095,14 +1095,14 @@
   "height": 480
  },
  "the-henley-hotel": {
-  "alt": "The coast near Bigbury-on-Sea",
-  "width": 720,
-  "height": 480
+  "alt": "Where the sand meets the rocks under Warren Point",
+  "width": 960,
+  "height": 640
  },
  "the-inn-at-perranporth": {
-  "alt": "The coast near Perranporth",
-  "width": 720,
-  "height": 480
+  "alt": "Perranporth, Sandy Beach",
+  "width": 960,
+  "height": 640
  },
  "the-knoll-house": {
   "alt": "The coast near Swanage",
@@ -1175,9 +1175,9 @@
   "height": 480
  },
  "the-old-vicarage-perranuthnoe": {
-  "alt": "The coast near Praa Sands",
-  "width": 720,
-  "height": 480
+  "alt": "Praa Sands - Sydney Cove",
+  "width": 960,
+  "height": 640
  },
  "the-orchard-campsite-croyde": {
   "alt": "The coast near Saunton",
@@ -1185,9 +1185,9 @@
   "height": 480
  },
  "the-oyster-house": {
-  "alt": "The coast near Langland Bay",
-  "width": 720,
-  "height": 480
+  "alt": "On Wales Coast Path east of Langland Bay, Gower",
+  "width": 960,
+  "height": 640
  },
  "the-oystercatcher": {
   "alt": "The coast near Polzeath",
@@ -1200,9 +1200,9 @@
   "height": 480
  },
  "the-pedn-olva-hotel": {
-  "alt": "The coast near St Ives",
-  "width": 720,
-  "height": 480
+  "alt": "Harbour Beach, St Ives",
+  "width": 960,
+  "height": 640
  },
  "the-penellen-bed-and-breakfast": {
   "alt": "The coast near Gwithian",
@@ -1245,9 +1245,9 @@
   "height": 480
  },
  "the-royal-hotel-bideford": {
-  "alt": "Bideford Long Bridge and the River Torridge near The Royal Hotel",
-  "width": 720,
-  "height": 480
+  "alt": "The long bridge at Bideford",
+  "width": 960,
+  "height": 640
  },
  "the-sand-bar-rooms-apartments": {
   "alt": "The coast near Praa Sands",
@@ -1315,9 +1315,9 @@
   "height": 480
  },
  "the-tynemouth-castle-inn": {
-  "alt": "The coast near Tynemouth Longsands",
-  "width": 720,
-  "height": 480
+  "alt": "North Sea from Tynemouth Long Sands",
+  "width": 960,
+  "height": 640
  },
  "the-unicorn-on-the-beach-rooms": {
   "alt": "The coast near Porthtowan",
@@ -1335,9 +1335,9 @@
   "height": 480
  },
  "the-wayfarer-inn": {
-  "alt": "The coast near Instow",
-  "width": 720,
-  "height": 480
+  "alt": "Instow, Sandy Bay",
+  "width": 960,
+  "height": 640
  },
  "the-weigh-inn-hotel-and-lodges": {
   "alt": "The coast near Thurso East",
@@ -1345,9 +1345,9 @@
   "height": 480
  },
  "the-weir-bistro-and-hotel": {
-  "alt": "The coast near Widemouth Bay",
-  "width": 720,
-  "height": 480
+  "alt": "The beach at Widemouth Bay",
+  "width": 960,
+  "height": 640
  },
  "the-wellington-hotel-penzance": {
   "alt": "The coast near Sennen",
@@ -1355,14 +1355,14 @@
   "height": 480
  },
  "the-western-hotel": {
-  "alt": "The coast near St Ives",
-  "width": 720,
-  "height": 480
+  "alt": "Porthmeor Beach seen from The Tate, St. Ives",
+  "width": 960,
+  "height": 640
  },
  "the-white-hart-hotel-hayle": {
-  "alt": "The coast near Gwithian",
-  "width": 720,
-  "height": 480
+  "alt": "The harbour, Hayle",
+  "width": 960,
+  "height": 640
  },
  "the-white-house-polzeath": {
   "alt": "The coast near Polzeath",
@@ -1375,9 +1375,9 @@
   "height": 480
  },
  "three-cliffs-bay-holiday-park": {
-  "alt": "The coast near Oxwich Bay",
-  "width": 720,
-  "height": 480
+  "alt": "Low tide, Oxwich Bay",
+  "width": 960,
+  "height": 640
  },
  "thurlestone-hotel": {
   "alt": "The coast near Bantham",
@@ -1390,9 +1390,9 @@
   "height": 480
  },
  "tides-reach-guest-house": {
-  "alt": "The coast near Caswell Bay",
-  "width": 639,
-  "height": 426
+  "alt": "The beach at Caswell Bay",
+  "width": 960,
+  "height": 640
  },
  "timber-hill": {
   "alt": "Aerial view of the Timber Hill lodges set among woodland and meadow near Broad Haven",
@@ -1410,9 +1410,9 @@
   "height": 480
  },
  "tors-park": {
-  "alt": "The coast near Lynmouth",
-  "width": 720,
-  "height": 480
+  "alt": "Lynmouth Harbour",
+  "width": 960,
+  "height": 640
  },
  "trebellan-park": {
   "alt": "The coast near Holywell Bay",
@@ -1420,9 +1420,9 @@
   "height": 480
  },
  "tregenna-castle-resort": {
-  "alt": "The coast near St Ives",
-  "width": 720,
-  "height": 480
+  "alt": "Christmas morning surfers at Porthmeor beach, St. Ives",
+  "width": 960,
+  "height": 640
  },
  "treloyhan-manor": {
   "alt": "The coast near St Ives",
@@ -1465,9 +1465,9 @@
   "height": 480
  },
  "upton-towans-holiday-cottages": {
-  "alt": "The coast near Gwithian",
-  "width": 720,
-  "height": 480
+  "alt": "Coastal View north at Gwithian Towans",
+  "width": 960,
+  "height": 640
  },
  "watergate-bay-hotel": {
   "alt": "The coast near Watergate Bay",
@@ -1485,9 +1485,9 @@
   "height": 480
  },
  "western-house-b-and-b": {
-  "alt": "The coast near Llangennith",
-  "width": 720,
-  "height": 480
+  "alt": "Rhossili Bay and sands",
+  "width": 960,
+  "height": 640
  },
  "whitley-bay-holiday-park": {
   "alt": "The coast near Tynemouth Longsands",
@@ -1495,9 +1495,9 @@
   "height": 480
  },
  "wicks-farm-holiday-park": {
-  "alt": "The coast near Bracklesham Bay",
-  "width": 720,
-  "height": 480
+  "alt": "Bracklesham Bay Beach",
+  "width": 960,
+  "height": 640
  },
  "widemouth-bay-caravan-park": {
   "alt": "The coast near Widemouth Bay",
@@ -1515,9 +1515,9 @@
   "height": 480
  },
  "yellow-sands-cottages": {
-  "alt": "The coast near Harlyn Bay",
-  "width": 720,
-  "height": 480
+  "alt": "South West coast path at Newtrain Bay",
+  "width": 960,
+  "height": 640
  },
  "yha-broad-haven": {
   "alt": "The coast near Broad Haven",
@@ -1533,5 +1533,325 @@
   "alt": "The coast near Eastbourne",
   "width": 720,
   "height": 480
+ },
+ "ballinastraid-farm-cottage": {
+  "alt": "River and beach, Ballycastle",
+  "width": 960,
+  "height": 640
+ },
+ "sheep-island-view": {
+  "alt": "Ballycastle Beach",
+  "width": 960,
+  "height": 640
+ },
+ "hini-white-park-bay": {
+  "alt": "Rock Breccia in the cliff at Whitepark Bay",
+  "width": 960,
+  "height": 640
+ },
+ "budle-bay-croft-holiday-cottages": {
+  "alt": "View of Bamburgh Castle across the cricket pitch",
+  "width": 960,
+  "height": 640
+ },
+ "belhaven-bay-caravan-and-camping-park": {
+  "alt": "Coastal East Lothian, Clouds And Waves, Belhaven Bay",
+  "width": 960,
+  "height": 640
+ },
+ "benone-holiday-and-leisure-park": {
+  "alt": "Ice cream vans, Benone",
+  "width": 960,
+  "height": 640
+ },
+ "downhill-beachhouse": {
+  "alt": "Downhill Beach",
+  "width": 960,
+  "height": 640
+ },
+ "our-beach-house-castlerock": {
+  "alt": "Tracks in the sand, Downhill Beach",
+  "width": 960,
+  "height": 640
+ },
+ "railway-sleeper-hostel": {
+  "alt": "Downhill beach and Mussenden Temple",
+  "width": 801,
+  "height": 534
+ },
+ "o-neills-holiday-accommodation-at-castlerock-holiday-park": {
+  "alt": "Downhill Beach",
+  "width": 960,
+  "height": 640
+ },
+ "chine-hotel": {
+  "alt": "Boscombe beach from pier",
+  "width": 960,
+  "height": 640
+ },
+ "urban-beach-hotel": {
+  "alt": "On Boscombe Pier - view E along coast",
+  "width": 960,
+  "height": 640
+ },
+ "riviera-hotel-and-holiday-apartments": {
+  "alt": "Boscombe beach with lifeguards",
+  "width": 960,
+  "height": 640
+ },
+ "beach-green-hotel": {
+  "alt": "Shoreham Beach",
+  "width": 960,
+  "height": 640
+ },
+ "swallows-nest-gordy-hall": {
+  "alt": "Walkers on Coast Path towards Black Point",
+  "width": 960,
+  "height": 640
+ },
+ "sunrise-guest-house": {
+  "alt": "Summerleaze Beach and Bude Haven at low tide",
+  "width": 960,
+  "height": 640
+ },
+ "tee-side-guest-house": {
+  "alt": "Beach Huts at Crooklets Beach",
+  "width": 960,
+  "height": 640
+ },
+ "langland-bay-manor": {
+  "alt": "Wales Coast Path at Langland Bay",
+  "width": 960,
+  "height": 640
+ },
+ "chale-bay-farm": {
+  "alt": "Coastal Path, Brook Bay, Isle of Wight",
+  "width": 960,
+  "height": 640
+ },
+ "the-pig-at-harlyn-bay": {
+  "alt": "South West coast path towards Newtrain Bay",
+  "width": 960,
+  "height": 640
+ },
+ "trevose-golf-and-country-club": {
+  "alt": "South West coast path at Newtrain Bay",
+  "width": 960,
+  "height": 640
+ },
+ "croyde-holidays": {
+  "alt": "The coast path to Baggy Point",
+  "width": 960,
+  "height": 640
+ },
+ "croyde-bay-holiday-resort": {
+  "alt": "Leaving Croyde Beach",
+  "width": 960,
+  "height": 640
+ },
+ "the-granary-lodge-castle-of-mey": {
+  "alt": "Northern end of Dunnet Bay beach",
+  "width": 960,
+  "height": 640
+ },
+ "northern-sands-hotel": {
+  "alt": "The beach at Dunnet Bay",
+  "width": 960,
+  "height": 640
+ },
+ "haven-primrose-valley-holiday-park": {
+  "alt": "Filey Bay and promenade from Glen Gardens",
+  "width": 960,
+  "height": 640
+ },
+ "portclew-house": {
+  "alt": "The Pembrokeshire Coast Path near Gravel Bay",
+  "width": 960,
+  "height": 640
+ },
+ "porth-tocyn-hotel": {
+  "alt": "Sandy beach, Porth Neigwl",
+  "width": 960,
+  "height": 640
+ },
+ "the-warren-holiday-park": {
+  "alt": "Beach at the eastern end of Porth Neigwl",
+  "width": 960,
+  "height": 640
+ },
+ "commodore-hotel": {
+  "alt": "Instow, Beach & River Estuary",
+  "width": 960,
+  "height": 640
+ },
+ "the-scott-arms": {
+  "alt": "Cliff-top vegetation west of Kimmeridge Bay",
+  "width": 960,
+  "height": 640
+ },
+ "the-kings-head": {
+  "alt": "Rhossili beach at low tide",
+  "width": 960,
+  "height": 640
+ },
+ "hillend-camping-park": {
+  "alt": "Isolated rocks on Rhossili Bay Beach",
+  "width": 960,
+  "height": 640
+ },
+ "skerryview-self-catering": {
+  "alt": "Lossiemouth harbour, former warehouses",
+  "width": 960,
+  "height": 640
+ },
+ "the-sheiling": {
+  "alt": "Melvich Bay, a long journey's end",
+  "width": 960,
+  "height": 640
+ },
+ "pennyland-house-b-and-b": {
+  "alt": "The mouth of the River Thurso",
+  "width": 960,
+  "height": 640
+ },
+ "royal-hotel-thurso": {
+  "alt": "Outlook to Orkney - the River Thurso meets the sea",
+  "width": 960,
+  "height": 640
+ },
+ "the-pentland-hotel": {
+  "alt": "Thurso Beach",
+  "width": 864,
+  "height": 576
+ },
+ "bed-and-breakfast-4": {
+  "alt": "Beach at Thurso",
+  "width": 960,
+  "height": 640
+ },
+ "sandy-lodge-hotel": {
+  "alt": "The Island, Towan Beach, Newquay",
+  "width": 960,
+  "height": 640
+ },
+ "trencreek-holiday-park": {
+  "alt": "Towan Beach",
+  "width": 960,
+  "height": 640
+ },
+ "druidstone": {
+  "alt": "Nolton Haven from the Pembrokeshire Coast Path",
+  "width": 960,
+  "height": 640
+ },
+ "coastal-view-sealands-farm": {
+  "alt": "Low tide and a typical sky, Oxwich Bay",
+  "width": 960,
+  "height": 640
+ },
+ "bank-farm-leisure": {
+  "alt": "Wales Coast Path rounding Port Eynon Point",
+  "width": 960,
+  "height": 640
+ },
+ "portrush-atlantic-hotel": {
+  "alt": "Portrush, coastal path",
+  "width": 960,
+  "height": 640
+ },
+ "beulah-guest-house": {
+  "alt": "West Bay Portrush",
+  "width": 960,
+  "height": 640
+ },
+ "the-carrick": {
+  "alt": "Curran Strand, Portrush",
+  "width": 960,
+  "height": 640
+ },
+ "bellevue-apartments": {
+  "alt": "Redcar Rocks",
+  "width": 960,
+  "height": 640
+ },
+ "top-flat-38-victoria-avenue": {
+  "alt": "Looking towards the shore at Rest Bay, Porthcawl",
+  "width": 960,
+  "height": 640
+ },
+ "olivia-house": {
+  "alt": "Rest Bay, Porthcawl, from coastal footpath",
+  "width": 960,
+  "height": 640
+ },
+ "silver-cottage-bed-and-breakfast": {
+  "alt": "Daffodils above Saunton Sands",
+  "width": 960,
+  "height": 640
+ },
+ "trevedra-farm-caravan-and-camping-site": {
+  "alt": "Whitesand Bay",
+  "width": 960,
+  "height": 640
+ },
+ "grand-hotel-tynemouth": {
+  "alt": "Tynemouth North Sea view",
+  "width": 960,
+  "height": 640
+ },
+ "the-pines-hotel": {
+  "alt": "Swanage Seafront, Dorset",
+  "width": 678,
+  "height": 452
+ },
+ "yha-st-davids": {
+  "alt": "Whitesands beach and bay, Pembrokeshire",
+  "width": 960,
+  "height": 640
+ },
+ "pedn-olva": {
+  "alt": "St Ives, Cornwall",
+  "width": 960,
+  "height": 640
+ },
+ "the-sloop-inn": {
+  "alt": "St Ives, Cornwall",
+  "width": 960,
+  "height": 640
+ },
+ "carbis-bay-holidays": {
+  "alt": "St Ives rooftops",
+  "width": 960,
+  "height": 640
+ },
+ "carlill-guesthouse": {
+  "alt": "St Ives, Cornwall",
+  "width": 960,
+  "height": 640
+ },
+ "primrose-valley-hotel": {
+  "alt": "Lifeguards on Porthmeor Beach",
+  "width": 960,
+  "height": 640
+ },
+ "blue-hayes-private-hotel": {
+  "alt": "Porthmeor Beach, St Ives",
+  "width": 960,
+  "height": 640
+ },
+ "blue-sky-bed-and-breakfast": {
+  "alt": "St Ives, Cornwall",
+  "width": 960,
+  "height": 640
+ },
+ "tregowan-holiday-apartments": {
+  "alt": "Porthmeor Beach",
+  "width": 960,
+  "height": 640
+ },
+ "yha-manorbier": {
+  "alt": "Manorbier Bay from the coast path",
+  "width": 960,
+  "height": 640
  }
 }
