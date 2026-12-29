@@ -877,10 +877,14 @@
     :root:not(#sb):not(#sb):not(#sb) body main .plan-heading { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; align-items: start; row-gap: 0; width: 100% !important; max-width: none !important; }
     :root:not(#sb):not(#sb):not(#sb) body main .plan-heading .section-copy { grid-column: 1 / -1; }
     :root:not(#sb):not(#sb):not(#sb) body main .plan-help-link { display: block !important; margin: -11px 0 10px !important; padding: 13px 24px !important; font: 700 17px/1.3 var(--sb-font-body) !important; text-align: center; text-decoration: none !important; }
+    /* "Own a business?" button under the first six tiles (David, 29 Dec 2026). */
+    :root:not(#sb):not(#sb):not(#sb) body main .own-business { max-width: none !important; margin: 32px 0 0 !important; padding: 0 !important; }
+    :root:not(#sb):not(#sb):not(#sb) body main .own-business .plan-help-link { display: inline-block !important; margin: 0 !important; }
     :root:not(#sb):not(#sb):not(#sb) body main .plan-help-link:focus-visible { outline: 3px solid #1c8fa0 !important; outline-offset: 3px; }
     @media (max-width: 700px) {
       :root:not(#sb):not(#sb):not(#sb) body main .plan-heading { grid-template-columns: minmax(0, 1fr); }
-      :root:not(#sb):not(#sb):not(#sb) body main .plan-help-link { order: 3; margin: 16px 0 0 !important; }
+      :root:not(#sb):not(#sb):not(#sb) body main .own-business .plan-help-link { display: block !important; }
+      :root:not(#sb):not(#sb):not(#sb) body main .plan-heading .plan-help-link { order: 3; margin: 16px 0 0 !important; }
     }
   </style>
 
@@ -963,7 +967,7 @@
   <section class="home-section" id="plan-your-trip" aria-labelledby="plan-title">
     <div class="section-heading plan-heading">
       <h2 class="section-title" id="plan-title">Plan a UK surf holiday</h2>
-      <a class="plan-help-link" href="/surf-trip-help/">Need help with a surf trip?</a>
+      <a class="plan-help-link" href="/surf-trip-help/">Need help?</a>
       <p class="section-copy">Whether it’s your first <a class="trip-intro-link" href="/accommodation/#weekend-surf-trip">surf weekend</a> or a family holiday by the coast, compare beaches, <a class="trip-intro-link" href="/surf-lessons/#first-surf-lesson">beginner lessons</a>, board hire and places to stay across more than 90 UK surf destinations. Start with <a class="trip-intro-link" href="/accommodation/cornwall/">surf holidays in Cornwall</a>, <a class="trip-intro-link" href="/accommodation/devon/">Devon</a> and <a class="trip-intro-link" href="/accommodation/wales/">Wales</a>.</p>
     </div>
     <div class="category-grid">
@@ -974,6 +978,7 @@
       <a class="image-card category-card category-food" href="/food-and-drink/"><div class="image-card-content"><h3>Food and Drink</h3><p>Plan coffee, lunch and evenings.</p></div></a>
       <article class="image-card category-card category-things inactive-card" aria-label="Things to do"><div class="image-card-content"><h3>Things to Do</h3><p>More coastal ideas are being added.</p></div></article>
     </div>
+    <p class="own-business"><a class="plan-help-link" href="/list-your-business/">Own a business?</a></p>
     <section class="family-surf-plan" aria-labelledby="family-surf-title">
       <h3 id="family-surf-title">Planning a family surf holiday?</h3>
       <p class="section-copy">Pick a beach and check access first, then ask the surf school about minimum ages, swimming ability and equipment before choosing where to stay. Check lifeguard dates and conditions before heading into the water.</p>
@@ -1098,7 +1103,7 @@
   <script src="/surf-destinations.js" defer></script>
   <script src="/trip-planning.js?v=finder-v23-photos" defer></script>
 
-  <p class="sb-trip-help"><a href="/surf-trip-help/">Need help with a surf trip?</a></p>
+  <p class="sb-trip-help"><a href="/surf-trip-help/">Need help?</a></p>
   <footer class="sb-site-footer">
     <nav class="sb-footer-group" aria-label="Visitor links">
       <a href="/surf-lessons/">Lessons</a>
