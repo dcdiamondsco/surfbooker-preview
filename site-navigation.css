@@ -514,22 +514,7 @@ body :is(.section-head, .section-heading) > p {
     --sb-body-size: 1rem;
   }
 }
-/* Shared keyboard navigation; visible on focus without shifting the page. */
-.sb-skip-link {
-  position: fixed;
-  top: 12px;
-  left: 12px;
-  z-index: 10000;
-  padding: 12px 16px;
-  background: #fff;
-  color: #0f2a33;
-  border: 2px solid #0f2a33;
-  border-radius: 4px;
-  font-weight: 700;
-  text-decoration: underline;
-  transform: translateY(calc(-100% - 20px));
-}
-.sb-skip-link:focus { transform: none; outline: 3px solid #0f2a33; outline-offset: 3px; }
+/* Shared keyboard navigation. */
 .sb-primary-nav a:focus-visible, .home-header .sb-primary-nav a:focus-visible,
 .sb-site-footer a:focus-visible {
   outline: 2px solid currentColor;
@@ -764,7 +749,7 @@ html body .dg-hero-media img[src*="/images/brand/"] { display: none !important; 
     .food-region-card, .teatro-stop-card, .rwts-surf-photo, .feature-image, .photo-banner,
     .leaflet-container, .map-wrap, .google-stars, .sfc-scale) *,
   /* controls and media */
-  :is(button, .btn, .button, .rwts-avail-btn, .sb-skip-link, input, select, textarea, option, svg, img, video, iframe),
+  :is(button, .btn, .button, .rwts-avail-btn, input, select, textarea, option, svg, img, video, iframe),
   :is(button, .btn, .button, svg) *) {
   background-color: transparent !important; background-image: none !important;
   border-color: transparent !important; box-shadow: none !important;
