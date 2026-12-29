@@ -887,3 +887,19 @@ html body .dg-hero-media img[src*="/images/brand/"] { display: none !important; 
 @media (max-width: 700px) {
   :root:not(#sb, .listing-page) body main :is(.plan-card-grid, .nearby-grid):has(> .has-guide-photo) { grid-template-columns: minmax(0, 1fr) !important; }
 }
+
+/* 29 Dec 2026, David: surf school cards sit on a photo of their beach (tools/school_photos.py). */
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main .has-school-photo { position: relative !important; display: flex !important; flex-direction: column !important; justify-content: flex-end !important; min-height: 340px !important; padding: 0 !important; overflow: hidden !important; background: #12303a !important; text-decoration: none !important; }
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main .has-school-photo > .school-card-photo { position: absolute !important; inset: 0 !important; width: 100% !important; max-width: none !important; height: 100% !important; aspect-ratio: auto !important; object-fit: cover; margin: 0 !important; }
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main .has-school-photo > :not(.school-card-photo) { position: relative; order: 0 !important; flex: 0 0 auto !important; display: flex !important; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; box-sizing: border-box; padding: 150px 20px 20px !important; text-shadow: 0 1px 4px rgba(0, 0, 0, .7); background: linear-gradient(to top, rgba(8, 24, 30, .78), rgba(8, 24, 30, .55) calc(100% - 150px), transparent calc(100% - 70px)) !important; }
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main .has-school-photo > :not(.school-card-photo) :is(h2, h3, p, li, span, strong, div, a) { color: #fff !important; }
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main .has-school-photo :is(h2, h3) { font: 700 1.25rem/1.3 var(--sb-font-body) !important; letter-spacing: 0 !important; text-transform: none !important; margin: 0 !important; }
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main .has-school-photo :is(p, ul, .google-rating, .listing-actions) { margin: 0 !important; }
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main .has-school-photo :is(.lc-action, .listing-actions a, .provider-link) { position: static !important; min-height: 0 !important; padding: 6px 0 0 !important; margin: 0 !important; border: 0 !important; background: none !important; font-weight: 700 !important; text-decoration: underline !important; text-underline-offset: 4px; }
+/* The whole tile opens the school's page. */
+:root:not(#sb, .listing-page):not(#sb):not(#sb) body main .has-school-photo :is(.listing-actions a, .provider-link)::after { content: ""; position: absolute; inset: 0; }
+@media (max-width: 700px) {
+  :root:not(#sb, .listing-page):not(#sb):not(#sb) body main .has-school-photo { width: 100vw !important; max-width: 100vw !important; margin-left: calc(50% - 50vw) !important; margin-right: calc(50% - 50vw) !important; }
+  :root:not(#sb, .listing-page):not(#sb):not(#sb) body main .has-school-photo > :not(.school-card-photo) { padding-left: 40px !important; padding-right: 40px !important; }
+  :root:not(#sb, .listing-page):not(#sb):not(#sb) body main :is(.listing-grid, .listings-grid, .provider-grid):has(> .has-school-photo) { row-gap: 14px !important; }
+}

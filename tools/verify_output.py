@@ -7,6 +7,7 @@ from urllib.parse import unquote
 from html import unescape
 from release_validation import local_target, page_references, unlabelled_form_controls
 from destination_photos import add_destination_photos
+from school_photos import add_school_photos
 from release_indexing import NOINDEX_META, NOINDEX_PAGES
 root = Path('dist')
 site = 'https://surfbooker.com'
@@ -78,6 +79,8 @@ for p in sorted(root.rglob('*')):
         assert '<img' in card, (p, card[:120])
     # Each beach has one photo, used everywhere the beach is pictured (David, 29 Dec 2026).
     assert add_destination_photos(name, text) == text, (p, 'beach photo differs from data/destination-photos.json')
+    # Every surf school card sits on its beach photo (David, 29 Dec 2026).
+    assert add_school_photos(text) == text, (p, 'school card differs from data/school-photos.json')
     # Stay pages describe the place in paragraphs, with no fact list (David, 28 Dec 2026).
     if name.startswith('accommodation/stays/'):
         assert not re.search(r'>\s*Practical property details|property-fact-grid"', text, re.I), p
