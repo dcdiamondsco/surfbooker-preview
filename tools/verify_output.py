@@ -60,6 +60,8 @@ for p in sorted(root.rglob('*')):
     assert text.count('id="main"') == 1 and text.count('href="#main"') == 1, p
     # Stay cards link from the name and photo, with no "View stay" label (David, 29 Dec 2026).
     assert not re.search(r'>\s*View stay\s*<', text, re.I), p
+    # 29 December 2026, David: no website addresses beside business names.
+    assert 'sb-domain' not in text, p
     if name == 'index.html':
         # Homepage destination tiles show the place name only (David, 29 Dec 2026).
         tiles = re.findall(r'<(li|article)\b[^>]*class="[^"]*\b(?:family-card|finder-card)\b[^>]*>(.*?)</\1>', text, re.S)
