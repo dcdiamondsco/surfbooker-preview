@@ -58,6 +58,10 @@ for p in sorted(root.rglob('*')):
     assert text.count('id="main"') == 1 and text.count('href="#main"') == 1, p
     # Stay cards link from the name and photo, with no "View stay" label (David, 29 Dec 2026).
     assert not re.search(r'>\s*View stay\s*<', text, re.I), p
+    if name == 'index.html':
+        # Homepage destination tiles show the place name only (David, 29 Dec 2026).
+        tiles = re.findall(r'<(li|article)\b[^>]*class="[^"]*\b(?:family-card|finder-card)\b[^>]*>(.*?)</\1>', text, re.S)
+        assert tiles and all(tile.count('<a ') == 1 and '<p' not in tile and '<span' not in tile for _, tile in tiles), p
     # Place lines under titles name a real town or county, never just the country.
     assert not re.search(r'class="[^"]*\bsb-hero-address\b[^"]*"[^>]*>\s*United Kingdom\s*<', text, re.I), p
     # Owner sign-up panels sit on guest pages; keep Google from quoting them.

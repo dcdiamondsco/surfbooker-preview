@@ -38,10 +38,9 @@
         card.className = 'finder-card';
         card.dataset.destinationTags = '';
         if (photoDestinations) card.dataset.finderAdditional = '';
-        card.innerHTML = '<p class="finder-location">' + escapeHtml(regionLabels[destination.region] || destination.region) + '</p>' +
-          '<h3>' + escapeHtml(destination.title) + '</h3>' +
-          '<p>' + escapeHtml(destination.description) + '</p>' +
-          '<a href="' + escapeHtml(destination.url) + '">Explore ' + escapeHtml(destination.title) + '</a>';
+        card.dataset.region = regionLabels[destination.region] || destination.region;
+        card.dataset.search = destination.description || '';
+        card.innerHTML = '<h3><a href="' + escapeHtml(destination.url) + '">' + escapeHtml(destination.title) + '</a></h3>';
         grid.appendChild(card);
       });
       Array.from(grid.querySelectorAll('.finder-card')).forEach(function (card, index) {
@@ -66,9 +65,8 @@
     }
     var entries = Array.from(cards).map(function (card, index) {
       var title = normaliseSearch(card.querySelector('h3').textContent);
-      var locationLabel = card.querySelector('.finder-location');
-      var region = normaliseSearch(locationLabel ? locationLabel.textContent : '');
-      var text = Array.from(card.querySelectorAll('h3, p')).map(function (element) { return element.textContent; });
+      var region = normaliseSearch(card.dataset.region || '');
+      var text = [title, card.dataset.region || '', card.dataset.search || ''];
       var link = card.querySelector('a[href]');
       var slug = link ? new URL(link.getAttribute('href'), window.location.origin).pathname.split('/').filter(Boolean).pop() || '' : '';
       return {card: card, index: index, title: title, region: region, slug: normaliseSearch(slug), words: normaliseSearch(text.join(' ') + ' ' + slug).split(' ')};
