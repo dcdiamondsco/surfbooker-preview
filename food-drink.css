@@ -213,6 +213,15 @@ body.food-venue-page {
   margin-bottom: 0;
 }
 
+.food-listing-list {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.food-listing-list li {
+  margin: 0 0 0.7rem;
+}
+
 .food-review-note {
   position: sticky;
   top: 24px;
