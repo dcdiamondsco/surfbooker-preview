@@ -21,7 +21,7 @@ def photo(slug, alt):
 def link(slug): return f'href="/accommodation/stays/{slug}/"'
 
 plain = ''.join(f'<a class="nearby-card has-guide-photo" {link(s)}><h3>{n}</h3>{photo(s, a)}</a>' for s, n, _, _, a in hotels)
-listing = ''.join(f'<a class="listing-card has-guide-photo" {link(s)}><div class="lc-body"><span class="badge listed">Listed on Surfbooker</span><span class="lc-meta">{k}</span><h3>{n}</h3><p>{d}</p><span class="lc-action">View accommodation</span></div>{photo(s, a)}</a>' for s, n, k, d, a in hotels)
+listing = ''.join(f'<a class="listing-card has-guide-photo" {link(s)}><div class="lc-body"><h3>{n}</h3><p>{d}</p><span class="lc-action">View accommodation</span></div>{photo(s, a)}</a>' for s, n, k, d, a in hotels)
 stay = ''.join(f'<a class="property-card" {link(s)}><div class="property-card-image">{photo(s, a)}</div><div class="property-card-copy"><h3>{n}</h3><span class="property-card-type">{k}</span></div></a>' for s, n, k, _, a in hotels)
 heading = 'Hotels at Fistral Beach'
 section = f'<section class="section" id="fistral-hotels" aria-labelledby="fistral-hotels-title">\n  <div class="shell">\n    <div class="section-head"><h2 id="fistral-hotels-title">{heading}</h2></div>\n    <div class="nearby-grid">{plain}</div>\n  </div>\n</section>\n\n'
