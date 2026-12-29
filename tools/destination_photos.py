@@ -22,7 +22,7 @@ url_token = re.compile(r'url\(\s*(["\']?)[^)]*?\1\s*\)')
 img_tag = re.compile(r'<img\b[^>]*>', re.I)
 href = re.compile(r'\bhref="([^"#]+)"')
 card = re.compile(
-    r'<(a|article|li)\b(?=[^>]*\bclass="[^"]*\b(?:plan-card|nearby-card|location-card|hire-card|place-card|image-card|guide-card|finder-card)\b)[^>]*>.*?</\1>', re.S)
+    r'<(a|article|li)\b(?=[^>]*\bclass="[^"]*\b(?:plan-card|nearby-card|location-card|hire-card|place-card|image-card|guide-card|finder-card|area-place)\b)[^>]*>.*?</\1>', re.S)
 
 def beach(route):
     match = beach_route.match(route)

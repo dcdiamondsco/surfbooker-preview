@@ -1,4 +1,27 @@
 {
+ "abersoch": {
+  "image": "/img/destinations/abersoch",
+  "sizes": [
+   [
+    480,
+    320
+   ],
+   [
+    800,
+    533
+   ],
+   [
+    1200,
+    800
+   ],
+   [
+    1600,
+    1067
+   ]
+  ],
+  "alt": "Boats moored in the blue bay at Abersoch",
+  "credit": "Photo: David Smith, Unsplash"
+ },
  "balevullin-tiree": {
   "image": "/img/lic-uk-destinations-balevullin-tiree",
   "sizes": [
@@ -936,19 +959,24 @@
   "credit": "Photo: Tim Glover, CC BY-SA 2.0, via Wikimedia Commons"
  },
  "manorbier": {
-  "image": "/img/lic-uk-destinations-manorbier",
+  "image": "/img/destinations/manorbier",
   "sizes": [
    [
     480,
-    360
+    320
    ],
    [
-    640,
-    480
+    800,
+    533
+   ],
+   [
+    1200,
+    800
    ]
   ],
-  "alt": "A lone figure at the water's edge on Manorbier beach on a calm grey day",
-  "credit": "Photo: Chris Allen, CC BY-SA 2.0, via Wikimedia Commons"
+  "alt": "Manorbier Bay from the coast path, with the sandy beach below",
+  "credit": "Photo: Dave Kelly, CC BY-SA 2.0, via Wikimedia Commons",
+  "position": "center 12%"
  },
  "marloes-sands": {
   "image": "/img/lic-uk-destinations-marloes-sands",
@@ -1810,19 +1838,24 @@
   "credit": "Photo: Willie Duffin, CC BY-SA 2.0, via Wikimedia Commons"
  },
  "whitesands": {
-  "image": "/img/lic-uk-destinations-whitesands",
+  "image": "/img/destinations/whitesands",
   "sizes": [
    [
     480,
-    360
+    270
    ],
    [
-    640,
-    480
+    800,
+    450
+   ],
+   [
+    1200,
+    675
    ]
   ],
-  "alt": "Whitesands Bay on a grey day with Carn Llidi rising behind the beach",
-  "credit": "Photo: Deborah Tilley, CC BY-SA 2.0, via Wikimedia Commons"
+  "alt": "Whitesands Bay under a blue sky, with surfers in the waves and the headland beyond",
+  "credit": "Photo: Gareth James, CC BY-SA 2.0, via Wikimedia Commons",
+  "position": "center 45%"
  },
  "widemouth-bay": {
   "image": "/img/lic-cornwall-widemouth-bay",
