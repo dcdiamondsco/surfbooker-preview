@@ -632,3 +632,7 @@
 @media (min-width: 701px) {
   :root:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.food-index-page main .food-areas .food-review-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 }
+/* Five beach guide regions in one row on a computer. */
+@media (min-width: 1000px) {
+  :root:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.food-index-page main .food-region-grid { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+}
