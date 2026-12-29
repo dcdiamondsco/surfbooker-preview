@@ -1,0 +1,210 @@
+{
+ "_note": "Photo behind each surf school's card. 'beach' uses that beach's photo from destination-photos.json; 'image' is the school's own photo or its own view of its beach. One photo per school, on every page.",
+ "barefoot-surf-school": {
+  "beach": "putsborough"
+ },
+ "big-blue-surf-school": {
+  "beach": "summerleaze"
+ },
+ "big-green-adventures": {
+  "beach": "crantock"
+ },
+ "breakers-surf-school": {
+  "beach": "trevaunance-cove"
+ },
+ "bude-surfing-experience": {
+  "beach": "summerleaze"
+ },
+ "cornish-wave": {
+  "beach": "towan-newquay"
+ },
+ "cornwall-surfing-academy": {
+  "beach": "holywell-bay"
+ },
+ "croyde-surf-hire": {
+  "image": "/img/img-7559-croyde-bay",
+  "sizes": [
+   [
+    480,
+    180
+   ],
+   [
+    800,
+    300
+   ],
+   [
+    1200,
+    450
+   ]
+  ],
+  "alt": "Croyde Bay and the village from the road above Down End"
+ },
+ "discovery-surf-school": {
+  "beach": "bigbury-on-sea"
+ },
+ "fistral-beach-surf-school": {
+  "beach": "fistral"
+ },
+ "global-boarders": {
+  "beach": "gwithian-godrevy"
+ },
+ "gwithian-academy-of-surfing": {
+  "beach": "gwithian-godrevy"
+ },
+ "harlyn-surf-school": {
+  "beach": "harlyn-bay"
+ },
+ "hayle-surf-school": {
+  "beach": "hayle-towans"
+ },
+ "ho-surf": {
+  "file": "/img/opt/images-ho-surf.webp",
+  "sizes": [
+   [
+    1600,
+    900
+   ]
+  ],
+  "alt": "Ho! Surf shopfront overlooking Westward Ho! Beach"
+ },
+ "lords-of-down-end": {
+  "image": "/img/guides-croyde-croyde-water-and-sand-ariel",
+  "sizes": [
+   [
+    480,
+    853
+   ],
+   [
+    800,
+    1423
+   ]
+  ],
+  "alt": "Aerial view of surfers in the water at Croyde Bay"
+ },
+ "newquay-activity-centre": {
+  "beach": "great-western"
+ },
+ "newquay-surfing-school": {
+  "beach": "great-western"
+ },
+ "nick-thorn-surf-coaching": {
+  "beach": "putsborough"
+ },
+ "north-devon-surf-school": {
+  "file": "/images/north-devon-surf-school.webp",
+  "sizes": [
+   [
+    2048,
+    1536
+   ]
+  ],
+  "alt": "North Devon Surf School premises beside Northam Burrows in Westward Ho!"
+ },
+ "oa-surf-club": {
+  "beach": "widemouth-bay"
+ },
+ "perranporth-surf-school": {
+  "beach": "perranporth"
+ },
+ "quiksilver-surf-school-newquay": {
+  "beach": "fistral"
+ },
+ "sennen-surfing-centre": {
+  "beach": "sennen-cove"
+ },
+ "st-ives-surf-school": {
+  "beach": "porthmeor"
+ },
+ "stoked-surf-school": {
+  "beach": "perranporth"
+ },
+ "surf-sanctuary": {
+  "beach": "fistral"
+ },
+ "surf-saunton": {
+  "image": "/img/img-7550",
+  "sizes": [
+   [
+    480,
+    640
+   ],
+   [
+    800,
+    1067
+   ],
+   [
+    1200,
+    1600
+   ]
+  ],
+  "alt": "Surf Saunton's Learn to Surf sign on the road to the beach"
+ },
+ "surf-south-west": {
+  "image": "/img/guides-croyde-croyde-water-and-sand-2",
+  "sizes": [
+   [
+    480,
+    600
+   ],
+   [
+    800,
+    1000
+   ],
+   [
+    1200,
+    1500
+   ]
+  ],
+  "alt": "Surfers walking out into the sea at Croyde Bay",
+  "position": "50% 85%"
+ },
+ "surfing-croyde-bay": {
+  "image": "/img/guides-croyde-croyde-water-and-sand-3",
+  "sizes": [
+   [
+    480,
+    320
+   ],
+   [
+    800,
+    533
+   ],
+   [
+    1200,
+    800
+   ]
+  ],
+  "alt": "Surfers in the shallows at Croyde Bay"
+ },
+ "surfing-woolacombe": {
+  "beach": "woolacombe"
+ },
+ "surfs-up-surf-school": {
+  "beach": "polzeath"
+ },
+ "tris-surf-shop": {
+  "beach": "porthtowan"
+ },
+ "walking-on-waves": {
+  "beach": "saunton"
+ },
+ "wavehunters": {
+  "beach": "polzeath"
+ },
+ "westcountry-surf-school": {
+  "beach": "watergate-bay"
+ },
+ "westward-waves-surf-school": {
+  "file": "/images/westward-waves-surf-school.webp",
+  "sizes": [
+   [
+    1550,
+    1328
+   ]
+  ],
+  "alt": "Westward Waves Surf School beachside van at Westward Ho!"
+ },
+ "woolacombe-surf-centre": {
+  "beach": "woolacombe"
+ }
+}
