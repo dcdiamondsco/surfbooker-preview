@@ -1,4 +1,5 @@
-// These Stripe prices are £9.99 a month and £99 a year, for accommodation and food and drink.
+// These Stripe prices are £9.99 a month and £99 a year, for food and drink only.
+// Accommodation is £19.99 a month or £199 a year and pays through listing-pages.js.
 // Every other business type is £4.99 a month or £49.99 a year and needs its own
 // Stripe prices before checkout can take payment for it.
 const PRICE_IDS = Object.freeze({
@@ -8,7 +9,6 @@ const PRICE_IDS = Object.freeze({
 
 // Keys match the business_type value on each listing form; values are the page to return to.
 const LISTING_PAGES = new Map([
-  ["accommodation", "/list-your-business/accommodation/"],
   ["food-drink", "/list-your-business/food-and-drink/"]
 ]);
 
