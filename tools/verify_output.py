@@ -57,7 +57,9 @@ for p in sorted(root.rglob('*')):
     if name.startswith('accommodation/stays/') and re.search(r'\bReview pending\b', text, re.I):
         head = text.split('</head>',1)[0]
         assert not re.search(r'\b(?:our review|reviewed by Surfbooker|Surfbooker review|reviews?\b)', head, re.I), p
-    assert text.count('id="main"') == 1 and text.count('href="#main"') == 1, p
+    assert text.count('id="main"') == 1, p
+    # 29 Dec 2026, David: no "Skip to content" button on any page.
+    assert 'href="#main"' not in text and 'skip to content' not in text.lower(), (p, 'skip link')
     # Stay cards link from the name and photo, with no "View stay" label (David, 29 Dec 2026).
     assert not re.search(r'>\s*View stay\s*<', text, re.I), p
     # 29 December 2026, David: no website addresses beside business names.

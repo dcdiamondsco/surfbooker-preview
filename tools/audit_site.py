@@ -144,8 +144,9 @@ def run(root, output, production):
         destination_page = rel.startswith(("guides/", "surf-lessons/", "surf-hire/", "surf-shops/"))
         if destination_page and re.search(r'class=["\'][^"\']*\b(?:dg-nav|dg-jump|dg-hero-intro|dg-hero-actions)\b', text, re.I):
             flags.append("legacy_destination_ui")
-        if destination_page and len(re.findall(r'href=["\']#main["\']', text, re.I)) != 1:
-            flags.append("skip_link_count")
+        # 29 Dec 2026, David: no "Skip to content" button on any page.
+        if re.search(r'href=["\']#main["\']', text, re.I):
+            flags.append("skip_link")
         if destination_page and re.search(r'\bcompare (?:surf schools|schools|surf shops|surf hire|surf lessons)\b', text, re.I):
             flags.append("comparison_positioning_review")
         dupes = sorted(i for i, n in Counter(p.ids).items() if n > 1)

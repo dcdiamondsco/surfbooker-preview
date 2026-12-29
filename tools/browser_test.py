@@ -70,7 +70,7 @@ with sync_playwright() as pw:
                 if(box.top<r.top-1||box.bottom>r.bottom+1)result.push('clipped');
                 if(loc&&(!loc.offsetHeight||loc.getBoundingClientRect().bottom>r.bottom+1))result.push('location');
               }
-              if(!document.querySelector('a[href="#main"]')||!document.querySelector('main#main'))result.push('skip');
+              if(document.querySelector('a[href="#main"]')||!document.querySelector('main#main'))result.push('skip');
               if([...document.images].some(i=>i.src.startsWith(location.origin+'/')&&i.complete&&!i.naturalWidth))result.push('image');
               return result
             }''')
