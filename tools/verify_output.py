@@ -62,6 +62,10 @@ for p in sorted(root.rglob('*')):
     assert not re.search(r'>\s*View stay\s*<', text, re.I), p
     # 29 December 2026, David: no website addresses beside business names.
     assert 'sb-domain' not in text, p
+    # No small label above the title on photo tiles, and region guides have a header photo (David, 29 Dec 2026).
+    assert not re.search(r'class="(?:status-pill|badge listed|nb-dist|lc-meta|property-card-reviewed|property-card-location|listing-topline)"', text), (p, 'label on a tile')
+    if '<header class="area-hero wales-hero"' in text:
+        assert re.search(r"\.area-hero\.wales-hero\{[^}]*url\('/(?!images/commons/generic-beach)[^']+'\)", text), (p, 'no header photo')
     if name == 'index.html':
         # Homepage destination tiles show the place name only (David, 29 Dec 2026).
         tiles = re.findall(r'<(li|article)\b[^>]*class="[^"]*\b(?:family-card|finder-card)\b[^>]*>(.*?)</\1>', text, re.S)
