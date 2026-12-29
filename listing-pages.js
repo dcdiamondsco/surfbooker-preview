@@ -48,7 +48,7 @@
     saving.textContent = billing === "yearly" ? "You save 17% versus monthly" : "Pay yearly and save 17%";
     const canPay = Boolean(paymentUrl());
     featuredButton.firstElementChild.textContent = canPay
-      ? "Pay £" + (billing === "yearly" ? yearly + " per year" : monthly + " per month")
+      ? "£" + (billing === "yearly" ? yearly + " per year" : monthly + " per month")
       : "Register interest";
     if (canPay) featuredButton.after(paymentNote);
     else paymentNote.remove();
