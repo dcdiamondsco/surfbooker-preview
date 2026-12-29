@@ -32,4 +32,4 @@ body .business-listing-hero .photo-hero-copy h1{color:#fff;text-shadow:0 2px 8px
 :root:not(#sb).listing-page .sb-site-footer{background:#fff!important;border:0!important;border-top:1px solid #d9dfdc!important;box-shadow:none!important}
 :root:not(#sb).listing-page .sb-site-footer *{color:#0f2a33!important}
 .plan-visit{margin-top:24px;padding-top:22px;border-top:1px solid rgba(255,255,255,.22)}.plan-visit p{margin:0 0 14px;font-weight:700;line-height:1.45;color:#fff}
-.featured .plan-visit .plan-action{box-sizing:border-box;background:transparent;border-color:#fff;color:#fff;text-decoration:none}.featured .plan-visit .plan-action:hover{background:#fff;color:var(--sb-ink)}.featured .plan-visit .plan-action:focus-visible{outline:3px solid var(--sb-cyan);outline-offset:3px}
+.plan-visit .plan-action{box-sizing:border-box;text-decoration:none}.plan-visit .plan-action:focus-visible{outline:3px solid #fff;outline-offset:3px}
