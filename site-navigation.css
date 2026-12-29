@@ -903,3 +903,33 @@ html body .dg-hero-media img[src*="/images/brand/"] { display: none !important; 
   :root:not(#sb, .listing-page):not(#sb):not(#sb) body main .has-school-photo > :not(.school-card-photo) { padding-left: 40px !important; padding-right: 40px !important; }
   :root:not(#sb, .listing-page):not(#sb):not(#sb) body main :is(.listing-grid, .listings-grid, .provider-grid):has(> .has-school-photo) { row-gap: 14px !important; }
 }
+
+/* 29 Dec 2026, David: every place linked near the bottom of a page shows its photo, under the name. */
+:root:not(#sb, .listing-page) body .has-guide-photo > img:last-child { order: 9 !important; margin-top: auto !important; }
+:root:not(#sb, .listing-page) body main a.has-guide-photo > :is(.lc-body, .property-card-copy, small):has(+ img) { margin-bottom: 14px !important; flex: 0 0 auto !important; }
+:root:not(#sb, .listing-page) body main .base-link-grid:has(> .has-guide-photo) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)) !important; gap: 24px 32px !important; }
+:root:not(#sb, .listing-page) body main .base-link.has-guide-photo { justify-content: flex-start !important; min-height: 0 !important; }
+:root:not(#sb, .listing-page) body main .regional-trip-routes .nearby-grid { margin-top: 24px !important; }
+:root:not(#sb, .listing-page) body .sb-accommodation-crosslink.has-place-photo { display: block !important; }
+:root:not(#sb, .listing-page) body .sb-accommodation-crosslink.has-place-photo > span { display: block; margin-bottom: 6px; }
+:root:not(#sb, .listing-page) body .sb-accommodation-crosslink.has-place-photo > a { display: block; max-width: 400px; }
+:root:not(#sb, .listing-page) body .sb-accommodation-crosslink.has-place-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin-top: 14px; }
+@media (max-width: 700px) {
+  :root:not(#sb, .listing-page) body main :is(.base-link-grid, .regional-trip-routes .nearby-grid):has(> .has-guide-photo) { grid-template-columns: minmax(0, 1fr) !important; }
+  :root:not(#sb, .listing-page) body .sb-accommodation-crosslink.has-place-photo > a { max-width: none; }
+  :root:not(#sb, .listing-page) body .sb-accommodation-crosslink.has-place-photo img { width: 100vw !important; max-width: none !important; margin-left: calc(50% - 50vw) !important; }
+}
+:root:not(#sb, .listing-page) body main .nearby-grid:has(> .has-guide-photo) { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 24px 32px !important; align-items: stretch !important; }
+:root:not(#sb, .listing-page):not(#sb) body main :is(.info-grid, .dg-rows, .fact-grid) + h3:has(+ .nearby-grid) { margin: 40px 0 14px !important; }
+:root:not(#sb, .listing-page) body main .listing-grid:has(> .has-guide-photo) { align-items: stretch !important; }
+:root:not(#sb, .listing-page) body main .listing-card.has-guide-photo { height: 100% !important; }
+@media (min-width: 701px) {
+  :root:not(#sb, .listing-page):not(#sb) body main .listing-card.has-guide-photo > .lc-body { padding-left: 0 !important; padding-right: 0 !important; }
+}
+@media (max-width: 700px) {
+  :root:not(#sb, .listing-page) body main .nearby-grid:has(> .has-guide-photo) { grid-template-columns: minmax(0, 1fr) !important; }
+}
+:root:not(#sb, .listing-page) body main .coverage-grid:has(> .has-guide-photo) { align-items: stretch !important; }
+@media (max-width: 700px) {
+  :root:not(#sb, .listing-page) body main .coverage-grid:has(> .has-guide-photo) { grid-template-columns: minmax(0, 1fr) !important; }
+}

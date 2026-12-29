@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 photos = json.loads(Path('data/guide-card-photos.json').read_text())
-guide_card = re.compile(r'(<a class="(?:plan-card|nearby-card))(" href="(/guides/[^"#]+/|/surf-(?:lessons|hire)/(?:[^"#]+/)?)"[^>]*>)((?:(?!</a>).)*)(</a>)', re.S)
+guide_card = re.compile(r'(<a class="(?:plan-card|nearby-card))(" href="(/guides/[^"#]+/|/surf-(?:lessons|hire)/(?:[^"#]+/)?)(?:#[^"]*)?"[^>]*>)((?:(?!</a>).)*)(</a>)', re.S)
 img_src = re.compile(r'<img\b[^>]*?\bsrc="([^"]+)"', re.I)
 
 def photo_key(path):

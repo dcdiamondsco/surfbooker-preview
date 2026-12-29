@@ -9,6 +9,7 @@ from release_indexing import NOINDEX_META, NOINDEX_PAGES
 from guide_photos import add_guide_photos
 from destination_photos import add_destination_photos
 from school_photos import add_school_photos
+from place_photos import add_place_photos
 
 os.chdir(Path(__file__).resolve().parents[1])
 origin = 'https://surfbooker.com'
@@ -210,7 +211,7 @@ def build(out):
             urls.append(route)
         for old,new in aliases.items():
             if old in s: s=s.replace(old,new)
-        s=add_school_photos(add_destination_photos(name,add_guide_photos(name,render(name,s,route))))
+        s=add_school_photos(add_place_photos(add_destination_photos(name,add_guide_photos(name,render(name,s,route)))))
         check(name,s)
         dest.write_text(s)
     if rendered_noindex != NOINDEX_PAGES:
