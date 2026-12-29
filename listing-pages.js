@@ -1,5 +1,5 @@
 (() => {
-  // Stripe Payment Links, keyed by the Featured price shown on the page.
+  // Stripe Payment Links, keyed by the Premium price shown on the page.
   // A price with no link falls back to registering interest through the form.
   const PAYMENT_LINKS = {
     "4.99": "https://buy.stripe.com/aFa6oH5Bz3iRe8OdlR8og00",
@@ -12,7 +12,7 @@
   const form = document.getElementById("school-listing-enquiry-form");
   const status = document.getElementById("school-listing-enquiry-status");
   const prefill = new URLSearchParams(window.location.search);
-  // Each page sets its own Featured prices on the .plan-grid element.
+  // Each page sets its own Premium prices on the .plan-grid element.
   const { monthly, yearly } = document.querySelector(".plan-grid").dataset;
   const region = prefill.get("region") || "";
   if (/^[A-Za-z -]{2,40}$/.test(region)) form.elements.namedItem("region").value = region.replace(/-/g, " ");
@@ -35,9 +35,6 @@
     url.searchParams.set("client_reference_id", businessType);
     return url.href;
   };
-  const paymentNote = document.createElement("p");
-  paymentNote.className = "plan-payment-note";
-  paymentNote.textContent = "Secure payment by Stripe. Renews automatically until you cancel.";
   let pendingListing = false;
   let selectedPlan = "standard";
   let billing = "monthly";
@@ -52,10 +49,8 @@
     featuredButton.firstElementChild.textContent = canPay
       ? "£" + (billing === "yearly" ? yearly + " per year" : monthly + " per month")
       : "Register interest";
-    if (canPay) featuredButton.after(paymentNote);
-    else paymentNote.remove();
     note.innerHTML = selectedPlan === "featured"
-      ? "<strong>Featured profile selected: £" + (billing === "yearly" ? yearly + " per year" : monthly + " per month") + ".</strong> Tell us about your business below. Online payments are paused. Leave your details to register interest without paying."
+      ? "<strong>Premium listing selected: £" + (billing === "yearly" ? yearly + " per year" : monthly + " per month") + ".</strong> Tell us about your business below. Online payments are paused. Leave your details to register interest without paying."
       : "<strong>Standard listing selected.</strong> Tell us about your business below.";
   };
   const choose = (plan) => {
@@ -72,7 +67,7 @@
   }));
   cards.forEach((card) => {
     card.addEventListener("click", (event) => { 
-      if (event.target.closest("button")) return;
+      if (event.target.closest("button, a")) return;
       // Only the button itself leaves for the payment page.
       if (card.dataset.plan === "featured" && paymentUrl()) return;
       choose(card.dataset.plan);
@@ -97,7 +92,7 @@
       const response = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: encode(data) });
       if (!response.ok) throw new Error("Submission failed");
       status.textContent = data.listing_plan === "featured"
-        ? "Thanks. We’ve received your interest in a Featured profile. No payment was taken."
+        ? "Thanks. We’ve received your interest in a Premium listing. No payment was taken."
         : "Thanks. Your free listing has been received for review.";
       selectedPlan = "standard";
       billing = "monthly";
