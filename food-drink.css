@@ -449,24 +449,6 @@ body.food-venue-page {
   max-width: 900px;
 }
 
-.food-faq details {
-  border: 1px solid var(--food-line);
-  border-radius: 16px;
-  background: var(--food-white);
-}
-
-.food-faq summary {
-  cursor: pointer;
-  padding: 20px 22px;
-  font-weight: 700;
-}
-
-.food-faq details p {
-  margin: 0;
-  padding: 0 22px 22px;
-  color: var(--food-muted);
-  line-height: 1.65;
-}
 
 .food-enquiry {
   padding: 76px 0;
@@ -705,3 +687,8 @@ body.food-venue-page {
   .food-own-business a { display: block; }
   .food-venue-page .food-review-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Questions and answers are always open (David, 29 Dec 2026). */
+.food-faq { gap: 24px; }
+.food-qa h3 { margin: 0 0 6px; font-size: 1.1rem; line-height: 1.35; }
+.food-qa p { margin: 0; line-height: 1.65; }
