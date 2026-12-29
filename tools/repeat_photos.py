@@ -49,8 +49,10 @@ def page_photos(text):
     start = text.index('<body')
     found, cards = [], []
     hero = hero_style.search(text[:start])
-    # Some guides set the same header photo again on the body tag.
-    if hero and '--hero-image' not in text[start:text.index('>', start)]: found.append((0, 0, key(hero[1]), False, None))
+    if hero:
+        found.append((0, 0, key(hero[1]), False, None))
+        # The header rule wins over an older photo named on the body tag.
+        start = text.index('>', start)
     for match in token.finditer(text, start):
         if match['tag']:
             if match['close']:

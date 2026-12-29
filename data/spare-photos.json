@@ -1689,6 +1689,21 @@
     ],
     "alt": "Clevedon seafront",
     "source": "images/commons/clevedon/140508104.webp"
+   },
+   {
+    "image": "/img/spare/clevedon-2",
+    "sizes": [
+     [
+      480,
+      320
+     ],
+     [
+      960,
+      640
+     ]
+    ],
+    "alt": "The seafront at Clevedon",
+    "source": "images/commons/clevedon/106101352.webp"
    }
   ],
   "coldingham-bay": [
@@ -11012,7 +11027,8 @@
   "img/stay-cards/yha-manorbier-29dec": "images/commons/manorbier/137114478",
   "img/stay-cards/yha-st-davids-29dec": "images/commons/whitesands/144900394",
   "img/stay-cards/yha-whitby": "images/commons/whitby/148125667",
-  "img/stay-cards/york-house-hotel": "images/commons/eastbourne/124663483"
+  "img/stay-cards/york-house-hotel": "images/commons/eastbourne/124663483",
+  "img/spare/clevedon-2": "images/commons/clevedon/106101352"
  },
  "place": {
   "guides/_licensed-images/cornwall/constantine-bay": "constantine-bay",
@@ -12065,6 +12081,7 @@
   "img/stay-cards/cavendish-hotel": "eastbourne",
   "img/stay-cards/the-albert": "scarborough-north-bay",
   "img/stay-cards/the-st-leonards-guesthouse": "shanklin",
-  "img/stay-cards/the-swiss-cottage": "shanklin"
+  "img/stay-cards/the-swiss-cottage": "shanklin",
+  "images/commons/clevedon/106101352": "clevedon"
  }
 }
