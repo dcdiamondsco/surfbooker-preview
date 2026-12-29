@@ -1357,3 +1357,10 @@ a.property-card:hover {
 .accommodation-hero > img, .property-card-image > img {
   filter: brightness(1.04) contrast(1.02) saturate(.98);
 }
+
+/* Area stay pages: one entry per place, words first, photo beside (below on phones) */
+.area-place{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;margin:44px 0}
+.area-place h3{margin:0 0 10px}
+.area-place p{margin:0}
+.area-place-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2!important;object-fit:cover}
+@media (max-width:700px){.area-place{grid-template-columns:minmax(0,1fr);gap:16px;margin:36px 0}.area-place-photo{margin:0 calc(50% - 50vw)}}
