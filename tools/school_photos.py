@@ -7,7 +7,7 @@ A school's hire cards use the same photo. The look is in site-navigation.css.
 Each tile shows only the business name, at the bottom of the photo (David, 29 Dec 2026).
 Surf schools, hire and shops with no page of their own get the same tile, not a plain
 text row; data/business-photos.json says which photo when it is not the page's beach.
-Their details stay on the page as plain text under the tile.
+No address or details under the tile either (David, 29 Dec 2026).
 """
 import json, re
 from html import escape, unescape
@@ -23,9 +23,9 @@ businesses = json.loads((Path(__file__).resolve().parents[1] / 'data/business-ph
 del businesses['_note']
 row = re.compile(
     r'<div class="dg-row">\s*<div><h3>(?P<name>(?:(?!</h3>).)*)</h3><span class="dg-row-type">(?P<type>[^<]*)</span></div>\s*'
-    r'(?:<span></span>\s*)?(?:<p>(?P<text>(?:(?!</p>).)*)</p>\s*)?</div>'
+    r'(?:<span></span>\s*)?(?:<p>(?:(?!</p>).)*</p>\s*)?</div>'
     r'|<div class="dg-row business-row"><div class="business-tile has-school-photo"><img\b[^>]*><div class="school-card-copy"><h3>(?P<name2>(?:(?!</h3>).)*)</h3></div></div>'
-    r'(?:<p>(?P<text2>(?:(?!</p>).)*)</p>)?</div>', re.S)
+    r'(?:<p>(?:(?!</p>).)*</p>)?</div>', re.S)
 surf_type = re.compile(r'^(?!caf|coffee).*(?:surf|hire|watersport|paddleboard|beach shop)', re.I)
 page_beach = re.compile(r'(?:guides|surf-lessons|surf-hire|surf-shops/[a-z-]+)/([a-z-]+)/index\.html$')
 
@@ -75,11 +75,11 @@ def add_business_photos(route, text):
     place = page_beach.search(route)
     place = place and aliases.get(place[1], place[1])
     def tile(match):
-        name, details = match['name'] or match['name2'], match['text'] or match['text2']
+        name = match['name'] or match['name2']
         if match['type'] and not surf_type.search(unescape(match['type'])): return match[0]
         photo = businesses.get(unescape(name), place)
         if photo not in schools and photo not in beaches: raise ValueError(('no photo for business', route, name))
         return (f'<div class="dg-row business-row"><div class="business-tile has-school-photo">{photo_tag(photo)}'
-                f'<div class="school-card-copy"><h3>{name}</h3></div></div>' + (f'<p>{details}</p>' if details else '') + '</div>')
+                f'<div class="school-card-copy"><h3>{name}</h3></div></div></div>')
     text = row.sub(tile, text)
     return re.sub(r'<div class="dg-rows">(?=\s*<div class="dg-row business-row">)', '<div class="dg-rows business-tiles">', text)
