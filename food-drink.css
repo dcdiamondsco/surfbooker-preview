@@ -686,3 +686,22 @@ body.food-venue-page {
   }
 
 }
+
+/* David, 29 Dec 2026: the Instow Arms header shows the lower part of the photo
+   (terrace, umbrellas and lights), not the sky and roof. */
+.instow-arms-page .food-hero > img { object-position: center 88%; }
+
+/* 29 Dec 2026: venue pages. One text column, photo tiles at the end three across. */
+.food-venue-page .food-review-grid { display: block; }
+.food-venue-page .food-prose, .food-venue-page .food-section-heading { max-width: 760px; }
+.food-venue-page .food-prose + .food-gallery-grid,
+.food-venue-page .food-prose + .food-order-grid,
+.food-venue-page .food-prose + .food-review-card-grid { margin-top: 28px; }
+.food-venue-page .food-review-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.food-own-business { margin: 0 !important; padding: 32px 0 0 !important; }
+.food-own-business a { display: inline-block; box-sizing: border-box; padding: 15px 28px; font-weight: 700; font-size: 17px; line-height: 1.3; text-align: center; text-decoration: none; }
+.food-area-link { margin-top: 24px; }
+@media (max-width: 700px) {
+  .food-own-business a { display: block; }
+  .food-venue-page .food-review-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
