@@ -33,7 +33,6 @@ NOINDEX_PAGES = frozenset({
     'accommodation/stays/the-beach-house-widemouth-bay/index.html',
     'accommodation/stays/the-beachcomber-gwithian/index.html',
     'accommodation/stays/the-cottage-hotel-st-agnes/index.html',
-    'accommodation/stays/the-fort-inn-rooms/index.html',
     'accommodation/stays/the-garrack-hotel/index.html',
     'accommodation/stays/the-godrevy-beach-hotel/index.html',
     'accommodation/stays/the-granary/index.html',

@@ -22,7 +22,7 @@ origin = 'https://surfbooker.com'
 # campsite are separate and stay live.
 # 20 December 2026, David: hold The Worm's Head (Rhossili) while its rooms are
 # unavailable. Worm's Head the headland stays live.
-hold = re.compile(r'fistral[\W_]*beach[\W_]*hotel|esplanade[\W_]*hotel|new[\W_]*dawn|boringdon[\W_]*hall|budock[\W_]*vean|carrick[\W_]*dhu[\W_]*holiday[\W_]*park|emmaus[\W_]*guest[\W_]*house|mount[\W_]*haven[\W_]*hotel|carn[\W_]*llidi[\W_]*lleithyr|lleithyr[\W_]*farm|priory[\W_]*view|soar[\W_]*mill[\W_]*cove[\W_]*hotel|worms[\W_]*head[\W_]*hotel', re.I)
+hold = re.compile(r'fistral[\W_]*beach[\W_]*hotel|esplanade[\W_]*hotel|new[\W_]*dawn|boringdon[\W_]*hall|budock[\W_]*vean|carrick[\W_]*dhu[\W_]*holiday[\W_]*park|emmaus[\W_]*guest[\W_]*house|mount[\W_]*haven[\W_]*hotel|carn[\W_]*llidi[\W_]*lleithyr|lleithyr[\W_]*farm|priory[\W_]*view|soar[\W_]*mill[\W_]*cove[\W_]*hotel|worms[\W_]*head[\W_]*hotel|hotel[\W_]*california|fort[\W_]*inn[\W_]*rooms', re.I)
 photo = '/img/lic-cornwall-fistral-beach-1200.webp'
 def check(name, value):
     match = hold.search(unquote(unescape(value)))
