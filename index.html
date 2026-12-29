@@ -861,6 +861,18 @@
     }
   .trip-intro-link { color: #06788A; font-weight: 400; text-decoration: none; }
   .trip-intro-link:hover { text-decoration: underline; }
+  /* Gentle tonal adjustment to the existing category photographs. */
+    .category-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background-image: inherit;
+      background-size: cover;
+      background-position: inherit;
+      filter: brightness(1.04) contrast(1.02) saturate(.98);
+      pointer-events: none;
+    }
   </style>
 
   <script type="application/ld+json">

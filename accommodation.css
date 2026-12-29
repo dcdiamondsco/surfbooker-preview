@@ -1352,3 +1352,8 @@ a.property-card:hover {
   height: 100%;
   object-fit: cover;
 }
+
+/* Subtle tonal adjustment for accommodation photography. */
+.accommodation-hero > img, .property-card-image > img {
+  filter: brightness(1.04) contrast(1.02) saturate(.98);
+}

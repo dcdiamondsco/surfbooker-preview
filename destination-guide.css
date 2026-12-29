@@ -213,3 +213,8 @@ a.nearby-card:hover { background: rgba(255, 255, 255, 0.12); }
 @media (max-width:700px) {
   .section-head p, .prose { font-size: 1rem; }
 }
+
+/* Subtle tonal adjustment for destination photography. */
+.dg-hero-media > img, .nearby-card > img {
+  filter: brightness(1.04) contrast(1.02) saturate(.98);
+}
