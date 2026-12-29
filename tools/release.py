@@ -123,8 +123,12 @@ rnli_link = re.compile(r'https://rnli\.org/(?:find-my-nearest/lifeguarded-beache
 featured_websites = {}
 
 # Stays with a "Visit the official website" link in the header photo, as on the
-# Esplanade and Fistral Beach Hotel pages (David asked for Rwts, 28 Dec 2026).
-official_sites = {'accommodation/stays/rwts-rooms-and-resto/index.html': 'https://www.rwts.uk/'}
+# Esplanade and Fistral Beach Hotel pages (David asked for Rwts, 28 Dec 2026,
+# and Newberry Beach Lodge, 29 Dec 2026).
+official_sites = {
+    'accommodation/stays/rwts-rooms-and-resto/index.html': 'https://www.rwts.uk/',
+    'accommodation/stays/newberry-beach-lodge/index.html': 'https://www.newberrybeachlodge.co.uk/',
+}
 
 def keep_or_strip_link(name, credit_links, match):
     url = match[1]
