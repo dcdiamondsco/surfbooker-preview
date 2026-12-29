@@ -7,7 +7,7 @@ from urllib.parse import unquote
 from html import unescape
 from release_validation import local_target, page_references, unlabelled_form_controls
 from destination_photos import add_destination_photos
-from school_photos import add_school_photos
+from school_photos import add_business_photos, add_school_photos
 from place_photos import add_place_photos
 from release_indexing import NOINDEX_META, NOINDEX_PAGES
 root = Path('dist')
@@ -90,6 +90,8 @@ for p in sorted(root.rglob('*')):
     assert add_destination_photos(name, text) == text, (p, 'beach photo differs from data/destination-photos.json')
     # Every surf school card sits on its beach photo (David, 29 Dec 2026).
     assert add_school_photos(text) == text, (p, 'school card differs from data/school-photos.json')
+    # Surf schools, hire and shops with no page are photo tiles too, not plain text rows (David, 29 Dec 2026).
+    assert add_business_photos(name, text) == text, (p, 'surf business without its photo tile')
     # Every place linked near the bottom of a page shows its photo (David, 29 Dec 2026).
     assert add_place_photos(text) == text, (p, 'place link without a photo')
     # Stay pages describe the place in paragraphs, with no fact list (David, 28 Dec 2026).

@@ -3,24 +3,34 @@
 data/school-photos.json names one photo per school, used on every page: the photo
 of a beach where it teaches (from data/destination-photos.json), or the school's own.
 A school's hire cards use the same photo. The look is in site-navigation.css.
+
+Each tile shows only the business name, at the bottom of the photo (David, 29 Dec 2026).
+Surf schools, hire and shops with no page of their own get the same tile, not a plain
+text row; data/business-photos.json says which photo when it is not the page's beach.
+Their details stay on the page as plain text under the tile.
 """
 import json, re
-from html import escape
+from html import escape, unescape
 from pathlib import Path
-from destination_photos import file, photos as beaches, srcset
+from destination_photos import aliases, file, photos as beaches, srcset
 
 schools = json.loads((Path(__file__).resolve().parents[1] / 'data/school-photos.json').read_text())
 del schools['_note']
 card_open = re.compile(r'<(a|article|div)\b[^>]*\bclass="(?:listing-card|provider-card)\b[^"]*"[^>]*>')
 school_link = re.compile(r'\bhref="/(surf-schools|surf-hire/providers)/([a-z0-9-]+)/"')
-old_photo = re.compile(
-    r'\s*(?:<div class="(?:lc-media|listing-image-wrap)[^"]*">(?:(?!</?div\b).)*</div>'
-    r'|<img\b[^>]*\bclass="(?:school-listing-image|provider-image|school-card-photo)"[^>]*>)', re.S)
-
-copy_box = re.compile(r'\s*<div class="(?:lc-body|listing-card-body|school-listing-content|provider-body|school-card-copy)\b')
+heading = re.compile(r'<(h[2-4])\b[^>]*>(.*?)</\1>', re.S)
+businesses = json.loads((Path(__file__).resolve().parents[1] / 'data/business-photos.json').read_text())
+del businesses['_note']
+row = re.compile(
+    r'<div class="dg-row">\s*<div><h3>(?P<name>(?:(?!</h3>).)*)</h3><span class="dg-row-type">(?P<type>[^<]*)</span></div>\s*'
+    r'(?:<span></span>\s*)?(?:<p>(?P<text>(?:(?!</p>).)*)</p>\s*)?</div>'
+    r'|<div class="dg-row business-row"><div class="business-tile has-school-photo"><img\b[^>]*><div class="school-card-copy"><h3>(?P<name2>(?:(?!</h3>).)*)</h3></div></div>'
+    r'(?:<p>(?P<text2>(?:(?!</p>).)*)</p>)?</div>', re.S)
+surf_type = re.compile(r'^(?!caf|coffee).*(?:surf|hire|watersport|paddleboard|beach shop)', re.I)
+page_beach = re.compile(r'(?:guides|surf-lessons|surf-hire|surf-shops/[a-z-]+)/([a-z-]+)/index\.html$')
 
 def photo_tag(slug):
-    entry = schools[slug]
+    entry = schools.get(slug) or {'beach': slug}
     photo = beaches[entry['beach']] if 'beach' in entry else entry
     width, height = photo['sizes'][-1]
     if 'file' in photo:
@@ -50,14 +60,26 @@ def add_school_photos(text):
             # Hire-only businesses are not surf schools.
             if link[1] == 'surf-hire/providers': continue
             raise ValueError(('no photo for surf school', link[2]))
-        opening = match[0]
-        if 'has-school-photo' not in opening:
-            opening = opening.replace('class="', 'class="has-school-photo ', 1)
-            opening = re.sub(r'class="has-school-photo ([^"]*)"', r'class="\1 has-school-photo"', opening)
-        body = old_photo.sub('', text[match.end():end], count=1)
-        if not copy_box.match(body):
-            close = f'</{match[1]}>'
-            body = f'<div class="school-card-copy">{body.removesuffix(close)}</div>{close}'
-        out += [text[done:match.start()], opening, photo_tag(link[2]), body]
+        title = heading.search(text, match.start(), end)
+        if not title: raise ValueError(('surf school card without a name', link[2]))
+        name = title[2].strip().replace('Hire Surf Hire', 'Hire')
+        kind = re.search(r'class="([a-z]+-card)', match[0])[1]
+        out += [text[done:match.start()],
+                f'<a class="{kind} has-school-photo" href="/{link[1]}/{link[2]}/">{photo_tag(link[2])}'
+                f'<div class="school-card-copy"><{title[1]}>{name}</{title[1]}></div></a>']
         done = end
     return ''.join(out) + text[done:]
+
+def add_business_photos(route, text):
+    """Safe to run twice: a finished page is unchanged."""
+    place = page_beach.search(route)
+    place = place and aliases.get(place[1], place[1])
+    def tile(match):
+        name, details = match['name'] or match['name2'], match['text'] or match['text2']
+        if match['type'] and not surf_type.search(unescape(match['type'])): return match[0]
+        photo = businesses.get(unescape(name), place)
+        if photo not in schools and photo not in beaches: raise ValueError(('no photo for business', route, name))
+        return (f'<div class="dg-row business-row"><div class="business-tile has-school-photo">{photo_tag(photo)}'
+                f'<div class="school-card-copy"><h3>{name}</h3></div></div>' + (f'<p>{details}</p>' if details else '') + '</div>')
+    text = row.sub(tile, text)
+    return re.sub(r'<div class="dg-rows">(?=\s*<div class="dg-row business-row">)', '<div class="dg-rows business-tiles">', text)
