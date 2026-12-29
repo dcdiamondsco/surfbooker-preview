@@ -612,3 +612,9 @@
     text-align: left;
   }
 }
+
+/* Each venue title sits close to its own photo, clear of the photo above (David, 29 Dec 2026).
+   The repeated :not(#sb) outranks the shared card rules in site-navigation.css. */
+:root:not(#sb):not(#sb):not(#sb) body.food-index-page main .food-review-card-copy { padding-bottom: 8px !important; }
+:root:not(#sb):not(#sb):not(#sb) body.food-index-page main .food-review-card h3 { margin: 0 !important; line-height: 1.2 !important; }
+:root:not(#sb):not(#sb):not(#sb) body.food-index-page main .food-review-card-grid { row-gap: 40px !important; }
