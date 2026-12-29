@@ -90,6 +90,24 @@
  "nick-thorn-surf-coaching": {
   "beach": "putsborough"
  },
+ "north-coast-watersports-guided-trips": {
+  "image": "/img/melvich-bay-waves",
+  "sizes": [
+   [
+    480,
+    282
+   ],
+   [
+    800,
+    470
+   ],
+   [
+    1024,
+    602
+   ]
+  ],
+  "alt": "Waves rolling into Melvich Bay, seen from the dunes"
+ },
  "north-devon-surf-school": {
   "file": "/images/north-devon-surf-school.webp",
   "sizes": [
