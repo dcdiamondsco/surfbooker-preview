@@ -64,3 +64,17 @@ http://www.surfbooker.co.uk/* https://surfbooker.com/:splat 301!
 /accommodation/stays/driftwood-spars-rooms/* /accommodation/stays/the-driftwood-spars-rooms/ 301!
 /accommodation/stays/driftwood-spars-rooms /accommodation/stays/the-driftwood-spars-rooms/ 301!
 # end removed stays
+
+# Permanently closed food and drink venues (29 Dec 2026)
+/food-drink/appledore/jack-sprats/* /food-drink/appledore/ 301!
+/food-drink/appledore/jack-sprats/ /food-drink/appledore/ 301!
+/food-drink/appledore/jack-sprats /food-drink/appledore/ 301!
+/food-drink/bideford/bridgeland-street-cafe/* /food-drink/bideford/ 301!
+/food-drink/bideford/bridgeland-street-cafe/ /food-drink/bideford/ 301!
+/food-drink/bideford/bridgeland-street-cafe /food-drink/bideford/ 301!
+/food-drink/bideford/crabby-dicks/* /food-drink/bideford/ 301!
+/food-drink/bideford/crabby-dicks/ /food-drink/bideford/ 301!
+/food-drink/bideford/crabby-dicks /food-drink/bideford/ 301!
+/food-drink/bideford/the-anchor/* /food-drink/bideford/ 301!
+/food-drink/bideford/the-anchor/ /food-drink/bideford/ 301!
+/food-drink/bideford/the-anchor /food-drink/bideford/ 301!

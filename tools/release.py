@@ -236,7 +236,14 @@ def build(out):
             if not (out/new.lstrip('/')).exists() or old.rstrip('/*')+'/' in urls:
                 raise ValueError(rule)
     shutil.copyfile('vendor/leaflet/LICENSE',out/'vendor/leaflet/LICENSE')
-    xml='<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{origin}{escape(u)}</loc></url>\n' for u in urls)+'</urlset>\n'
+    def lastmod_for(route):
+        rel = 'index.html' if route == '/' else route.strip('/') + '/index.html'
+        try:
+            stamp = subprocess.check_output(['git','log','-1','--format=%cs','--',rel], text=True).strip()
+        except (subprocess.CalledProcessError, FileNotFoundError):
+            stamp = ''
+        return stamp or '2026-12-29'
+    xml='<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{origin}{escape(u)}</loc><lastmod>{lastmod_for(u)}</lastmod></url>\n' for u in urls)+'</urlset>\n'
     check('sitemap',xml)
     (out/'sitemap.xml').write_text(xml)
     print(len(urls),'URLs,',len(moves),'converted redirects')

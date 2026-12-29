@@ -17,7 +17,7 @@ ASSETS = ('images/food-drink/westward-ho/morans/', 'images/accommodation/propert
 
 # Wording about a held page that sits outside a card or list row: page, text, replacement.
 LEFTOVERS = [
-    ('food-drink/westward-ho/index.html', ' Morans does Thai food and cocktails, and The Pier House', ' and The Pier House'),
+    ('food-drink/westward-ho/index.html', ' Morans does Thai food and cocktails, and The Pier House is where we go for a special occasion. The rest of the village list covers fish and chips, pizza, a golf-club restaurant, a tiki bar and the village pubs.', ' and The Pier House is where we go for a special occasion. The rest of the village list covers fish and chips, pizza, a golf-club restaurant, a tiki bar and the village pubs.'),
     ('food-drink/westward-ho/index.html', 'to pub food, Thai and a clifftop table', 'to pub food and a clifftop table'),
     ('food-drink/westward-ho/index.html', ',{"@type":"ListItem","position":5,"name":"Morans","url":"https://surfbooker.com/food-drink/westward-ho/morans/"}', ''),
 ]
