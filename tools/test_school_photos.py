@@ -1,6 +1,6 @@
 import unittest
 from destination_photos import file, photos
-from school_photos import add_school_photos
+from school_photos import add_business_photos, add_school_photos
 
 class SchoolPhotos(unittest.TestCase):
     def test_plain_card_gets_its_beach_photo_once(self):
@@ -9,24 +9,37 @@ class SchoolPhotos(unittest.TestCase):
         self.assertIn(file(photos['towan-newquay'], 800), out)
         self.assertEqual(add_school_photos(out), out)
 
-    def test_old_photo_is_replaced_and_text_kept(self):
+    def test_tile_shows_only_the_name(self):
         html = ('<div class="listing-card static-listing-card">\n<div class="listing-image-wrap">\n<img src="/old.jpg" alt="Old"></div>'
-                '<div class="listing-card-body"><div><h3>OA</h3></div><a href="/surf-schools/oa-surf-club/">View</a></div></div><p>After</p>')
+                '<div class="listing-card-body"><div><h3>OA</h3><p>Blurb</p></div><a href="/surf-schools/oa-surf-club/">View</a></div></div><p>After</p>')
         out = add_school_photos(html)
         self.assertNotIn('old.jpg', out)
-        self.assertIn('<h3>OA</h3>', out)
-        self.assertTrue(out.endswith('</div></div><p>After</p>'))
+        self.assertNotIn('Blurb', out)
+        self.assertNotIn('View', out)
+        self.assertTrue(out.startswith('<a class="listing-card has-school-photo" href="/surf-schools/oa-surf-club/">'))
+        self.assertTrue(out.endswith('<h3>OA</h3></div></a><p>After</p>'))
         self.assertEqual(out.count('<img'), 1)
+        self.assertEqual(add_school_photos(out), out)
 
     def test_own_photo_and_other_businesses(self):
         self.assertIn('/images/north-devon-surf-school.webp', add_school_photos(
-            '<article class="listing-card"><a href="/surf-schools/north-devon-surf-school/">View</a></article>'))
-        loose = add_school_photos('<article class="listing-card"><h3>Discovery</h3><p>Text</p><a href="/surf-schools/discovery-surf-school/">View</a></article>')
-        self.assertIn('<div class="school-card-copy"><h3>', loose)
-        self.assertTrue(loose.endswith('</a></div></article>'))
-        self.assertEqual(add_school_photos(loose), loose)
+            '<article class="listing-card"><h3>NDSS</h3><a href="/surf-schools/north-devon-surf-school/">View</a></article>'))
         cafe = '<article class="listing-card"><img src="/cafe.webp" alt="Cafe"><h3>Cafe</h3></article>'
         self.assertEqual(add_school_photos(cafe), cafe)
+
+    def test_plain_rows_become_tiles(self):
+        plain = ('<div class="dg-rows">\n  <div class="dg-row">\n    <div><h3>{}</h3><span class="dg-row-type">{}</span></div>\n'
+                 '    <span></span>\n    <p>Details</p>\n  </div>\n</div>')
+        page = 'surf-hire/saunton/index.html'
+        out = add_business_photos(page, plain.format('Saunton Surf Hire', 'Board &amp; wetsuit hire'))
+        self.assertIn(file(photos['saunton'], 800), out)
+        self.assertIn('class="dg-rows business-tiles"', out)
+        self.assertIn('<h3>Saunton Surf Hire</h3></div></div><p>Details</p>', out)
+        self.assertEqual(add_business_photos(page, out), out)
+        # One photo per business, whichever beach page it is on.
+        self.assertIn(file(photos['croyde'], 800), add_business_photos(page, plain.format('Saltrock', 'Surf clothing shop')))
+        cafe = plain.format('Beach Cafe', 'Café')
+        self.assertEqual(add_business_photos(page, cafe), cafe)
 
     def test_school_without_a_photo_stops_the_build(self):
         with self.assertRaises(ValueError):
