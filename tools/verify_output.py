@@ -62,6 +62,8 @@ for p in sorted(root.rglob('*')):
     if name.startswith('accommodation/stays/') and re.search(r'\bReview pending\b', text, re.I):
         head = text.split('</head>',1)[0]
         assert not re.search(r'\b(?:our review|reviewed by Surfbooker|Surfbooker review|reviews?\b)', head, re.I), p
+    # 30 Dec 2026, David: no "Review pending" section in the page text; only the small label in the header photo.
+    assert 'independent review will be added' not in text.lower() and not re.search(r'<h[1-6][^>]*>\s*Review pending', text, re.I), p
     assert text.count('id="main"') == 1, p
     # 29 Dec 2026, David: no "Skip to content" button on any page.
     assert 'href="#main"' not in text and 'skip to content' not in text.lower(), (p, 'skip link')
