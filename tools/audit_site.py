@@ -133,9 +133,7 @@ def run(root, output, production):
         # can be genuinely visited without an accommodation stay.
         if rel.startswith("accommodation/stays/") and re.search(r'\bReview pending\b', text, re.I):
             search_copy = " ".join([p.title, p.meta.get("description",""), p.meta.get("og:title",""), p.meta.get("og:description",""), p.meta.get("twitter:title",""), p.meta.get("twitter:description","")])
-            # 30 Dec 2026, David: stay titles use "Rooms, Reviews & Nearby Surf".
-            checked = re.sub(r'Reviews & Nearby Surf', '', search_copy)
-            if re.search(r'\b(?:our review|reviewed by Surfbooker|Surfbooker review|reviews?\b)', checked, re.I):
+            if re.search(r'\b(?:our review|reviewed by Surfbooker|Surfbooker review|reviews?\b)', search_copy, re.I):
                 flags.append("review_claim_conflicts_with_pending_status")
         if re.search(r'<form\b[^>]*(?:data-netlify|class=["\'][^"\']*(?:enquiry|provider-form))[^>]*>[\s\S]*?</form>', text, re.I):
             if re.search(r'>\s*Your enquiry\s*<', text, re.I): flags.append("legacy_enquiry_label")

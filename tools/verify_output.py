@@ -61,9 +61,7 @@ for p in sorted(root.rglob('*')):
     assert not re.search(r'\b(?:and|with|including|or|the|to|for|its|a|an|across|from|near|beside|between|into|over|under|around|about|at|by|in|on|of)\.$', desc_match.group(1), re.I), p
     if name.startswith('accommodation/stays/') and re.search(r'\bReview pending\b', text, re.I):
         head = text.split('</head>',1)[0]
-        # 30 Dec 2026, David: stay titles use "Rooms, Reviews & Nearby Surf". That pattern is allowed; other review claims in the head are not.
-        checked = re.sub(r'Reviews &amp; Nearby Surf|Reviews & Nearby Surf', '', head)
-        assert not re.search(r'\b(?:our review|reviewed by Surfbooker|Surfbooker review|reviews?\b)', checked, re.I), p
+        assert not re.search(r'\b(?:our review|reviewed by Surfbooker|Surfbooker review|reviews?\b)', head, re.I), p
     assert text.count('id="main"') == 1, p
     # 29 Dec 2026, David: no "Skip to content" button on any page.
     assert 'href="#main"' not in text and 'skip to content' not in text.lower(), (p, 'skip link')
