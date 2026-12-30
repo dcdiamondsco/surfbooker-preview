@@ -1,0 +1,81 @@
+/* Venue menus reuse the Rwts menu component: details for no-JS, then the same
+   trigger buttons and single panel. Food pages do not load accommodation.css,
+   so the Rwts menu rules are repeated here without changing the Rwts page. */
+.venue-menus {
+  --accommodation-line: #d9dfdc;
+  --accommodation-navy: #0f2a33;
+  --accommodation-muted: #607277;
+  --accommodation-surface: #fffdf8;
+}
+.venue-menus .rwts-menu-note { margin: .5rem 0; color: var(--accommodation-muted); }
+.venue-menus .rwts-menu-list { list-style: none; padding: 0; margin: .75rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: .75rem; }
+.venue-menus .rwts-menu-list p { margin: 0 0 .75rem; }
+.venue-menus .rwts-item-head { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.venue-menus .rwts-item-note { display: block; margin-top: .2rem; color: var(--accommodation-muted); }
+.venue-menus .rwts-item-head strong { font-size: 1.02rem; }
+.venue-menus .rwts-price { flex: 0 0 auto; font-weight: 700; color: #0b6a79; text-align: right; }
+.venue-menus .rwts-menu-credit { margin: 1rem 0 0; color: var(--accommodation-muted); font-size: .93rem; line-height: 1.5; }
+.venue-menus .rwts-menu-trigger,
+.venue-menus details.rwts-details > summary {
+  display: inline-block !important;
+  padding: .6rem 1.25rem !important;
+  border: 1px solid var(--accommodation-line) !important;
+  border-radius: 4px !important;
+  background: #fff !important;
+  color: var(--accommodation-navy) !important;
+  font-size: 1rem !important;
+  font-weight: 700;
+}
+.venue-menus .rwts-menu-trigger[aria-expanded="true"],
+.venue-menus details.rwts-details[open] > summary {
+  background: #1d3557 !important;
+  border-color: #1d3557 !important;
+  color: #fff !important;
+}
+.venue-menus details.rwts-details > summary::-webkit-details-marker,
+.venue-menus details.rwts-details > summary::marker,
+.venue-menus details.rwts-details > summary::before,
+.venue-menus details.rwts-details > summary::after { display: none !important; content: none !important; }
+.venue-menus .rwts-menu-trigger { cursor: pointer; font-family: inherit; }
+.venue-menus .rwts-menu-panel:focus-visible { outline: 3px solid #076c76; outline-offset: 4px; }
+@media (min-width: 701px) {
+  .venue-menus .food-shell {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 1.5rem !important;
+    align-items: center !important;
+  }
+  .venue-menus .food-shell > h2,
+  .venue-menus .food-shell > p { flex-basis: 100% !important; }
+  .venue-menus details.rwts-details { margin: 0 !important; }
+  .venue-menus details.rwts-details[open] { flex-basis: 100% !important; }
+  .venue-menus .rwts-menu-panel { flex-basis: 100% !important; order: 99; }
+  .venue-menus .rwts-menu-credit { order: 100; }
+  .venue-menus .rwts-menu-panel[hidden] { display: none !important; }
+}
+@media (max-width: 700px) {
+  .venue-menus .food-shell {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: .5rem !important;
+    align-items: stretch !important;
+  }
+  .venue-menus .food-shell > h2,
+  .venue-menus .food-shell > p,
+  .venue-menus .rwts-menu-credit { grid-column: 1 / -1 !important; }
+  .venue-menus .rwts-menu-credit { order: 100; }
+  .venue-menus details.rwts-details { margin: 0 !important; }
+  .venue-menus details.rwts-details[open] { grid-column: 1 / -1 !important; }
+  .venue-menus .rwts-menu-trigger,
+  .venue-menus details.rwts-details > summary {
+    display: block !important;
+    text-align: center;
+    padding: .6rem .3rem !important;
+    font-size: .9rem !important;
+    white-space: nowrap;
+  }
+  .venue-menus .rwts-menu-panel { display: block !important; grid-column: 1 / -1 !important; order: 99; }
+  .venue-menus .rwts-menu-panel[hidden] { display: none !important; }
+  .venue-menus .rwts-menu-list { grid-template-columns: 1fr; }
+}
+.venue-menu-fallback { margin: 0; }

@@ -13,6 +13,7 @@ from place_photos import add_place_photos
 from trip_help import add_trip_help
 from repeat_photos import swap_repeats
 from held_for_now import is_held, remove_held
+from venue_menus import apply_release_menus, official_urls
 
 os.chdir(Path(__file__).resolve().parents[1])
 origin = 'https://surfbooker.com'
@@ -138,6 +139,8 @@ def keep_or_strip_link(name, credit_links, match):
     url = match[1]
     if url in credit_links or rnli_link.match(url) or url == official_sites.get(name):
         return match[0]
+    if url == official_urls().get(name):
+        return match[0]
     if url == featured_websites.get(name):
         # Paid links must be marked as sponsored for Google.
         return f'<a href="{url}" rel="sponsored noopener">{match[2]}</a>'
@@ -194,6 +197,7 @@ def build(out):
     for name in sorted(subprocess.check_output(['git','ls-files','-z']).decode().split('\0')):
         src=Path(name)
         if src.suffix.lower() not in '.html .css .js .webp .jpg .jpeg .avif .png .ico'.split(): continue
+        if name.startswith(('partials/', 'tools/')): continue
         if hold.search(unquote(name)) or 'fistral-beach-surfers-sunset-' in name or is_held(name): continue
         dest=out/name
         dest.parent.mkdir(exist_ok=True,parents=True)
@@ -205,7 +209,7 @@ def build(out):
             else: shutil.copyfile(src,dest)
             continue
         route='/'+name.removesuffix('index.html')
-        s=remove_held(name,src.read_text())
+        s=apply_release_menus(name, remove_held(name,src.read_text()))
         if re.search('http-equiv="refresh"',s,re.I):
             moves[route]=re.search(r'url=([^"]+)',s,re.I)[1]
             continue

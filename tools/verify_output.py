@@ -13,6 +13,7 @@ from place_photos import add_place_photos
 from trip_help import BUTTON, NOT_ON
 from repeat_photos import differs_only_by_spares, repeats
 from held_for_now import HELD
+from venue_menus import load_menus
 from release_indexing import NOINDEX_META, NOINDEX_PAGES
 root = Path('dist')
 site = 'https://surfbooker.com'
@@ -91,7 +92,19 @@ for p in sorted(root.rglob('*')):
         assert name.count('/') == 2 or re.search(r'</h1>\s*<p class="sb-hero-address">[^<]+ [A-Z]{1,2}\d[A-Z\d]?&nbsp;\d[A-Z]{2}</p>', text), p
         assert not re.search(r'>\s*At a glance\s*<|class="food-facts"', text, re.I), p
         assert not re.search(r'>\s*Our (?:review|verdict)\s*<', text, re.I), p
-        assert '<details' not in text, (p, 'hidden question')
+        details_outside_menu = re.sub(r'<section\b[^>]*\bvenue-menus\b[^>]*>.*?</section>', '', text, flags=re.S|re.I)
+        details_outside_menu = re.sub(r'<section\b[^>]*\bvenue-menu-fallback\b[^>]*>.*?</section>', '', details_outside_menu, flags=re.S|re.I)
+        assert '<details' not in details_outside_menu, (p, 'hidden question')
+        # Held menus stay on the preview only. The live build must not publish them.
+        assert 'data-menu-status="held"' not in text, (p, 'held menu in release output')
+        menu = load_menus()["venues"].get(name)
+        if menu and menu["status"] == "held":
+            assert 'rwts-menu-list' not in text, (p, 'held venue menu list in release output')
+            assert 'venue-menu-fallback' in text, (p, 'held menu fallback missing')
+            assert menu["official_menu_url"] in text, (p, 'official menu link missing from fallback')
+        elif menu and menu["status"] == "approved":
+            assert 'data-menu-status="approved"' in text, (p, 'approved menu missing')
+            assert 'rwts-menu-list' in text, (p, 'approved menu list missing')
     # 29 Dec 2026, David: no "Overview" label on any page.
     assert not re.search(r'>\s*Overview\s*<', text), (p, 'Overview label')
     # Every card linking to a beach guide, surf lessons or surf hire shows a photo (David, 29 Dec 2026).

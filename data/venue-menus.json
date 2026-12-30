@@ -1,0 +1,791 @@
+{
+  "venues": {
+    "food-drink/instow/the-instow-arms/index.html": {
+      "venue_name": "The Instow Arms",
+      "status": "held",
+      "checked": "December 2026",
+      "official_menu_url": "https://www.instowarms.com/our-menus/",
+      "sections": [
+        {
+          "title": "Breakfast",
+          "note": "Served 10am to midday. Breakfast is built from the list on the official menu.",
+          "items": [
+            {
+              "name": "American pancakes",
+              "price": "£5.95",
+              "note": "Maple syrup and blueberries."
+            },
+            {
+              "name": "Pancakes with smoked salmon",
+              "price": "£7.95",
+              "note": "Smoked salmon and cream cheese."
+            },
+            {
+              "name": "Scrambled eggs",
+              "price": "£6.95",
+              "note": "Three eggs on toast."
+            },
+            {
+              "name": "Toasted teacake",
+              "price": "£4.95",
+              "note": "Butter and jam."
+            }
+          ]
+        },
+        {
+          "title": "Small plates",
+          "items": [
+            {
+              "name": "Soup of the day",
+              "price": "£8.95",
+              "note": "Ask for today's soup. Served with bread."
+            },
+            {
+              "name": "Creamy garlic mushrooms",
+              "price": "£9.95",
+              "note": "Served with warm bread."
+            },
+            {
+              "name": "Shell-on garlic prawns",
+              "price": "£12.95",
+              "note": "Served with warm bread."
+            },
+            {
+              "name": "Crispy chilli beef",
+              "price": "£12.95",
+              "note": "Also available as a plant-based version."
+            },
+            {
+              "name": "Sticky Chinese-style pork belly",
+              "price": "£12.95",
+              "note": "Served with Asian slaw."
+            },
+            {
+              "name": "Crab cakes",
+              "price": "£12.95",
+              "note": "Pickled vegetables and spicy mayo."
+            }
+          ]
+        },
+        {
+          "title": "Mains",
+          "items": [
+            {
+              "name": "Beer battered Atlantic cod and chips",
+              "price": "£18.95",
+              "note": "Chunky chips or skinny fries, peas or mushy peas, tartare sauce."
+            },
+            {
+              "name": "Seafood boil",
+              "price": "£19.95",
+              "note": "Mussels, corn, baby potatoes and smoked sausage in garlic butter and Cajun sauce."
+            },
+            {
+              "name": "Sirloin steak",
+              "price": "£29.95",
+              "note": "Chips, tomato, mushrooms and onion rings, or a garden salad."
+            },
+            {
+              "name": "Pork schnitzel",
+              "price": "£17.95",
+              "note": "Roasted baby potatoes and a bacon, onion and pea fricassee."
+            },
+            {
+              "name": "Moules marinière",
+              "price": "£24.95",
+              "note": "Skinny fries and crusty bread."
+            },
+            {
+              "name": "Buddha bowl",
+              "price": "£16.95",
+              "note": "Quinoa, spinach, cabbage, tomato, avocado and sticky rice. Salmon, katsu chicken or squash."
+            },
+            {
+              "name": "Two homemade beef patties",
+              "price": "£17.95",
+              "note": "Brioche bun, chips or fries."
+            },
+            {
+              "name": "Seafood platter",
+              "price": "£47.95",
+              "note": "A sharing plate of mussels, cod, crab, prawns, squid and smoked salmon."
+            }
+          ]
+        },
+        {
+          "title": "Sunday roast",
+          "note": "Served Sundays from midday to 9pm, alongside the main menu.",
+          "items": [
+            {
+              "name": "Topside of beef",
+              "price": "£19.95",
+              "note": "With a Yorkshire pudding."
+            },
+            {
+              "name": "Loin of pork",
+              "price": "£19.95",
+              "note": "With crackling."
+            },
+            {
+              "name": "Leg of lamb",
+              "price": "£19.95",
+              "note": "With a Yorkshire pudding."
+            },
+            {
+              "name": "Nut roast",
+              "price": "£19.95",
+              "note": "With a Yorkshire pudding."
+            },
+            {
+              "name": "Plant-based meatloaf",
+              "price": "£19.95",
+              "note": "With a Yorkshire pudding."
+            },
+            {
+              "name": "Smaller portion",
+              "price": "£12.95",
+              "note": "Any roast."
+            }
+          ]
+        },
+        {
+          "title": "Desserts",
+          "items": [
+            {
+              "name": "Sticky toffee pudding",
+              "price": "£9.95",
+              "note": "Butterscotch sauce and vanilla ice cream."
+            },
+            {
+              "name": "Chocolate fudge cake",
+              "price": "£9.95",
+              "note": "Served warm with cream or ice cream."
+            },
+            {
+              "name": "Biscoff tiramisu",
+              "price": "£9.95"
+            },
+            {
+              "name": "Mango posset",
+              "price": "£9.95"
+            },
+            {
+              "name": "Brownie",
+              "price": "£9.95",
+              "note": "Also available as a vegan brownie."
+            },
+            {
+              "name": "Cheese board",
+              "price": "£11.95",
+              "note": "Cheddar, Stilton and Brie with crackers and fruit."
+            }
+          ]
+        }
+      ]
+    },
+    "food-drink/westward-ho/cabana/index.html": {
+      "venue_name": "Cabana",
+      "status": "held",
+      "checked": "December 2026",
+      "official_menu_url": "https://cabana-cafe.co.uk/menu/",
+      "sections": [
+        {
+          "title": "Brunch",
+          "items": [
+            {
+              "name": "Breakfast",
+              "price": "£11.60",
+              "note": "Sausages, bacon, eggs, hash browns, tomato, mushrooms, beans and sourdough."
+            },
+            {
+              "name": "Breakfast wrap",
+              "price": "£10.20",
+              "note": "Sausages, bacon, eggs, hash browns and cheese in a tortilla."
+            },
+            {
+              "name": "Veggie breakfast",
+              "price": "£11.60",
+              "note": "Veggie sausages, halloumi, eggs, tomatoes, mushrooms, hash browns, beans and toast."
+            },
+            {
+              "name": "Small breakfast",
+              "price": "£6.00"
+            },
+            {
+              "name": "Belly Buster sandwich",
+              "price": "£8.50",
+              "note": "Bacon, sausages and egg on brioche or sourdough."
+            },
+            {
+              "name": "Big breakfast bap",
+              "price": "£9.90"
+            }
+          ]
+        },
+        {
+          "title": "Baps and sandwiches",
+          "items": [
+            {
+              "name": "Bacon bap",
+              "price": "£4.80",
+              "note": "Two rashers in a white or brown bap."
+            },
+            {
+              "name": "Sausage bap",
+              "price": "£4.80",
+              "note": "Two Cumberland sausages."
+            },
+            {
+              "name": "Fried egg bap",
+              "price": "£4.80",
+              "note": "Two fried eggs."
+            },
+            {
+              "name": "Veggie sausage sandwich",
+              "price": "£5.40",
+              "note": "On brioche or sourdough."
+            }
+          ]
+        },
+        {
+          "title": "Lunch",
+          "items": [
+            {
+              "name": "Cheese and ham toastie",
+              "price": "£7.40",
+              "note": "Sourdough toastie with a side salad."
+            },
+            {
+              "name": "Cheese and kimchi toastie",
+              "price": "£7.40",
+              "note": "Sourdough toastie with a side salad."
+            },
+            {
+              "name": "Cheese and onion toastie",
+              "price": "£6.80",
+              "note": "Sourdough toastie with a side salad."
+            },
+            {
+              "name": "Cheese and tomato toastie",
+              "price": "£6.80",
+              "note": "Sourdough toastie with a side salad."
+            }
+          ]
+        },
+        {
+          "title": "Drinks",
+          "items": [
+            {
+              "name": "Flat white",
+              "price": "£3.60"
+            },
+            {
+              "name": "Cappuccino",
+              "price": "£3.60"
+            },
+            {
+              "name": "Latte",
+              "price": "£3.60"
+            },
+            {
+              "name": "Iced caramel macchiato",
+              "price": "£4.60"
+            },
+            {
+              "name": "Hot chocolate",
+              "price": "£3.60",
+              "note": "Regular or white chocolate."
+            },
+            {
+              "name": "Freshly blended smoothies",
+              "price": "£4.30",
+              "note": "Ask for today's options."
+            }
+          ]
+        }
+      ]
+    },
+    "food-drink/clevedon/teatro-lounge/index.html": {
+      "venue_name": "Teatro Lounge",
+      "status": "held",
+      "checked": "December 2026",
+      "official_menu_url": "https://thelounges.co.uk/teatro/menus",
+      "sections": [
+        {
+          "title": "Brunch",
+          "note": "Served all day on the Lounge menu.",
+          "items": [
+            {
+              "name": "Lounge breakfast",
+              "price": "£11.35",
+              "note": "Bacon, sausage, hash browns, beans, tomato, mushroom, egg and toast."
+            },
+            {
+              "name": "Big Lounge breakfast",
+              "price": "£16.35",
+              "note": "The full breakfast with black pudding, two eggs and extra toast."
+            },
+            {
+              "name": "Veggie breakfast",
+              "price": "£11.35",
+              "note": "Veggie sausage, sweetcorn fritters, hash browns, beans, tomato, mushroom, egg and toast."
+            },
+            {
+              "name": "Smashed avocado brunch",
+              "price": "£10.95",
+              "note": "Guacamole, feta, tomatoes, pickled onion, poached egg and chilli honey on sourdough."
+            },
+            {
+              "name": "Shakshuka",
+              "price": "£11.95",
+              "note": "Poached eggs in a spiced tomato sauce with spinach, chickpeas and yoghurt."
+            },
+            {
+              "name": "Scandi smoked salmon",
+              "price": "£13.50",
+              "note": "Rosti bites, smoked salmon, poached eggs, avocado and dill yoghurt."
+            },
+            {
+              "name": "Buttermilk pancakes with bacon",
+              "price": "£9.95",
+              "note": "Smoked bacon and maple syrup."
+            }
+          ]
+        },
+        {
+          "title": "Toasties and flatbreads",
+          "items": [
+            {
+              "name": "Tuna melt toastie",
+              "price": "£8.50",
+              "note": "Tuna mayo, red onion and cheddar on sourdough."
+            },
+            {
+              "name": "Grilled cheese toastie",
+              "price": "£7.95",
+              "note": "Cheddar, mozzarella and tomato chutney."
+            },
+            {
+              "name": "Cheese and bacon toastie",
+              "price": "£9.50",
+              "note": "Streaky bacon, cheddar, mozzarella and tomato chutney."
+            },
+            {
+              "name": "Chicken shawarma flatbread",
+              "price": "£9.95",
+              "note": "Hummus, tomato salsa, pickled cabbage and herb yoghurt."
+            },
+            {
+              "name": "Lamb kofte flatbread",
+              "price": "£10.95",
+              "note": "Hummus, tomato salsa, pickled cabbage and herb yoghurt."
+            }
+          ]
+        },
+        {
+          "title": "Burgers and mains",
+          "items": [
+            {
+              "name": "Lounge burger",
+              "price": "£13.75",
+              "note": "Beef patty, lettuce, tomato, onion, gherkin and burger sauce."
+            },
+            {
+              "name": "Bacon cheese smash burger",
+              "price": "£16.25",
+              "note": "Two smashed patties, bacon and American cheese."
+            },
+            {
+              "name": "Smokehouse smash burger",
+              "price": "£17.25",
+              "note": "Two smashed patties, brisket, hash brown bites, cheese and BBQ sauce."
+            },
+            {
+              "name": "Nasi goreng",
+              "price": "£14.75",
+              "note": "Fried rice with chicken, prawns, chilli and a fried egg."
+            },
+            {
+              "name": "Mediterranean grill",
+              "price": "£20.95",
+              "note": "Harissa chicken, lamb kofte and pork belly with fries, salad and flatbread."
+            },
+            {
+              "name": "Pig-in-blanket mac and cheese",
+              "price": "£16.25",
+              "note": "Mac and cheese topped with pigs-in-blankets and cheese."
+            }
+          ]
+        },
+        {
+          "title": "Desserts",
+          "items": [
+            {
+              "name": "Sticky toffee pudding",
+              "price": "£7.25",
+              "note": "Ice cream, custard or cream."
+            },
+            {
+              "name": "Warm chocolate brownie",
+              "price": "£6.95",
+              "note": "Vanilla ice cream and chocolate sauce."
+            },
+            {
+              "name": "Cookie dough and ice cream",
+              "price": "£6.95",
+              "note": "Salted caramel centre and chocolate sauce."
+            },
+            {
+              "name": "Churros",
+              "price": "£7.50",
+              "note": "Chocolate and toffee dipping sauces."
+            },
+            {
+              "name": "Baileys cheesecake",
+              "price": "£6.95",
+              "note": "Biscoff base and flaked chocolate."
+            }
+          ]
+        }
+      ]
+    },
+    "food-drink/westward-ho/the-pier-house/index.html": {
+      "venue_name": "The Pier House",
+      "status": "held",
+      "checked": "December 2026",
+      "official_menu_url": "https://braddicksholidays.co.uk/wp-content/uploads/2026/10/Pier-House-Concertina-Menu-AW-2026.pdf",
+      "sections": [
+        {
+          "title": "Small plates",
+          "note": "Any three small plates for £23.",
+          "items": [
+            {
+              "name": "Sticky teriyaki pork",
+              "price": "£8.50",
+              "note": "Served with Asian slaw."
+            },
+            {
+              "name": "Salmon, lemon and dill fishcakes",
+              "price": "£8.50",
+              "note": "Cheddar sauce and spinach."
+            },
+            {
+              "name": "Paprika halloumi fries",
+              "price": "£8.50",
+              "note": "Sweet chilli sauce."
+            },
+            {
+              "name": "Moroccan cauliflower bites",
+              "price": "£8.50",
+              "note": "Harissa mayo and toasted almonds."
+            },
+            {
+              "name": "Red wine glazed chorizo",
+              "price": "£8.50",
+              "note": "On toasted sourdough."
+            },
+            {
+              "name": "Crispy tofu katsu bites",
+              "price": "£8.50",
+              "note": "Katsu mayo and pickled vegetables."
+            }
+          ]
+        },
+        {
+          "title": "Mains",
+          "items": [
+            {
+              "name": "Cod and chips",
+              "price": "£21.00",
+              "note": "Beer-battered cod, chunky chips, peas and tartare sauce."
+            },
+            {
+              "name": "8oz West Country sirloin",
+              "price": "£30.00",
+              "note": "Chips, peas, tomato, mushroom, onion rings and garlic butter."
+            },
+            {
+              "name": "Slow-braised lamb shank",
+              "price": "£30.00",
+              "note": "Mash, minted beans and a port and rosemary jus."
+            },
+            {
+              "name": "Katsu chicken curry",
+              "price": "£18.00",
+              "note": "Breaded chicken, katsu sauce, rice and pickled vegetables."
+            },
+            {
+              "name": "Wild mushroom stroganoff risotto",
+              "price": "£17.00",
+              "note": "Finished with truffle and herbs."
+            },
+            {
+              "name": "Spaghetti carbonara",
+              "price": "£18.50",
+              "note": "Mushrooms, pancetta, cream, parmesan and garlic bread."
+            },
+            {
+              "name": "The Port Ho! burger",
+              "price": "£18.50",
+              "note": "Beef, Monterey Jack, bacon, brioche, onion rings, chips and salad."
+            }
+          ]
+        },
+        {
+          "title": "From the sea",
+          "items": [
+            {
+              "name": "Pier House seafood platter",
+              "price": "£36.00",
+              "note": "Prawns, calamari, mussels, smoked fish, cod goujons, bread and sauces."
+            },
+            {
+              "name": "Devon and Cornwall mussels",
+              "price": "£22.00",
+              "note": "White wine cream sauce, chips and bread."
+            },
+            {
+              "name": "Market fish of the day",
+              "note": "Priced daily."
+            }
+          ]
+        },
+        {
+          "title": "Sunday carvery",
+          "note": "Sundays from midday to 5pm. Beef, pork and gammon, with a vegetarian option.",
+          "items": [
+            {
+              "name": "Large carvery",
+              "price": "£16.75"
+            },
+            {
+              "name": "Small carvery",
+              "price": "£11.75"
+            }
+          ]
+        },
+        {
+          "title": "Desserts",
+          "items": [
+            {
+              "name": "Honey and pistachio crème brûlée",
+              "price": "£9.50",
+              "note": "Shortbread and crushed pistachios."
+            },
+            {
+              "name": "Sticky toffee pudding",
+              "price": "£9.00",
+              "note": "Butterscotch sauce and vanilla ice cream."
+            },
+            {
+              "name": "Dark chocolate and black cherry torte",
+              "price": "£9.50",
+              "note": "Chocolate soil, sauce and coconut ice cream."
+            },
+            {
+              "name": "Double chocolate brownie",
+              "price": "£9.00",
+              "note": "Chocolate drizzle, berries and vanilla ice cream."
+            }
+          ]
+        }
+      ]
+    },
+    "food-drink/westward-ho/tea-on-the-green/index.html": {
+      "venue_name": "Tea on the Green",
+      "status": "held",
+      "checked": "December 2026",
+      "official_menu_url": "https://teaonthegreen.co.uk/about-us",
+      "sections": [
+        {
+          "title": "Cakes",
+          "note": "The official site lists regular cakes and says the cookie stacks, pies and other bakes change. Prices are not published online.",
+          "items": [
+            {
+              "name": "Victoria sponge",
+              "note": "Vanilla sponge, strawberries and fresh cream."
+            },
+            {
+              "name": "Chocolate Malteser cake",
+              "note": "Chocolate sponge, milk chocolate ganache and Maltesers."
+            },
+            {
+              "name": "Lemon and blueberry sponge",
+              "note": "Lemon curd and fresh cream."
+            },
+            {
+              "name": "Carrot cake",
+              "note": "Spiced sponge with cream cheese frosting."
+            },
+            {
+              "name": "Biscoff stuffed cookie stack",
+              "note": "Cookie, carrot cake and Biscoff."
+            },
+            {
+              "name": "Wispa Gold and Coco Pops cookie stack",
+              "note": "Caramel, chocolate and Coco Pops."
+            },
+            {
+              "name": "Red velvet, Oreo and chocolate cookie pie",
+              "note": "Cookie pie with Oreos, chocolate cake and white chocolate."
+            },
+            {
+              "name": "Pistachio and Toblerone deep pan cookie",
+              "note": "Pistachio spread and Toblerone."
+            }
+          ]
+        }
+      ]
+    },
+    "food-drink/westward-ho/the-waterfront-inn/index.html": {
+      "venue_name": "The Waterfront Inn",
+      "status": "held",
+      "checked": "December 2026",
+      "official_menu_url": "https://www.waterfrontinn.co.uk/wp-content/uploads/2026/09/WF-menu-updated-sep-2026.pdf",
+      "sections": [
+        {
+          "title": "Breakfast",
+          "note": "Breakfast is served daily until 11.30am. From the summer 2026 breakfast menu.",
+          "items": [
+            {
+              "name": "Traditional English breakfast",
+              "price": "£9.50",
+              "note": "Bacon, sausage, egg, beans, tomato, hash browns and toast."
+            },
+            {
+              "name": "Waterfront big breakfast",
+              "price": "£12.95",
+              "note": "Two bacon, two sausages, two eggs, mushrooms, tomato, hash browns, beans and toast."
+            },
+            {
+              "name": "Vegetarian breakfast",
+              "price": "£10.00",
+              "note": "Quorn sausages, egg, mushrooms, spinach, tomato, beans, hash browns and toast."
+            },
+            {
+              "name": "Eggs Benedict",
+              "price": "£9.75",
+              "note": "Muffins, poached eggs, ham and hollandaise."
+            },
+            {
+              "name": "Eggs Royale",
+              "price": "£10.50",
+              "note": "Muffins, poached eggs, smoked salmon and hollandaise."
+            },
+            {
+              "name": "American pancakes",
+              "price": "£8.75",
+              "note": "Three pancakes. Bacon and maple, berries, or banana and chocolate."
+            }
+          ]
+        },
+        {
+          "title": "Pub classics",
+          "items": [
+            {
+              "name": "Fish and chips",
+              "price": "£16.75",
+              "note": "Tribute-battered cod, skin-on chips, peas and tartare sauce."
+            },
+            {
+              "name": "Scampi and chips",
+              "price": "£16.25",
+              "note": "Peas and tartare sauce."
+            },
+            {
+              "name": "Harry's sticky chilli beef",
+              "price": "£16.50",
+              "note": "Rice and prawn crackers."
+            },
+            {
+              "name": "Butter chicken curry",
+              "price": "£15.00",
+              "note": "Rice, pappadum, naan and mango chutney."
+            },
+            {
+              "name": "Homemade beef lasagne",
+              "price": "£14.75",
+              "note": "Garlic bread and salad."
+            },
+            {
+              "name": "Hand-carved ham, egg and chips",
+              "price": "£14.00",
+              "note": "Gammon, fried eggs, chips and peas."
+            }
+          ]
+        },
+        {
+          "title": "Burgers and pizza",
+          "items": [
+            {
+              "name": "Waterfront cheeseburger",
+              "price": "£14.25",
+              "note": "6oz Exmoor beef with red Leicester. A 12oz version is £17.50."
+            },
+            {
+              "name": "Texas bacon burger",
+              "price": "£14.75",
+              "note": "BBQ sauce, bacon and red Leicester. A 12oz version is £18.00."
+            },
+            {
+              "name": "Waterfront chicken burger",
+              "price": "£17.25",
+              "note": "Breaded chicken, bacon, chilli sauce and cheese."
+            },
+            {
+              "name": "12 inch margherita",
+              "price": "£11.75",
+              "note": "Tomato sauce and mozzarella."
+            },
+            {
+              "name": "12 inch pepperoni",
+              "price": "£14.00",
+              "note": "Margherita with pepperoni and oregano."
+            }
+          ]
+        },
+        {
+          "title": "Carvery",
+          "note": "Sunday carvery from midday. Thursday carvery is listed on the official site.",
+          "items": [
+            {
+              "name": "Small Sunday carvery",
+              "price": "£10.50",
+              "note": "Beef, pork, gammon and a vegetarian option."
+            },
+            {
+              "name": "Large Sunday carvery",
+              "price": "£15.50",
+              "note": "Beef, pork, gammon and a vegetarian option."
+            }
+          ]
+        },
+        {
+          "title": "Desserts",
+          "items": [
+            {
+              "name": "Sticky toffee pudding",
+              "price": "£8.25",
+              "note": "Butterscotch sauce and honeycomb ice cream."
+            },
+            {
+              "name": "Double chocolate brownie",
+              "price": "£8.25",
+              "note": "Chocolate sauce and raspberry ripple ice cream."
+            },
+            {
+              "name": "Eton mess knickerbocker glory",
+              "price": "£8.25",
+              "note": "Berry compote, meringue, ice cream and cream."
+            },
+            {
+              "name": "Local Devon ice cream",
+              "price": "£3.25",
+              "note": "One scoop. Two scoops £4.75."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
