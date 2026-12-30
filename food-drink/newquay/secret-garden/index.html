@@ -46,6 +46,21 @@
   <link rel="stylesheet" href="/food-drink.css?v=29dec3">
   <link rel="stylesheet" href="/site-navigation.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://surfbooker.com/food-drink/newquay/secret-garden/#webpage","url":"https://surfbooker.com/food-drink/newquay/secret-garden/","name":"Secret Garden, Newquay: Menu, Opening Times & What to Expect","description":"Secret Garden is a pizza and wine bar on Cliff Road. The pizzas come with organic and biodynamic wines, cocktails, and Cornish beers, gins and ciders.","inLanguage":"en-GB","breadcrumb":{"@id":"https://surfbooker.com/food-drink/newquay/secret-garden/#breadcrumb"},"mainEntity":{"@id":"https://surfbooker.com/food-drink/newquay/secret-garden/#venue"}},{"@type":"Restaurant","@id":"https://surfbooker.com/food-drink/newquay/secret-garden/#venue","name":"Secret Garden","url":"https://surfbooker.com/food-drink/newquay/secret-garden/","address":{"@type":"PostalAddress","streetAddress":"21 Cliff Road","addressLocality":"Newquay","addressRegion":"Cornwall","postalCode":"TR7 2NE","addressCountry":"GB"}},{"@type":"BreadcrumbList","@id":"https://surfbooker.com/food-drink/newquay/secret-garden/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://surfbooker.com/"},{"@type":"ListItem","position":2,"name":"Food and Drink","item":"https://surfbooker.com/food-and-drink/"},{"@type":"ListItem","position":3,"name":"Cornwall","item":"https://surfbooker.com/food-drink/cornwall/"},{"@type":"ListItem","position":4,"name":"Newquay","item":"https://surfbooker.com/food-drink/newquay/"},{"@type":"ListItem","position":5,"name":"Secret Garden","item":"https://surfbooker.com/food-drink/newquay/secret-garden/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What food does Secret Garden do?","acceptedAnswer":{"@type":"Answer","text":"Artisan pizzas, with organic and biodynamic wines to drink."}},{"@type":"Question","name":"Can you book a table at Secret Garden?","acceptedAnswer":{"@type":"Answer","text":"Yes, online or by phone."}},{"@type":"Question","name":"Where is Secret Garden?","acceptedAnswer":{"@type":"Answer","text":"It is at 21 Cliff Road, Newquay, Cornwall TR7 2NE."}}]}]}</script>
+<style id="food-menu-style">
+.food-menus{display:flex;flex-wrap:wrap;gap:.6rem}
+.food-menus details[open]{flex-basis:100%}
+.food-menus summary{display:inline-block;list-style:none;cursor:pointer;padding:.65rem 1.2rem;font-weight:700;line-height:1.3}
+.food-menus summary::-webkit-details-marker{display:none}
+:root:not(#sb):not(#sb):not(#sb) body .food-menus summary{background:#40c1c8!important;color:#0f2a33!important}
+:root:not(#sb):not(#sb):not(#sb) body .food-menus details[open]>summary{background:#0f2a33!important;color:#fff!important}
+.food-menu-body{padding:1rem 0 1.2rem;line-height:1.6}
+.food-menu-body p{margin:0 0 .7rem}
+.food-menu-body h3{margin:1.2rem 0 .7rem;font-size:1.05rem}
+.food-menu-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 2rem}
+.food-menu-tags{font-size:.85rem;letter-spacing:.03em;white-space:nowrap}
+.food-menu-key{margin-top:1rem}
+@media(max-width:700px){.food-menus{display:grid;grid-template-columns:1fr 1fr}.food-menus details[open]{grid-column:1/-1}.food-menus summary{display:block;text-align:center;padding:.65rem .4rem}.food-menu-list{grid-template-columns:1fr}}
+</style>
 </head>
 <body class="food-venue-page secret-garden-page">
   <header class="food-hero">
@@ -79,6 +94,43 @@
     <section class="food-section food-section-tint" aria-label="Good to know">
       <div class="food-shell">
         <article class="food-choice-card food-choice-dark"><h2>Good to know</h2><ul class="food-list"><li>You can book online or by phone.</li><li>The wines are organic and biodynamic.</li><li>It can be hired for private parties.</li><li>Check opening times in winter.</li></ul></article>
+      </div>
+    </section>
+
+    <section class="food-section" id="menu" aria-labelledby="menu-heading">
+      <div class="food-shell">
+        <div class="food-section-heading"><h2 id="menu-heading">The menu</h2></div>
+        <div class="food-menus">
+          <details name="menu"><summary>Pizza</summary><div class="food-menu-body">
+<div class="food-menu-list">
+<p><strong>The Margret</strong></p>
+<p><strong>Hot Honey</strong></p>
+<p><strong>Mac Attack</strong></p>
+<p><strong>Pineapple Piggy</strong></p>
+<p><strong>Rocket Man</strong></p>
+<p><strong>The Monty Don</strong></p>
+<p><strong>Mother Clucker</strong></p>
+<p><strong>N’duja</strong></p>
+<p><strong>Salty Sailor</strong></p>
+<p><strong>The Forager</strong></p>
+<p><strong>Sicilian</strong></p>
+</div>
+</div></details>
+          <details name="menu"><summary>Salads</summary><div class="food-menu-body">
+<div class="food-menu-list">
+<p><strong>Satay salad</strong></p>
+<p><strong>Mixed salad</strong></p>
+</div></div></details>
+          <details name="menu"><summary>Sides</summary><div class="food-menu-body">
+<div class="food-menu-list">
+<p><strong>Olives</strong></p>
+<p><strong>Wedges with garlic aioli</strong></p>
+<p><strong>Wedges with parmesan and truffle oil</strong></p>
+<p><strong>Bread and olive tapenade</strong></p>
+<p><strong>Dips</strong></p>
+</div></div></details>
+        </div>
+        <div class="food-prose food-menu-key"><p>Menu checked December 2026. Dishes can change.</p></div>
       </div>
     </section>
 
