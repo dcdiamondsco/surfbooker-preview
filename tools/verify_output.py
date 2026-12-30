@@ -5,6 +5,7 @@ from xml.etree import ElementTree
 import re, json
 from urllib.parse import unquote
 from html import unescape
+from release import version_assets
 from release_validation import local_target, page_references, unlabelled_form_controls
 from destination_photos import add_destination_photos
 from school_photos import add_business_photos, add_school_photos
@@ -64,6 +65,8 @@ for p in sorted(root.rglob('*')):
     assert text.count('id="main"') == 1, p
     # 29 Dec 2026, David: no "Skip to content" button on any page.
     assert 'href="#main"' not in text and 'skip to content' not in text.lower(), (p, 'skip link')
+    # Every stylesheet and script carries its content's version, so no browser mixes old styling with a new page.
+    assert version_assets(text, root) == text, (p, 'stylesheet or script without its current version')
     # Stay cards link from the name and photo, with no "View stay" label (David, 29 Dec 2026).
     assert not re.search(r'>\s*View stay\s*<', text, re.I), p
     # 29 December 2026, David: no website addresses beside business names.
