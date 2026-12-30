@@ -628,11 +628,3 @@
   :root:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.food-index-page main .food-review-card-grid { gap: 16px 10px !important; padding: 0 10px !important; }
   :root:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.food-index-page main .food-review-card-copy { padding: 10px !important; }
 }
-/* Four regions in one row on a computer. */
-@media (min-width: 701px) {
-  :root:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.food-index-page main .food-areas .food-review-card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
-}
-/* Four beach guide regions in one row on a computer. */
-@media (min-width: 1000px) {
-  :root:not(#sb):not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body.food-index-page main .food-region-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
-}
