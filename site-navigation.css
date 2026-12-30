@@ -1060,3 +1060,8 @@ html body .dg-hero-media img[src*="/images/brand/"] { display: none !important; 
   :root:not(#sb, .listing-page):not(#sb):not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body main :is(.accommodation-region-grid, .area-place-grid, .finder-grid, .base-link-grid, .coverage-grid, .dog-stays, .food-region-grid, .food-review-card-grid, .grid:has(> .card.active, > .card.image-card), .guide-grid, .hire-grid, .listing-grid, .static-listings-grid, .nearby-grid, .place-grid, .plan-card-grid, .property-card-grid, .region-strip, .trip-food-grid, .trip-stay-grid):has(> :is(:nth-child(3n), :nth-child(6n + 5)):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   :root:not(#sb, .listing-page):not(#sb):not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body main .region-strip > .image-card { aspect-ratio: 3 / 2 !important; min-height: 0 !important; }
 }
+
+/* 30 Dec 2026, David: "Review pending" sits at the top of the header photo on phones, away from the address. */
+@media (max-width: 700px) {
+  :root:not(#sb, .listing-page):not(#sb) body .property-review-status-hero { top: 20px !important; bottom: auto !important; right: 14px !important; max-width: 90px !important; text-align: right; }
+}
