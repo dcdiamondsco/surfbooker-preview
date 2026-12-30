@@ -1065,3 +1065,9 @@ html body .dg-hero-media img[src*="/images/brand/"] { display: none !important; 
 @media (max-width: 700px) {
   :root:not(#sb, .listing-page):not(#sb) body .property-review-status-hero { top: 20px !important; bottom: auto !important; right: 14px !important; max-width: 90px !important; text-align: right; }
 }
+
+/* 30 Dec 2026, David: on phones the homepage region photos (Devon, Wales, Cornwall...) are full page width, one per row. */
+@media (max-width: 700px) {
+  :root:not(#sb, .listing-page):not(#sb) body main .region-strip { grid-template-columns: minmax(0, 1fr) !important; }
+  :root:not(#sb, .listing-page):not(#sb) body main .region-strip > .image-card { width: 100% !important; height: auto !important; min-height: 0 !important; aspect-ratio: 3 / 2 !important; }
+}
