@@ -93,7 +93,8 @@ for p in sorted(root.rglob('*')):
         assert name.count('/') == 2 or re.search(r'</h1>\s*<p class="sb-hero-address">[^<]+ [A-Z]{1,2}\d[A-Z\d]?&nbsp;\d[A-Z]{2}</p>', text), p
         assert not re.search(r'>\s*At a glance\s*<|class="food-facts"', text, re.I), p
         assert not re.search(r'>\s*Our (?:review|verdict)\s*<', text, re.I), p
-        assert '<details' not in text, (p, 'hidden question')
+        # The menu buttons open and close (David, 30 Dec 2026); questions never do.
+        assert '<details' not in re.sub(r'<section class="food-section" id="menu".*?</section>', '', text, flags=re.S), (p, 'hidden question')
     # 29 Dec 2026, David: no "Overview" label on any page.
     assert not re.search(r'>\s*Overview\s*<', text), (p, 'Overview label')
     # Every card linking to a beach guide, surf lessons or surf hire shows a photo (David, 29 Dec 2026).

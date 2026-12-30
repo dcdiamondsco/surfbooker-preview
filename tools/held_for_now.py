@@ -8,8 +8,6 @@ import re
 HELD = {
     # All seven photos are tagged as made or edited with an AI tool; to be confirmed.
     'accommodation/stays/newberry-beach-lodge/',
-    # May have closed: its website address is for sale.
-    'food-drink/westward-ho/the-village-inn/',
     # CAMRA lists it as closed long term, future uncertain (Nov 2026).
     'food-drink/bideford/crabby-dicks/',
     # Listed as permanently closed (checked 30 Dec 2026).
