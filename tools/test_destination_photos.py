@@ -20,6 +20,14 @@ class DestinationPhotos(unittest.TestCase):
         self.assertNotIn('old.', out)
         self.assertEqual(add_destination_photos('surf-lessons/fistral/index.html', out), out)
 
+    def test_page_with_its_own_header_photo(self):
+        html = ('<head></head><body><header class="hire-hero" style="--hire-hero-image: url(\'/old.webp\')"><h1>Surf hire</h1></header>'
+                '<a class="hire-card" href="/surf-hire/westward-ho/"><img src="/old.webp" alt=""></a></body>')
+        out = add_destination_photos('surf-hire/westward-ho/index.html', html)
+        self.assertIn("url('/img/ho-surf-front-1600.webp')", out)
+        self.assertIn(file(photos['westward-ho'], 800), out)
+        self.assertEqual(add_destination_photos('surf-hire/westward-ho/index.html', out), out)
+
     def test_other_places_are_left_alone(self):
         html = '<a class="location-card" href="/accommodation/bude/"><img src="/bude.webp" alt="Bude"></a>'
         self.assertEqual(add_destination_photos('accommodation/cornwall/index.html', html), html)

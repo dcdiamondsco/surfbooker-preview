@@ -5,15 +5,19 @@ from xml.etree import ElementTree
 import re, json
 from urllib.parse import unquote
 from html import unescape
+from release import version_assets
 from release_validation import local_target, page_references, unlabelled_form_controls
 from destination_photos import add_destination_photos
 from school_photos import add_business_photos, add_school_photos
 from place_photos import add_place_photos
+from trip_help import BUTTON, NOT_ON
+from repeat_photos import differs_only_by_spares, repeats
+from held_for_now import HELD
 from release_indexing import NOINDEX_META, NOINDEX_PAGES
 root = Path('dist')
 site = 'https://surfbooker.com'
 # Letter-only forms of the names held in release.py.
-blocked = re.compile('newdawn|esplanadehotel|fistralbeachhotel|previewsurfbooker|boringdonhall|budockvean|carrickdhuholidaypark|emmausguesthouse|mounthavenhotel|carnllidilleithyr|lleithyrfarm|prioryview|soarmillcovehotel|wormsheadhotel|hotelcalifornia|fortinnrooms')
+blocked = re.compile('newdawn|sandycovehotel|westbeachone|previewsurfbooker|boringdonhall|budockvean|carrickdhuholidaypark|emmausguesthouse|mounthavenhotel|carnllidilleithyr|lleithyrfarm|prioryview|soarmillcovehotel|wormsheadhotel|hotelcalifornia|fortinnrooms')
 def verify(text, path):
     normalized = re.sub('[^a-z]', '', unquote(unescape(text)).lower())
     if blocked.search(normalized):
@@ -34,6 +38,7 @@ for p in sorted(root.rglob('*')):
     if p.suffix not in ('.js','.css','.xml','.html','.txt',''): continue
     text = p.read_text()
     verify(text,p)
+    assert not any(page in text for page in HELD), (p, 'held page mentioned')
     if p.suffix != '.html': continue
     if name == '404.html':
         assert 'noindex' in text
@@ -60,6 +65,8 @@ for p in sorted(root.rglob('*')):
     assert text.count('id="main"') == 1, p
     # 29 Dec 2026, David: no "Skip to content" button on any page.
     assert 'href="#main"' not in text and 'skip to content' not in text.lower(), (p, 'skip link')
+    # Every stylesheet and script carries its content's version, so no browser mixes old styling with a new page.
+    assert version_assets(text, root) == text, (p, 'stylesheet or script without its current version')
     # Stay cards link from the name and photo, with no "View stay" label (David, 29 Dec 2026).
     assert not re.search(r'>\s*View stay\s*<', text, re.I), p
     # 29 December 2026, David: no website addresses beside business names.
@@ -78,22 +85,32 @@ for p in sorted(root.rglob('*')):
     assert 'be considered for a Surfbooker accommodation listing' not in text, p
     for panel in re.findall(r'<section\b[^>]*\baccommodation-cta\b[^>]*>', text, re.I):
         assert 'data-nosnippet' in panel, (p, panel)
-    # Food and drink venues: full address under the title, no fact strip, "Overview" heading.
+    # Food and drink venues: full address under the title, no fact strip, questions always open.
+    # Area pages (food-drink/<town>/) name the county instead of a street address.
     if name.startswith('food-drink/'):
-        assert re.search(r'</h1>\s*<p class="sb-hero-address">[^<]+ [A-Z]{1,2}\d[A-Z\d]?&nbsp;\d[A-Z]{2}</p>', text), p
+        assert name.count('/') == 2 or re.search(r'</h1>\s*<p class="sb-hero-address">[^<]+ [A-Z]{1,2}\d[A-Z\d]?&nbsp;\d[A-Z]{2}</p>', text), p
         assert not re.search(r'>\s*At a glance\s*<|class="food-facts"', text, re.I), p
         assert not re.search(r'>\s*Our (?:review|verdict)\s*<', text, re.I), p
+        assert '<details' not in text, (p, 'hidden question')
+    # 29 Dec 2026, David: no "Overview" label on any page.
+    assert not re.search(r'>\s*Overview\s*<', text), (p, 'Overview label')
     # Every card linking to a beach guide, surf lessons or surf hire shows a photo (David, 29 Dec 2026).
     for card in re.findall(r'<a class="(?:plan-card|nearby-card)[^"]*" href="(?:/guides/[^"#]+/|/surf-(?:lessons|hire)/[^"#]*)".*?</a>', text, re.S):
-        assert '<img' in card, (p, card[:120])
+        assert '<img' in card or '--card-image:url(' in card, (p, card[:120])
     # Each beach has one photo, used everywhere the beach is pictured (David, 29 Dec 2026).
-    assert add_destination_photos(name, text) == text, (p, 'beach photo differs from data/destination-photos.json')
+    assert differs_only_by_spares(text, add_destination_photos(name, text)), (p, 'beach photo differs from data/destination-photos.json')
     # Every surf school card sits on its beach photo (David, 29 Dec 2026).
-    assert add_school_photos(text) == text, (p, 'school card differs from data/school-photos.json')
+    assert differs_only_by_spares(text, add_school_photos(text)), (p, 'school card differs from data/school-photos.json')
     # Surf schools, hire and shops with no page are photo tiles too, not plain text rows (David, 29 Dec 2026).
-    assert add_business_photos(name, text) == text, (p, 'surf business without its photo tile')
+    assert differs_only_by_spares(text, add_business_photos(name, text)), (p, 'surf business without its photo tile')
     # Every place linked near the bottom of a page shows its photo (David, 29 Dec 2026).
-    assert add_place_photos(text) == text, (p, 'place link without a photo')
+    assert differs_only_by_spares(text, add_place_photos(text)), (p, 'place link without a photo')
+    # No page shows the same photo twice (David, 29 Dec 2026).
+    assert not repeats(text), (p, 'same photo twice', repeats(text))
+    # Region links read "Devon beach guides" (David, 29 Dec 2026).
+    assert not re.search(r'>\s*beach guides in [A-Z]', text) and not re.search(r'>\s*Beach guides in ', text), (p, 'beach guides wording')
+    # Every visitor page has one "Need help?" button above the footer (David, 29 Dec 2026).
+    assert text.count(BUTTON) == (0 if name.startswith(NOT_ON) else 1), (p, 'surf trip help button')
     # Stay pages describe the place in paragraphs, with no fact list (David, 28 Dec 2026).
     if name.startswith('accommodation/stays/'):
         assert not re.search(r'>\s*Practical property details|property-fact-grid"', text, re.I), p
@@ -147,6 +164,9 @@ for p in sorted(root.rglob('*')):
             unlabelled = unlabelled_form_controls(body)
             assert not unlabelled, (p, unlabelled[:6])
         forms += 1
+# One teal for every clickable button, set once at the end of site-navigation.css (David, 29 Dec 2026).
+nav_css = (root/'site-navigation.css').read_text()
+assert re.search(r'body :is\(\.btn, \.button, [^{]*\.plan-help-link[^{]*\{\s*background: #40c1c8 !important', nav_css), 'one button colour'
 references = {p: page_references(text) for p,text in html_pages}
 for p, page in references.items():
     for asset in page.assets:

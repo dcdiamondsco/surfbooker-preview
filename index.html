@@ -381,10 +381,9 @@
         .map-directory a { color: #06788a; }
         .family-surf-plan { margin-top:clamp(1.8rem,4vw,3rem); }
         .family-surf-plan h3 { margin:0 0 .5rem; color:#0f2a33; font:400 clamp(26px,3vw,34px)/1.08 "Instrument Serif",serif; }
-        /* 29 Dec 2026, David: a beach photo behind each destination, filling whole rows (four then three). */
+        /* 29 Dec 2026, David: a beach photo behind each destination, two to a row at every size. */
         .family-surf-plan ul { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:14px; list-style:none; padding:0; margin:.85rem 0 0; }
-        .family-surf-plan .family-card { grid-column:span 3; aspect-ratio:auto; height:300px; }
-        .family-surf-plan .family-card:nth-child(n+5) { grid-column:span 4; }
+        .family-surf-plan .family-card { grid-column:span 6; aspect-ratio:auto; height:300px; }
         .family-card > img { position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; }
         .family-surf-plan .family-card::before { background:linear-gradient(to top,rgba(4,18,23,.88),rgba(4,18,23,.68) 42%,rgba(4,18,23,0) 78%); }
         .family-card strong { display:block; }
@@ -392,14 +391,10 @@
         .family-surf-plan a { color:#fff; }
         .family-card strong a::after { content:""; position:absolute; inset:0; }
         .family-surf-plan a:hover { text-decoration:underline; }
-        @media (max-width:1000px) {
-          .family-surf-plan .family-card, .family-surf-plan .family-card:nth-child(n+5) { grid-column:span 6; }
-          .family-surf-plan .family-card:last-child { grid-column:1 / -1; }
-        }
         @media (max-width:700px) {
           .family-surf-plan ul { width:100vw; margin-left:calc(50% - 50vw); gap:4px; }
-          .family-surf-plan .family-card:nth-child(n) { grid-column:1 / -1; height:240px; }
-          .family-surf-plan .image-card-content { padding:18px 40px; }
+          .family-surf-plan .family-card:nth-child(n) { grid-column:span 6; height:200px; }
+          .family-surf-plan .image-card-content { padding:14px 16px; }
         }
 
         .map-skip-search { color: #06788a; text-decoration: underline; text-underline-offset: .18em; }
@@ -588,7 +583,7 @@
     }
 
     .region-devon { background-image: url("/img/lic-uk-destinations-bigbury-on-sea-480.webp"); }
-    .region-north-devon { background-image: url("/img/lic-uk-destinations-woolacombe-480.webp"); }
+    .region-north-devon { background-image: url("/img/destinations/woolacombe-480.webp"); }
     .region-south-devon { background-image: url("/img/lic-uk-destinations-bantham-480.webp"); }
     .region-cornwall { background-image: url("/img/lic-cornwall-praa-sands-480.webp"); }
     .region-help { background-image: url("/images/help%20me%20decide.jpeg"); }
@@ -859,6 +854,23 @@
     }
   .trip-intro-link { color: #06788A; font-weight: 400; text-decoration: none; }
   .trip-intro-link:hover { text-decoration: underline; }
+  
+    /* Help button at the far right of the "Plan a UK surf holiday" heading (David, 29 Dec 2026). */
+    :root:not(#sb):not(#sb):not(#sb) body main .plan-heading { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; align-items: start; row-gap: 0; width: 100% !important; max-width: none !important; }
+    :root:not(#sb):not(#sb):not(#sb) body main .plan-heading .section-copy { grid-column: 1 / -1; }
+    :root:not(#sb):not(#sb):not(#sb) body main .plan-help-link { display: block !important; margin: -11px 0 10px !important; padding: 13px 24px !important; font: 700 17px/1.3 var(--sb-font-body) !important; text-align: center; text-decoration: none !important; }
+    /* "Own a business?" button under the first six tiles (David, 29 Dec 2026). */
+    :root:not(#sb):not(#sb):not(#sb) body main .own-business { max-width: none !important; margin: 32px 0 0 !important; padding: 0 !important; }
+    :root:not(#sb):not(#sb):not(#sb) body main .own-business .plan-help-link { display: inline-block !important; margin: 0 8px 0 0 !important; }
+    /* The help button sits beside it on wider screens, and under the intro text on phones. */
+    @media (min-width: 701px) { :root:not(#sb):not(#sb):not(#sb) body main .plan-heading .plan-help-link { display: none !important; } }
+    :root:not(#sb):not(#sb):not(#sb) body main .plan-help-link:focus-visible { outline: 3px solid #1c8fa0 !important; outline-offset: 3px; }
+    @media (max-width: 700px) {
+      :root:not(#sb):not(#sb):not(#sb) body main .plan-heading { grid-template-columns: minmax(0, 1fr); }
+      :root:not(#sb):not(#sb):not(#sb) body main .own-business .plan-help-link { display: block !important; margin: 0 !important; }
+      :root:not(#sb):not(#sb):not(#sb) body main .own-business .plan-help-wide { display: none !important; }
+      :root:not(#sb):not(#sb):not(#sb) body main .plan-heading .plan-help-link { order: 3; margin: 16px 0 0 !important; }
+    }
   </style>
 
   <script type="application/ld+json">
@@ -938,8 +950,9 @@
 
   <main id="main" tabindex="-1">
   <section class="home-section" id="plan-your-trip" aria-labelledby="plan-title">
-    <div class="section-heading">
+    <div class="section-heading plan-heading">
       <h2 class="section-title" id="plan-title">Plan a UK surf holiday</h2>
+      <a class="plan-help-link" href="/surf-trip-help/">Need help booking a trip?</a>
       <p class="section-copy">Whether it’s your first <a class="trip-intro-link" href="/accommodation/#weekend-surf-trip">surf weekend</a> or a family holiday by the coast, compare beaches, <a class="trip-intro-link" href="/surf-lessons/#first-surf-lesson">beginner lessons</a>, board hire and places to stay across more than 90 UK surf destinations. Start with <a class="trip-intro-link" href="/accommodation/cornwall/">surf holidays in Cornwall</a>, <a class="trip-intro-link" href="/accommodation/devon/">Devon</a> and <a class="trip-intro-link" href="/accommodation/wales/">Wales</a>.</p>
     </div>
     <div class="category-grid">
@@ -950,17 +963,17 @@
       <a class="image-card category-card category-food" href="/food-and-drink/"><div class="image-card-content"><h3>Food and Drink</h3><p>Plan coffee, lunch and evenings.</p></div></a>
       <article class="image-card category-card category-things inactive-card" aria-label="Things to do"><div class="image-card-content"><h3>Things to Do</h3><p>More coastal ideas are being added.</p></div></article>
     </div>
+    <p class="own-business"><a class="plan-help-link" href="/list-your-business/">Own a business?</a> <a class="plan-help-link plan-help-wide" href="/surf-trip-help/">Need help booking a trip?</a></p>
     <section class="family-surf-plan" aria-labelledby="family-surf-title">
       <h3 id="family-surf-title">Planning a family surf holiday?</h3>
       <p class="section-copy">Pick a beach and check access first, then ask the surf school about minimum ages, swimming ability and equipment before choosing where to stay. Check lifeguard dates and conditions before heading into the water.</p>
       <ul>
-        <li class="image-card family-card"><img src="/img/guide-cards/westward-ho-480.webp" srcset="/img/guide-cards/westward-ho-480.webp 480w, /img/guide-cards/westward-ho-800.webp 800w" sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw" width="800" height="533" alt="Pebble ridge and beach at Westward Ho!" loading="lazy" decoding="async"><div class="image-card-content"><strong><a href="/guides/westward-ho/">Westward Ho!</a></strong></div></li>
-        <li class="image-card family-card"><img src="/img/guide-cards/polzeath-480.webp" srcset="/img/guide-cards/polzeath-480.webp 480w, /img/guide-cards/polzeath-800.webp 800w" sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw" width="800" height="533" alt="Families on the wide sands of Polzeath beach under a deep blue sky" loading="lazy" decoding="async"><div class="image-card-content"><strong><a href="/guides/polzeath/">Polzeath</a></strong></div></li>
-        <li class="image-card family-card"><img src="/img/guide-cards/caswell-bay-2-480.webp" srcset="/img/guide-cards/caswell-bay-2-480.webp 480w, /img/guide-cards/caswell-bay-2-800.webp 800w" sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw" width="800" height="533" alt="The beach at Caswell Bay" loading="lazy" decoding="async"><div class="image-card-content"><strong><a href="/guides/caswell-bay/">Caswell Bay</a></strong></div></li>
-        <li class="image-card family-card"><img src="/img/guide-cards/mawgan-porth-480.webp" srcset="/img/guide-cards/mawgan-porth-480.webp 480w, /img/guide-cards/mawgan-porth-800.webp 800w" sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw" width="800" height="533" alt="Mawgan Porth beach at low tide with the headland beyond" loading="lazy" decoding="async"><div class="image-card-content"><strong><a href="/guides/mawgan-porth/">Mawgan Porth</a></strong></div></li>
-        <li class="image-card family-card"><img src="/img/guide-cards/harlyn-bay-480.webp" srcset="/img/guide-cards/harlyn-bay-480.webp 480w, /img/guide-cards/harlyn-bay-800.webp 800w" sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw" width="800" height="533" alt="Waves rolling into Harlyn Bay under a sky of white clouds" loading="lazy" decoding="async"><div class="image-card-content"><strong><a href="/guides/harlyn-bay/">Harlyn Bay</a></strong></div></li>
-        <li class="image-card family-card"><img src="/img/guide-cards/broad-haven-480.webp" srcset="/img/guide-cards/broad-haven-480.webp 480w, /img/guide-cards/broad-haven-800.webp 800w" sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw" width="800" height="533" alt="Broad Haven beach with waves rolling in at sunset, Pembrokeshire" loading="lazy" decoding="async"><div class="image-card-content"><strong><a href="/guides/broad-haven/">Broad Haven</a></strong></div></li>
-        <li class="image-card family-card"><img src="/img/guide-cards/port-eynon-480.webp" srcset="/img/guide-cards/port-eynon-480.webp 480w, /img/guide-cards/port-eynon-800.webp 800w" sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw" width="800" height="533" alt="Families and a beach kite on the sand at Port Eynon, with the village above" loading="lazy" decoding="async"><div class="image-card-content"><strong><a href="/guides/port-eynon/">Port Eynon</a></strong></div></li>
+        <li class="image-card family-card"><img src="/img/guide-cards/westward-ho-480.webp" srcset="/img/guide-cards/westward-ho-480.webp 480w, /img/guide-cards/westward-ho-800.webp 800w" sizes="50vw" width="800" height="533" alt="Pebble ridge and beach at Westward Ho!" loading="lazy" decoding="async"><div class="image-card-content"><strong><a href="/guides/westward-ho/">Westward Ho!</a></strong></div></li>
+        <li class="image-card family-card"><img src="/img/guide-cards/polzeath-480.webp" srcset="/img/guide-cards/polzeath-480.webp 480w, /img/guide-cards/polzeath-800.webp 800w" sizes="50vw" width="800" height="533" alt="Families on the wide sands of Polzeath beach under a deep blue sky" loading="lazy" decoding="async"><div class="image-card-content"><strong><a href="/guides/polzeath/">Polzeath</a></strong></div></li>
+        <li class="image-card family-card"><img src="/img/guide-cards/caswell-bay-2-480.webp" srcset="/img/guide-cards/caswell-bay-2-480.webp 480w, /img/guide-cards/caswell-bay-2-800.webp 800w" sizes="50vw" width="800" height="533" alt="The beach at Caswell Bay" loading="lazy" decoding="async"><div class="image-card-content"><strong><a href="/guides/caswell-bay/">Caswell Bay</a></strong></div></li>
+        <li class="image-card family-card"><img src="/img/guide-cards/mawgan-porth-480.webp" srcset="/img/guide-cards/mawgan-porth-480.webp 480w, /img/guide-cards/mawgan-porth-800.webp 800w" sizes="50vw" width="800" height="533" alt="Mawgan Porth beach at low tide with the headland beyond" loading="lazy" decoding="async"><div class="image-card-content"><strong><a href="/guides/mawgan-porth/">Mawgan Porth</a></strong></div></li>
+        <li class="image-card family-card"><img src="/img/guide-cards/broad-haven-480.webp" srcset="/img/guide-cards/broad-haven-480.webp 480w, /img/guide-cards/broad-haven-800.webp 800w" sizes="50vw" width="800" height="533" alt="Broad Haven beach with waves rolling in at sunset, Pembrokeshire" loading="lazy" decoding="async"><div class="image-card-content"><strong><a href="/guides/broad-haven/">Broad Haven</a></strong></div></li>
+        <li class="image-card family-card"><img src="/img/destinations/woolacombe-800.webp" srcset="/img/destinations/woolacombe-480.webp 480w, /img/destinations/woolacombe-800.webp 800w, /img/destinations/woolacombe-1024.webp 1024w" sizes="50vw" width="800" height="530" alt="Woolacombe beach seen over wildflowers and rocks, with Morte Point beyond" loading="lazy" decoding="async"><div class="image-card-content"><strong><a href="/guides/woolacombe/">Woolacombe</a></strong></div></li>
       </ul>
     </section>
   </section>
@@ -1061,7 +1074,7 @@
       <article class="finder-card finder-westward-ho" data-destination-tags="beginner family space lively" data-region="North Devon" data-search="Broad sandy beach, three listed surf schools and village facilities close to the water." style="background-image:url('/img/guides-westwardho-beach-front-480.webp')"><h3><a href="/guides/westward-ho/">Westward Ho!</a></h3></article>
       <article class="finder-card finder-croyde" data-destination-tags="lively" data-region="North Devon" data-search="A classic surf village known for powerful beach-break waves and a strong surf culture." style="background-image:url('/img/lic-uk-destinations-croyde-480.webp')"><h3><a href="/guides/croyde/">Croyde</a></h3></article>
       <article class="finder-card finder-saunton" data-destination-tags="beginner family space" data-region="North Devon" data-search="A long sandy beach with plenty of room and forgiving waves on suitable days." style="background-image:url('/img/lic-uk-destinations-saunton-480.webp')"><h3><a href="/guides/saunton/">Saunton Sands</a></h3></article>
-      <article class="finder-card finder-woolacombe" data-destination-tags="family space lively" data-region="North Devon" data-search="A huge beach with surf schools, village facilities and plenty to do nearby." style="background-image:url('/img/lic-uk-destinations-woolacombe-480.webp')"><h3><a href="/guides/woolacombe/">Woolacombe</a></h3></article>
+      <article class="finder-card finder-woolacombe" data-destination-tags="family space lively" data-region="North Devon" data-search="A huge beach with surf schools, village facilities and plenty to do nearby." style="background-image:url('/img/destinations/woolacombe-480.webp')"><h3><a href="/guides/woolacombe/">Woolacombe</a></h3></article>
       <article class="finder-card finder-card-featured finder-llangennith" data-destination-tags="space lively" data-region="Gower, Wales" data-search="A vast Atlantic-facing beach with space, exposure and a proper surf-trip atmosphere." style="background-image:url('/img/lic-uk-destinations-llangennith-480.webp')"><h3><a href="/guides/llangennith/">Llangennith</a></h3></article>
       <article class="finder-card finder-caswell-bay" data-destination-tags="beginner family" data-region="Gower, Wales" data-search="A compact, accessible sandy bay that can work well for coached first sessions." style="background-image:url('/img/lic-uk-destinations-caswell-bay-480.webp')"><h3><a href="/guides/caswell-bay/">Caswell Bay</a></h3></article>
       <article class="finder-card finder-newgale" data-destination-tags="beginner family space" data-region="Pembrokeshire, Wales" data-search="A long, exposed beach with plenty of room and several options for lessons and equipment hire." style="background-image:url('/img/lic-uk-destinations-newgale-480.webp')"><h3><a href="/guides/newgale/">Newgale</a></h3></article>
@@ -1074,7 +1087,7 @@
 
   </main>
   <script src="/surf-destinations.js" defer></script>
-  <script src="/trip-planning.js?v=finder-v22-names" defer></script>
+  <script src="/trip-planning.js?v=finder-v23-photos" defer></script>
 
   <footer class="sb-site-footer">
     <nav class="sb-footer-group" aria-label="Visitor links">

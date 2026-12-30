@@ -1,25 +1,25 @@
 {
- "_note": "Photo behind each surf school's card. 'beach' uses that beach's photo from destination-photos.json; 'image' is the school's own photo or its own view of its beach. One photo per school, on every page.",
+ "_note": "Photo behind each surf school's card. 'spare' is a photo from spare-photos.json, never the beach's main photo; 'image' or 'file' is the school's own photo. One photo per school, on every page.",
  "barefoot-surf-school": {
-  "beach": "putsborough"
+  "spare": "putsborough/2"
  },
  "big-blue-surf-school": {
-  "beach": "summerleaze"
+  "spare": "summerleaze/3"
  },
  "big-green-adventures": {
-  "beach": "crantock"
+  "spare": "crantock/1"
  },
  "breakers-surf-school": {
-  "beach": "trevaunance-cove"
+  "spare": "trevaunance-cove/1"
  },
  "bude-surfing-experience": {
-  "beach": "summerleaze"
+  "spare": "summerleaze/1"
  },
  "cornish-wave": {
-  "beach": "towan-newquay"
+  "spare": "towan-newquay/1"
  },
  "cornwall-surfing-academy": {
-  "beach": "holywell-bay"
+  "spare": "holywell-bay/1"
  },
  "croyde-surf-hire": {
   "image": "/img/img-7559-croyde-bay",
@@ -40,22 +40,22 @@
   "alt": "Croyde Bay and the village from the road above Down End"
  },
  "discovery-surf-school": {
-  "beach": "bigbury-on-sea"
+  "spare": "bigbury-on-sea/1"
  },
  "fistral-beach-surf-school": {
-  "beach": "fistral"
+  "spare": "fistral/2"
  },
  "global-boarders": {
-  "beach": "gwithian-godrevy"
+  "spare": "gwithian-godrevy/2"
  },
  "gwithian-academy-of-surfing": {
-  "beach": "gwithian-godrevy"
+  "spare": "gwithian-godrevy/4"
  },
  "harlyn-surf-school": {
-  "beach": "harlyn-bay"
+  "spare": "harlyn-bay/1"
  },
  "hayle-surf-school": {
-  "beach": "hayle-towans"
+  "spare": "hayle-towans/2"
  },
  "ho-surf": {
   "file": "/img/opt/images-ho-surf.webp",
@@ -82,13 +82,31 @@
   "alt": "Aerial view of surfers in the water at Croyde Bay"
  },
  "newquay-activity-centre": {
-  "beach": "great-western"
+  "spare": "great-western/1"
  },
  "newquay-surfing-school": {
-  "beach": "great-western"
+  "spare": "great-western/3"
  },
  "nick-thorn-surf-coaching": {
-  "beach": "putsborough"
+  "spare": "putsborough/1"
+ },
+ "north-coast-watersports-guided-trips": {
+  "image": "/img/melvich-bay-waves",
+  "sizes": [
+   [
+    480,
+    282
+   ],
+   [
+    800,
+    470
+   ],
+   [
+    1024,
+    602
+   ]
+  ],
+  "alt": "Waves rolling into Melvich Bay, seen from the dunes"
  },
  "north-devon-surf-school": {
   "file": "/images/north-devon-surf-school.webp",
@@ -101,25 +119,25 @@
   "alt": "North Devon Surf School premises beside Northam Burrows in Westward Ho!"
  },
  "oa-surf-club": {
-  "beach": "widemouth-bay"
+  "spare": "widemouth-bay/1"
  },
  "perranporth-surf-school": {
-  "beach": "perranporth"
+  "spare": "perranporth/2"
  },
  "quiksilver-surf-school-newquay": {
-  "beach": "fistral"
+  "spare": "fistral/3"
  },
  "sennen-surfing-centre": {
-  "beach": "sennen-cove"
+  "spare": "sennen-cove/1"
  },
  "st-ives-surf-school": {
-  "beach": "porthmeor"
+  "spare": "porthmeor/1"
  },
  "stoked-surf-school": {
-  "beach": "perranporth"
+  "spare": "perranporth/1"
  },
  "surf-sanctuary": {
-  "beach": "fistral"
+  "spare": "fistral/4"
  },
  "surf-saunton": {
   "image": "/img/img-7550",
@@ -177,22 +195,22 @@
   "alt": "Surfers in the shallows at Croyde Bay"
  },
  "surfing-woolacombe": {
-  "beach": "woolacombe"
+  "spare": "woolacombe/1"
  },
  "surfs-up-surf-school": {
-  "beach": "polzeath"
+  "spare": "polzeath/3"
  },
  "tris-surf-shop": {
-  "beach": "porthtowan"
+  "spare": "porthtowan/1"
  },
  "walking-on-waves": {
-  "beach": "saunton"
+  "spare": "saunton/1"
  },
  "wavehunters": {
-  "beach": "polzeath"
+  "spare": "polzeath/1"
  },
  "westcountry-surf-school": {
-  "beach": "watergate-bay"
+  "spare": "watergate-bay/3"
  },
  "westward-waves-surf-school": {
   "file": "/images/westward-waves-surf-school.webp",
@@ -205,6 +223,6 @@
   "alt": "Westward Waves Surf School beachside van at Westward Ho!"
  },
  "woolacombe-surf-centre": {
-  "beach": "woolacombe"
+  "spare": "woolacombe/2"
  }
 }
