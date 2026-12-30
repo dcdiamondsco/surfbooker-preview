@@ -1,5 +1,5 @@
 """Add the small "Review pending" label to the header photo of every food and drink
-venue page we have not reviewed ourselves (David, 30 Dec 2026). The eight pages with
+venue page we have not reviewed ourselves (David, 30 Dec 2026). The seven pages with
 his own review and photos are left alone."""
 import pathlib, re, sys
 
