@@ -6,21 +6,15 @@ Sandy Cove Hotel and Westbeach One are not listed: they are on preview `main` on
 import re
 
 HELD = {
-    # Restaurant's own photo, no permission yet.
-    'food-drink/westward-ho/morans/',
     # All seven photos are tagged as made or edited with an AI tool; to be confirmed.
     'accommodation/stays/newberry-beach-lodge/',
     # May have closed: its website address is for sale.
     'food-drink/westward-ho/the-village-inn/',
 }
-ASSETS = ('images/food-drink/westward-ho/morans/', 'images/accommodation/properties/newberry-beach-lodge/')
+ASSETS = ('images/accommodation/properties/newberry-beach-lodge/',)
 
 # Wording about a held page that sits outside a card or list row: page, text, replacement.
-LEFTOVERS = [
-    ('food-drink/westward-ho/index.html', ' Morans does Thai food and cocktails, and The Pier House', ' and The Pier House'),
-    ('food-drink/westward-ho/index.html', 'to pub food, Thai and a clifftop table', 'to pub food and a clifftop table'),
-    ('food-drink/westward-ho/index.html', ',{"@type":"ListItem","position":5,"name":"Morans","url":"https://surfbooker.com/food-drink/westward-ho/morans/"}', ''),
-]
+LEFTOVERS = []
 
 def is_held(name):
     return name.startswith(tuple(HELD) + ASSETS)
