@@ -5,7 +5,7 @@ import pathlib, re, sys
 
 REVIEWED = {
     'westward-ho/cabana', 'westward-ho/tea-on-the-green', 'westward-ho/the-pier-house',
-    'westward-ho/the-waterfront-inn', 'westward-ho/morans', 'instow/the-instow-arms',
+    'westward-ho/the-waterfront-inn', 'instow/the-instow-arms',
     'clevedon/teatro-lounge', 'haverfordwest/forbidden-florist',
 }
 LABEL = ('      <aside class="food-review-status" aria-label="Independent review status">'
@@ -18,7 +18,7 @@ for p in sorted((root / 'food-drink').glob('*/*/index.html')):
     text = p.read_text(encoding='utf-8')
     if 'class="food-venue-page' not in text:
         continue
-    if slug in REVIEWED or slug.endswith('-live-version'):
+    if slug in REVIEWED:
         skipped += 1
         continue
     if 'food-review-status' in text:
