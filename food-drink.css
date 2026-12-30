@@ -87,7 +87,7 @@ body.food-venue-page {
 .food-review-status {
   position: absolute;
   z-index: 3;
-  top: 24px;
+  bottom: 18px;
   right: max(20px, calc((100% - 1180px) / 2));
   max-width: 120px;
   color: #fff;
@@ -99,7 +99,7 @@ body.food-venue-page {
 }
 
 @media (max-width: 640px) {
-  .food-review-status { top: 20px; right: 14px; max-width: 90px; }
+  .food-review-status { bottom: 14px; right: 14px; max-width: 90px; }
 }
 
 .food-hero-content {

@@ -1061,9 +1061,16 @@ html body .dg-hero-media img[src*="/images/brand/"] { display: none !important; 
   :root:not(#sb, .listing-page):not(#sb):not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body main .region-strip > .image-card { aspect-ratio: 3 / 2 !important; min-height: 0 !important; }
 }
 
-/* 30 Dec 2026, David: "Review pending" sits at the top of the header photo on phones, away from the address. */
+/* 30 Dec 2026, David: "Review pending" sits at the bottom right of the header photo, clear of
+   the name and address on the left. Both stay pages and food and drink pages. */
+:root:not(#sb, .listing-page):not(#sb) body :is(.property-review-status-hero, .food-review-status) {
+  top: auto !important; bottom: 18px !important; right: max(20px, calc((100% - 1180px) / 2)) !important;
+  max-width: 110px !important; text-align: right;
+}
 @media (max-width: 700px) {
-  :root:not(#sb, .listing-page):not(#sb) body .property-review-status-hero { top: 20px !important; bottom: auto !important; right: 14px !important; max-width: 90px !important; text-align: right; }
+  :root:not(#sb, .listing-page):not(#sb) body :is(.property-review-status-hero, .food-review-status) { bottom: 14px !important; right: 14px !important; max-width: 90px !important; }
+  /* The address stops short of the label instead of running under it. */
+  :root:not(#sb, .listing-page):not(#sb) body :is(.accommodation-hero, .food-hero):has(:is(.property-review-status-hero, .food-review-status)) :is(.property-hero-address, .sb-hero-address) { padding-right: 104px !important; }
 }
 
 /* 30 Dec 2026, David: on phones the homepage region photos (Devon, Wales, Cornwall...) are full page width, one per row. */
