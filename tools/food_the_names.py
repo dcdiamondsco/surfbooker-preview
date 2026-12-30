@@ -4,7 +4,7 @@ import pathlib, re, sys
 
 NAMES = ['Thatched Inn', 'Heavitree Arms', 'Joiners Arms', 'White Hart Inn', 'Mariners Arms',
          'White Lion Inn', 'Coach And Horses Inn', 'Bay View Inn', 'Smugglers’ Den Inn',
-         'Crealock Arms', 'Bolingey Inn', 'Seiners Arms', 'Westleigh Inn']
+         'Crealock Arms', 'Bolingey Inn', 'Cross Inn', 'Seiners Arms', 'Westleigh Inn']
 
 root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
 pattern = {n: re.compile(r'(?<![Tt]he )(?<!-)\b' + re.escape(n)) for n in NAMES}
