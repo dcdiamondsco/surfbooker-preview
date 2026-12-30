@@ -143,18 +143,22 @@ def keep_or_strip_link(name, credit_links, match):
         return f'<a href="{url}" rel="sponsored noopener">{match[2]}</a>'
     return match[2]
 
-# CSS is cached for a day, so the shared stylesheet's address changes with its content.
-nav_css = '/site-navigation.css?v=' + sha256(Path('site-navigation.css').read_bytes()).hexdigest()[:10]
+# CSS and scripts are cached for a day, so their address changes with their content.
+# Without this a returning visitor can get a new page with yesterday's styling
+# (area page photos stopped short of their tile on 30 December 2026).
+local_asset = re.compile(r'(<(?:link|script)\b[^>]*\b(?:href|src)=")(/[^"?#]+\.(?:css|js))(?:\?[^"#]*)?"', re.I)
 
-# The payment button lives in these files, so an old cached copy must not linger.
-listing_assets = {f'"/{f}"': f'"/{f}?v={sha256(Path(f).read_bytes()).hexdigest()[:10]}"'
-                  for f in ('listing-pages.js', 'listing-pages.css')}
+def version_assets(s, root, seen=None):
+    seen = {} if seen is None else seen
+    def add(match):
+        url = match[2]
+        if url not in seen:
+            seen[url] = sha256((root/unquote(url).lstrip('/')).read_bytes()).hexdigest()[:10]
+        return f'{match[1]}{url}?v={seen[url]}"'
+    return local_asset.sub(add, s)
 
 def render(name, s, route):
     s = normalise_editorial_markup(name, s)
-    for old, new in listing_assets.items():
-        s = s.replace(old, new)
-    s = re.sub(r'(<link\b[^>]*\bhref=")/site-navigation\.css(?:\?v=[^"]*)?"', rf'\g<1>{nav_css}"', s)
     s = re.sub(r'<a\b[^>]*href="[^"]*"[^>]*>.*?</a>',lambda m: '' if hold.search(m[0].split('>')[0]) else m[0],s,flags=re.S|re.I)
     s = s.replace('fistral-beach-surfers-sunset-', 'lic-cornwall-fistral-beach-')
     s = re.sub(r'<p class="dg-(?:hero-credit|credits)">[^\n]*?The Esplanade Hotel.*?</p>','<p class="dg-credits"><a href="/image-credits/">Image credits</a></p>',s)
@@ -217,6 +221,10 @@ def build(out):
         s=swap_repeats(name,s)
         check(name,s)
         dest.write_text(s)
+    # Last, so each version matches the finished file.
+    versions = {}
+    for page in out.rglob('*.html'):
+        page.write_text(version_assets(page.read_text(), out, versions))
     if rendered_noindex != NOINDEX_PAGES:
         raise ValueError(('missing noindex pages', sorted(NOINDEX_PAGES - rendered_noindex)))
     rules=Path('release/redirects').read_text()

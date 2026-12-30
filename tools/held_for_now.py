@@ -30,6 +30,9 @@ def remove_held(name, text):
         if name == page:
             if old not in text: raise ValueError((name, old))
             text = text.replace(old, new)
+    if 'accommodation/stays/newberry-beach-lodge/' in HELD:
+        # Combe Martin's only stay is held, so the area stay pages leave Combe Martin out until it is published.
+        text = re.sub(r'<article class="area-place"><h3><a href="/guides/combe-martin/#stay">(?:(?!</article>).)*</article>', '', text, flags=re.S)
     for page in HELD:
         if page not in text: continue
         url = re.escape('/' + page)
