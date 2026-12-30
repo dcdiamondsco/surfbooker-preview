@@ -107,14 +107,6 @@
   </form>
     </div></div></section>
     
-    <form name="site-activity" hidden data-netlify="true">
-      <input type="hidden" name="form-name" value="site-activity">
-      <input type="text" name="event_type">
-      <input type="text" name="event_target">
-      <input type="text" name="event_detail">
-      <input type="text" name="page_url">
-      <input type="text" name="timestamp">
-    </form>
   
   <div class="regional-trip-routes" data-school-trip-links><p>Planning your visit? Read the <a href="/guides/crantock/">Crantock beach guide</a> and find <a href="/accommodation/crantock-beach/">places to stay near Crantock</a>.</p></div>
   </main>
@@ -143,27 +135,6 @@
     function encodeForm(data) {
       return Object.keys(data).map((key) => encodeURIComponent(key) + "=" + encodeURIComponent(data[key])).join("&");
     }
-    function trackEvent(eventType, eventTarget, eventDetail) {
-      const payload = encodeForm({
-        "form-name": "site-activity",
-        event_type: eventType,
-        event_target: eventTarget,
-        event_detail: eventDetail || "",
-        page_url: window.location.pathname,
-        timestamp: new Date().toISOString()
-      });
-      if (navigator.sendBeacon) {
-        navigator.sendBeacon("/", new Blob([payload], { type: "application/x-www-form-urlencoded" }));
-        return;
-      }
-      fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: payload,
-        keepalive: true
-      }).catch(() => {});
-    }
-    trackEvent("listing_view", "big-green-adventures", "school-page");
   
     const availabilityForm = document.getElementById("availability-form");
     const availabilityStatus = document.getElementById("availability-status");
@@ -197,7 +168,6 @@
         const response = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: encodeForm(payload) });
         if (!response.ok) throw new Error("Submission failed");
         availabilityStatus.textContent = "Availability request sent. Surfbooker will use these details to help check the lesson with Big Green Adventures. This is not a confirmed booking.";
-        trackEvent("enquiry", "big-green-adventures", availabilityForm.elements["preferred_date"].value);
         availabilityForm.reset();
         syncPartyField();
       } catch (error) {

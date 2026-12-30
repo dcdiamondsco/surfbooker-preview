@@ -107,17 +107,6 @@
               if (!response.ok) throw new Error("Submission failed");
               form.reset();
               status.textContent = "Thanks, we’ve received your hire enquiry. No equipment has been reserved yet.";
-              try {
-                const activityPayload = encodeHireEnquiry({
-                  "form-name": "site-activity",
-                  event_type: "enquiry",
-                  event_target: "westward-waves-surf-school",
-                  page_url: window.location.pathname,
-                  timestamp: new Date().toISOString()
-                });
-                if (navigator.sendBeacon) navigator.sendBeacon("/", new Blob([activityPayload], { type: "application/x-www-form-urlencoded" }));
-                else fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: activityPayload, keepalive: true }).catch(() => {});
-              } catch { /* Optional analytics must not affect enquiry feedback. */ }
             } catch (error) {
               status.textContent = "We couldn’t confirm your enquiry was sent. Your details are still here. Try again or email hello@surfbooker.com.";
             } finally {
@@ -130,14 +119,6 @@
     </section>
   
       
-    <form name="site-activity" hidden data-netlify="true">
-      <input type="hidden" name="form-name" value="site-activity">
-      <input type="text" name="event_type">
-      <input type="text" name="event_target">
-      <input type="text" name="event_detail">
-      <input type="text" name="page_url">
-      <input type="text" name="timestamp">
-    </form>
   
     
     </main>
