@@ -14,6 +14,8 @@ HELD = {
     'food-drink/bideford/crabby-dicks/',
     # Listed as permanently closed (checked 30 Dec 2026).
     'food-drink/bideford/sagor-indian-palace/',
+    # CAMRA lists it as closed long term since 5 October 2026.
+    'food-drink/bideford/the-appledore-inn/',
 }
 ASSETS = ('images/accommodation/properties/newberry-beach-lodge/',)
 
