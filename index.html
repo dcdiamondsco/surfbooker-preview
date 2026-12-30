@@ -45,8 +45,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/styles.css?v=e5f823ce79">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=337bfca5ca">
 
   <style>
     :root {
@@ -343,26 +343,16 @@
     }
 
     .surf-marker-wrap { background: transparent; border: 0; }
-    .surf-marker {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #ffffff;
-      color: var(--ink);
-      border: 3px solid var(--ink);
-      box-shadow: 0 4px 12px rgba(15,42,51,.28);
-      transition: transform .15s ease;
-      overflow: hidden;
-    }
-    .surf-marker img { width: 22px; height: 22px; object-fit: contain; display: block; }
+    .surf-marker { width: 26px; height: 34px; transform-origin: 50% 100%; transition: transform .15s ease; }
+    .surf-marker svg { display: block; filter: drop-shadow(0 2px 3px rgba(15,42,51,.35)); }
+    .map-city { background: none; border: 0; visibility: hidden; pointer-events: none; }
+    .map-city.is-shown { visibility: visible; }
+    .map-city i { position: absolute; left: -2.5px; top: -2.5px; width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px #0f2a33; }
+    .map-city span { position: absolute; left: 0; top: 0; white-space: nowrap; color: #fff; font: 600 12px/1.2 "Space Grotesk", sans-serif; text-shadow: 0 0 2px #0f2a33, 0 0 3px #0f2a33, 0 0 4px #0f2a33, 0 1px 2px #0f2a33; }
     .surf-marker:hover { transform: scale(1.12); }
 
     #surf-map.map-zoomed-out .surf-marker {
       transform: scale(.56);
-      box-shadow: 0 3px 8px rgba(15,42,51,.22);
     }
 
     #surf-map.map-zoomed-out .surf-marker:hover {
@@ -514,19 +504,19 @@
 
     .category-lessons { background-image: url("/images/Surf%20lessons.jpg"); }
     .category-hire { background-image: url("/images/Surf%20Hire.jpg"); }
-    .category-guides { background-image: image-set(url("/img/sunny-home/guides-480.webp") 1x, url("/img/sunny-home/guides-960.webp") 2x); }
+    .category-guides { background-image: url("/img/opt/images-beach-guides.webp"); }
     .category-accommodation { background-image: url("/images/Accommodation.jpg"); }
     .category-food { background-image: url("/images/Food%20and%20drink.jpg"); }
     .category-things { background-image: url("/img/opt/images-things-to-do.webp"); }
     /* Responsive versions of the same category photographs. */
     .category-accommodation { background-image: image-set(url("/img/home-tile-accommodation-480.webp") 1x, url("/img/home-tile-accommodation-960.webp") 2x, url("/images/Accommodation.jpg") 3x); }
     .category-hire { background-image: image-set(url("/img/home-tile-hire-480.webp") 1x, url("/img/home-tile-hire-960.webp") 2x, url("/images/Surf%20Hire.jpg") 3x); }
-    .category-guides { background-image: image-set(url("/img/sunny-home/guides-480.webp") 1x, url("/img/sunny-home/guides-960.webp") 2x); }
+    .category-guides { background-image: image-set(url("/img/home-tile-guides-480.webp") 1x, url("/img/home-tile-guides-960.webp") 2x, url("/img/opt/images-beach-guides.webp") 3x); }
     .category-things { background-image: image-set(url("/img/home-tile-things-480.webp") 1x, url("/img/home-tile-things-960.webp") 2x, url("/img/opt/images-things-to-do.webp") 3x); }
     @media (max-width: 540px) {
       .category-accommodation { background-image: image-set(url("/img/home-tile-accommodation-320.webp") 1x, url("/img/home-tile-accommodation-544.webp") 2x, url("/img/home-tile-accommodation-800.webp") 3x); }
       .category-hire { background-image: image-set(url("/img/home-tile-hire-320.webp") 1x, url("/img/home-tile-hire-544.webp") 2x, url("/img/home-tile-hire-800.webp") 3x); }
-      .category-guides { background-image: image-set(url("/img/sunny-home/guides-480.webp") 1x, url("/img/sunny-home/guides-960.webp") 2x); }
+      .category-guides { background-image: image-set(url("/img/home-tile-guides-320.webp") 1x, url("/img/home-tile-guides-544.webp") 2x, url("/img/home-tile-guides-800.webp") 3x); }
       .category-things { background-image: image-set(url("/img/home-tile-things-320.webp") 1x, url("/img/home-tile-things-544.webp") 2x, url("/img/home-tile-things-800.webp") 3x); }
     }
 
@@ -583,22 +573,22 @@
     }
 
     .region-devon { background-image: url("/img/lic-uk-destinations-bigbury-on-sea-480.webp"); }
-    .region-north-devon { background-image: url("/img/coast-refresh/woolacombe-480.webp"); }
-    .region-south-devon { background-image: url("/img/guide-cards/bantham-2-480.webp"); }
+    .region-north-devon { background-image: url("/img/destinations/woolacombe-480.webp"); }
+    .region-south-devon { background-image: url("/img/lic-uk-destinations-bantham-480.webp"); }
     .region-cornwall { background-image: url("/img/lic-cornwall-praa-sands-480.webp"); }
     .region-help { background-image: url("/images/help%20me%20decide.jpeg"); }
     .region-wales { background-image: url("/img/lic-uk-destinations-llangennith-480.webp"); }
     .region-scotland { background-image: url("/img/lic-uk-destinations-balevullin-tiree-480.webp"); }
-    .region-northeast { background-image: url("/img/regions/northeast-england-yorkshire-480.webp"); }
+    .region-northeast { background-image: url("/img/lic-uk-destinations-tynemouth-longsands-480.webp"); }
     .region-northern-ireland { background-image: url("/img/lic-uk-destinations-portrush-east-strand-480.webp"); }
-    .region-southern-england { background-image: url("/img/guide-cards/kimmeridge-bay-480.webp"); }
+    .region-southern-england { background-image: url("/img/lic-uk-destinations-kimmeridge-bay-480.webp"); }
 
     .destination-card h3 { font-size: 19px; }
     .destination-card p { font-size: 12px; }
 
     .destination-croyde { background-image: url("/img/opt/guides-croyde-croyde-town.webp"); }
-    .destination-saunton { background-image: url("/img/coast-refresh/saunton-1200.webp"); }
-    .destination-woolacombe { background-image: url("/img/coast-refresh/woolacombe-1200.webp"); }
+    .destination-saunton { background-image: url("/images/commons/saunton/107561339.webp"); }
+    .destination-woolacombe { background-image: url("/guides/woolacombe/ariel%20whole%20beach.avif"); }
     .destination-westward { background-image: url("/images/commons/westward-ho/112761047.webp"); }
     .destination-putsborough { background-image: url("/images/commons/putsborough/105379077.webp"); }
     .destination-bantham { background-image: url("/images/commons/bantham/101646420.webp"); }
@@ -607,11 +597,11 @@
     .destination-lynmouth { background-image: url("/images/commons/lynmouth/106375512.webp"); }
     .destination-llangennith { background-image: url("/images/commons/llangennith/110557114.webp"); }
     .destination-rhossili { background-image: url("/images/commons/rhossili/107431808.webp"); }
-    .destination-caswell { background-image: url("/img/coast-refresh/caswell-bay-1200.webp"); }
+    .destination-caswell { background-image: url("/images/commons/caswell/119833561.webp"); }
     .destination-fistral { background-image: url("/images/fistral.jpg"); }
     .destination-watergate { background-image: url("/images/commons/watergate/109878901.webp"); }
     .destination-polzeath { background-image: url("/images/commons/polzeath/103145199.webp"); }
-    .destination-newgale { background-image: url("/img/coast-refresh/newgale-1200.webp"); }
+    .destination-newgale { background-image: url("/images/commons/newgale/143442557.webp"); }
     .destination-rest-bay { background-image: url("/images/commons/rest-bay/107885888.webp"); }
     .destination-help { background-image: url("/images/Surfer%20on%20water%20ariel.avif"); }
     .destination-help .image-card-content,
@@ -854,18 +844,6 @@
     }
   .trip-intro-link { color: #06788A; font-weight: 400; text-decoration: none; }
   .trip-intro-link:hover { text-decoration: underline; }
-  /* Gentle tonal adjustment to the existing category photographs. */
-    .category-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -2;
-      background-image: inherit;
-      background-size: cover;
-      background-position: inherit;
-      filter: brightness(1.04) contrast(1.02) saturate(.98);
-      pointer-events: none;
-    }
   
     /* Help button at the far right of the "Plan a UK surf holiday" heading (David, 29 Dec 2026). */
     :root:not(#sb):not(#sb):not(#sb) body main .plan-heading { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; align-items: start; row-gap: 0; width: 100% !important; max-width: none !important; }
@@ -905,7 +883,7 @@
   }
   </script>
   <link rel="stylesheet" href="/site-navigation.css?v=f50f4f7999">
-  <link rel="stylesheet" href="/trip-planning.css">
+  <link rel="stylesheet" href="/trip-planning.css?v=b38b30834f">
   <style>
     body .home-hero {
       position:relative; isolation:isolate; overflow:hidden;
@@ -949,9 +927,9 @@
 
   <!-- HERO -->
   <section class="home-hero" aria-labelledby="home-title">
-    <img class="home-hero-photo" 
-         
-          width="1800" height="1128" alt="Holywell Bay, Cornwall, with golden sand, clear blue water and Gull Rocks offshore" fetchpriority="high" src="/img/clean/7ef9a5b55b3bc7cf-1600.webp" srcset="/img/clean/7ef9a5b55b3bc7cf-800.webp 800w, /img/clean/7ef9a5b55b3bc7cf-1600.webp 1600w" sizes="100vw">
+    <img class="home-hero-photo" src="/img/lic-cornwall-holywell-bay-1200.webp"
+         srcset="/img/lic-cornwall-holywell-bay-480.webp 480w, /img/lic-cornwall-holywell-bay-800.webp 800w, /img/lic-cornwall-holywell-bay-1200.webp 1200w, /img/lic-cornwall-holywell-bay-1800.webp 1800w"
+         sizes="100vw" width="1800" height="1128" alt="Holywell Bay, Cornwall, with golden sand, clear blue water and Gull Rocks offshore" fetchpriority="high">
     <header class="home-header">
       <a class="home-logo" href="/" aria-label="Surfbooker home">
         <img src="/images/brand/logo-transparent-fbs.png" alt="Surfbooker" width="1774" height="887" loading="lazy" decoding="async" srcset="/images/brand/logo-transparent-fbs-384.webp 384w, /images/brand/logo-transparent-fbs-640.webp 640w, /images/brand/logo-transparent-fbs-960.webp 960w, /images/brand/logo-transparent-fbs.png 1774w" sizes="(max-width: 700px) 192px, 256px">
@@ -981,8 +959,8 @@
       <p class="section-copy">Pick a beach and check access first, then ask the surf school about minimum ages, swimming ability and equipment before choosing where to stay. Check lifeguard dates and conditions before heading into the water.</p>
       <ul>
         <li class="image-card family-card"><img src="/img/destinations/westward-ho-800.webp" srcset="/img/destinations/westward-ho-480.webp 480w, /img/destinations/westward-ho-800.webp 800w, /img/destinations/westward-ho-1200.webp 1200w" sizes="50vw" width="800" height="450" alt="Families on the sand at Westward Ho! beach on a sunny day" loading="lazy" decoding="async"><div class="image-card-content"><strong><a href="/guides/westward-ho/">Westward Ho!</a></strong></div></li>
-        <li class="image-card family-card"><img    width="800" height="536" alt="Families on the wide sands of Polzeath beach under a deep blue sky" loading="lazy" decoding="async" src="/img/clean/e918f1aefc9b1802-1000.webp" srcset="/img/clean/e918f1aefc9b1802-800.webp 800w, /img/clean/e918f1aefc9b1802-1000.webp 1000w" sizes="50vw"><div class="image-card-content"><strong><a href="/guides/polzeath/">Polzeath</a></strong></div></li>
-        <li class="image-card family-card"><img    width="1200" height="800" alt="Caswell Bay viewed across the sandy beach from the coast path" loading="lazy" decoding="async" src="/img/clean/7e587fdaf1ef338d-1200.webp" srcset="/img/clean/7e587fdaf1ef338d-800.webp 800w, /img/clean/7e587fdaf1ef338d-1200.webp 1200w" sizes="50vw"><div class="image-card-content"><strong><a href="/guides/caswell-bay/">Caswell Bay</a></strong></div></li>
+        <li class="image-card family-card"><img src="/img/lic-cornwall-polzeath-800.webp" srcset="/img/lic-cornwall-polzeath-480.webp 480w, /img/lic-cornwall-polzeath-800.webp 800w, /img/lic-cornwall-polzeath-1000.webp 1000w" sizes="50vw" width="800" height="536" alt="Families on the wide sands of Polzeath beach under a deep blue sky" loading="lazy" decoding="async"><div class="image-card-content"><strong><a href="/guides/polzeath/">Polzeath</a></strong></div></li>
+        <li class="image-card family-card"><img src="/img/coast-refresh/caswell-bay-1200.webp" srcset="/img/coast-refresh/caswell-bay-480.webp 480w, /img/coast-refresh/caswell-bay-640.webp 640w, /img/coast-refresh/caswell-bay-1200.webp 1200w" sizes="50vw" width="1200" height="800" alt="Caswell Bay viewed across the sandy beach from the coast path" loading="lazy" decoding="async"><div class="image-card-content"><strong><a href="/guides/caswell-bay/">Caswell Bay</a></strong></div></li>
         <li class="image-card family-card"><img src="/img/destinations/mawgan-porth-800.webp" srcset="/img/destinations/mawgan-porth-480.webp 480w, /img/destinations/mawgan-porth-800.webp 800w, /img/destinations/mawgan-porth-1024.webp 1024w" sizes="50vw" width="800" height="557" alt="The beach at Mawgan Porth" loading="lazy" decoding="async"><div class="image-card-content"><strong><a href="/guides/mawgan-porth/">Mawgan Porth</a></strong></div></li>
         <li class="image-card family-card"><img src="/img/destinations/broad-haven-800.webp" srcset="/img/destinations/broad-haven-480.webp 480w, /img/destinations/broad-haven-800.webp 800w, /img/destinations/broad-haven-1200.webp 1200w" sizes="50vw" width="800" height="600" alt="The sea and headland at Broad Haven" loading="lazy" decoding="async"><div class="image-card-content"><strong><a href="/guides/broad-haven/">Broad Haven</a></strong></div></li>
         <li class="image-card family-card"><img src="/img/destinations/woolacombe-800.webp" srcset="/img/destinations/woolacombe-480.webp 480w, /img/destinations/woolacombe-800.webp 800w, /img/destinations/woolacombe-1024.webp 1024w" sizes="50vw" width="800" height="530" alt="Woolacombe beach seen over wildflowers and rocks, with Morte Point beyond" loading="lazy" decoding="async"><div class="image-card-content"><strong><a href="/guides/woolacombe/">Woolacombe</a></strong></div></li>
@@ -1098,8 +1076,9 @@
 
 
   </main>
-  <script src="/surf-destinations.js" defer></script>
-  <script src="/trip-planning.js?v=finder-v23-photos" defer></script>
+  <script src="/surf-destinations.js?v=433fbbd466" defer></script>
+  <script src="/map-places.js?v=7795c8dbea" defer></script>
+  <script src="/trip-planning.js?v=1c51e813e6" defer></script>
 
   <p class="sb-trip-help"><a href="/surf-trip-help/">Need help?</a></p>
   <footer class="sb-site-footer">
@@ -1124,10 +1103,10 @@
     <p class="sb-footer-meta">&copy; 2026 Surfbooker. All rights reserved. <a href="mailto:hello@surfbooker.com">hello@surfbooker.com</a></p>
   </footer>
 
-  <script src="/scotland-destinations.js"></script>
-  <script src="/northeast-destinations.js"></script>
-  <script src="/northern-ireland-destinations.js"></script>
-  <script src="/southern-england-destinations.js"></script>
+  <script src="/scotland-destinations.js?v=d2342951c6"></script>
+  <script src="/northeast-destinations.js?v=6f19bfaaa8"></script>
+  <script src="/northern-ireland-destinations.js?v=d28caf5d31"></script>
+  <script src="/southern-england-destinations.js?v=baa686e4e3"></script>
   <script type="application/json" id="map-destination-journeys">{"balevullin-tiree":{"lessons":"/surf-lessons/balevullin-tiree/","hire":"/surf-hire/balevullin-tiree/","stays":"/accommodation/balevullin-tiree/"},"bamburgh":{"lessons":"/surf-lessons/bamburgh/","hire":"/surf-hire/bamburgh/","stays":"/accommodation/bamburgh/"},"bantham":{"lessons":"/surf-lessons/bantham/","hire":"/surf-hire/bantham/","stays":"/accommodation/bantham/"},"beadnell-bay":{"lessons":"/surf-lessons/beadnell-bay/","hire":"/surf-hire/beadnell-bay/","stays":"/accommodation/beadnell-bay/"},"belhaven-bay":{"lessons":"/surf-lessons/belhaven-bay/","hire":"/surf-hire/belhaven-bay/","stays":"/accommodation/belhaven-bay/"},"benone-strand":{"lessons":"/surf-lessons/benone-strand/","hire":"/surf-hire/benone-strand/","stays":"/accommodation/benone-strand/"},"bigbury-on-sea":{"lessons":"/surf-lessons/bigbury-on-sea/","hire":"/surf-hire/bigbury-on-sea/","stays":"/accommodation/bigbury-on-sea/"},"boscombe-pier":{"lessons":"/surf-lessons/boscombe-pier/","hire":"/surf-hire/boscombe-pier/","stays":"/accommodation/boscombe-pier/"},"bournemouth":{"lessons":"/surf-lessons/bournemouth/","hire":"/surf-hire/bournemouth/","stays":"/accommodation/bournemouth/"},"bracklesham-bay":{"lessons":"/surf-lessons/bracklesham-bay/","hire":"/surf-hire/bracklesham-bay/","stays":"/accommodation/bracklesham-bay/"},"brighton":{"lessons":"/surf-lessons/brighton/","hire":"/surf-hire/brighton/","stays":"/accommodation/brighton/"},"broad-haven":{"lessons":"/surf-lessons/broad-haven/","hire":"/surf-hire/broad-haven/","stays":"/accommodation/broad-haven/"},"castlerock":{"lessons":"/surf-lessons/castlerock/","hire":"/surf-hire/castlerock/","stays":"/accommodation/castlerock/"},"caswell-bay":{"lessons":"/surf-lessons/caswell-bay/","hire":"/surf-hire/caswell-bay/","stays":"/accommodation/caswell-bay/"},"cayton-bay":{"lessons":"/surf-lessons/cayton-bay/","hire":"/surf-hire/cayton-bay/","stays":"/accommodation/cayton-bay/"},"challaborough":{"lessons":"/surf-lessons/challaborough/","hire":"/surf-hire/challaborough/","stays":"/accommodation/challaborough/"},"coldingham-bay":{"lessons":"/surf-lessons/coldingham-bay/","hire":"/surf-hire/coldingham-bay/","stays":"/accommodation/coldingham-bay/"},"compton-bay":{"lessons":"/surf-lessons/compton-bay/","hire":"/surf-hire/compton-bay/","stays":"/accommodation/compton-bay/"},"constantine-bay":{"lessons":"/surf-lessons/constantine-bay/","hire":"/surf-hire/constantine-bay/","stays":"/accommodation/constantine-bay/"},"crantock":{"lessons":"/surf-lessons/crantock/"},"croyde":{"lessons":"/surf-lessons/croyde/","hire":"/surf-hire/croyde/","stays":"/accommodation/croyde/"},"dalmore-bay-lewis":{"lessons":"/surf-lessons/dalmore-bay-lewis/","hire":"/surf-hire/dalmore-bay-lewis/","stays":"/accommodation/dalmore-bay-lewis/"},"druridge-bay":{"lessons":"/surf-lessons/druridge-bay/","hire":"/surf-hire/druridge-bay/","stays":"/accommodation/druridge-bay/"},"dunnet-bay":{"lessons":"/surf-lessons/dunnet-bay/","hire":"/surf-hire/dunnet-bay/","stays":"/accommodation/dunnet-bay/"},"east-wittering":{"lessons":"/surf-lessons/east-wittering/","hire":"/surf-hire/east-wittering/","stays":"/accommodation/east-wittering/"},"eastbourne":{"lessons":"/surf-lessons/eastbourne/","hire":"/surf-hire/eastbourne/","stays":"/accommodation/eastbourne/"},"filey-bay":{"lessons":"/surf-lessons/filey-bay/","hire":"/surf-hire/filey-bay/","stays":"/accommodation/filey-bay/"},"fistral":{"lessons":"/surf-lessons/fistral/","hire":"/surf-hire/fistral/"},"fraserburgh":{"lessons":"/surf-lessons/fraserburgh/","hire":"/surf-hire/fraserburgh/","stays":"/accommodation/fraserburgh/"},"freshwater-bay-isle-of-wight":{"lessons":"/surf-lessons/freshwater-bay-isle-of-wight/","hire":"/surf-hire/freshwater-bay-isle-of-wight/","stays":"/accommodation/freshwater-bay-isle-of-wight/"},"freshwater-east":{"lessons":"/surf-lessons/freshwater-east/","hire":"/surf-hire/freshwater-east/","stays":"/accommodation/freshwater-east/"},"freshwater-west":{"lessons":"/surf-lessons/freshwater-west/","hire":"/surf-hire/freshwater-west/","stays":"/accommodation/freshwater-west/"},"great-western":{"lessons":"/surf-lessons/great-western/"},"gwithian-godrevy":{"lessons":"/surf-lessons/gwithian-godrevy/","hire":"/surf-hire/gwithian-godrevy/","stays":"/accommodation/gwithian-godrevy/"},"harlyn-bay":{"lessons":"/surf-lessons/harlyn-bay/","hire":"/surf-hire/harlyn-bay/","stays":"/accommodation/harlyn-bay/"},"hayle-towans":{"lessons":"/surf-lessons/hayle-towans/","hire":"/surf-hire/hayle-towans/","stays":"/accommodation/hayle-towans/"},"hells-mouth-porth-neigwl":{"lessons":"/surf-lessons/hells-mouth-porth-neigwl/","hire":"/surf-hire/hells-mouth-porth-neigwl/","stays":"/accommodation/hells-mouth-porth-neigwl/"},"highcliffe":{"lessons":"/surf-lessons/highcliffe/","hire":"/surf-hire/highcliffe/","stays":"/accommodation/highcliffe/"},"holywell-bay":{"lessons":"/surf-lessons/holywell-bay/","hire":"/surf-hire/holywell-bay/","stays":"/accommodation/holywell-bay/"},"joss-bay":{"lessons":"/surf-lessons/joss-bay/","hire":"/surf-hire/joss-bay/","stays":"/accommodation/joss-bay/"},"kimmeridge-bay":{"lessons":"/surf-lessons/kimmeridge-bay/","hire":"/surf-hire/kimmeridge-bay/","stays":"/accommodation/kimmeridge-bay/"},"langland-bay":{"lessons":"/surf-lessons/langland-bay/","hire":"/surf-hire/langland-bay/","stays":"/accommodation/langland-bay/"},"llangennith":{"lessons":"/surf-lessons/llangennith/","hire":"/surf-hire/llangennith/","stays":"/accommodation/llangennith/"},"lossiemouth":{"lessons":"/surf-lessons/lossiemouth/","hire":"/surf-hire/lossiemouth/","stays":"/accommodation/lossiemouth/"},"lynmouth":{"lessons":"/surf-lessons/lynmouth/","hire":"/surf-hire/lynmouth/","stays":"/accommodation/lynmouth/"},"machrihanish":{"lessons":"/surf-lessons/machrihanish/","hire":"/surf-hire/machrihanish/","stays":"/accommodation/machrihanish/"},"manorbier":{"lessons":"/surf-lessons/manorbier/","hire":"/surf-hire/manorbier/","stays":"/accommodation/manorbier/"},"marloes-sands":{"lessons":"/surf-lessons/marloes-sands/","hire":"/surf-hire/marloes-sands/","stays":"/accommodation/marloes-sands/"},"mawgan-porth":{"lessons":"/surf-lessons/mawgan-porth/","hire":"/surf-hire/mawgan-porth/","stays":"/accommodation/mawgan-porth/"},"melvich":{"lessons":"/surf-lessons/melvich/","hire":"/surf-hire/melvich/","stays":"/accommodation/melvich/"},"newgale":{"lessons":"/surf-lessons/newgale/","hire":"/surf-hire/newgale/","stays":"/accommodation/newgale/"},"nolton-haven":{"lessons":"/surf-lessons/nolton-haven/","hire":"/surf-hire/nolton-haven/","stays":"/accommodation/nolton-haven/"},"oxwich-bay":{"lessons":"/surf-lessons/oxwich-bay/","hire":"/surf-hire/oxwich-bay/","stays":"/accommodation/oxwich-bay/"},"pease-bay":{"lessons":"/surf-lessons/pease-bay/","hire":"/surf-hire/pease-bay/","stays":"/accommodation/pease-bay/"},"perranporth":{"lessons":"/surf-lessons/perranporth/","hire":"/surf-hire/perranporth/","stays":"/accommodation/perranporth/"},"polzeath":{"lessons":"/surf-lessons/polzeath/","hire":"/surf-hire/polzeath/","stays":"/accommodation/polzeath/"},"port-eynon":{"lessons":"/surf-lessons/port-eynon/","hire":"/surf-hire/port-eynon/","stays":"/accommodation/port-eynon/"},"porthmeor":{"lessons":"/surf-lessons/porthmeor/","hire":"/surf-hire/porthmeor/"},"porthtowan":{"lessons":"/surf-lessons/porthtowan/","hire":"/surf-hire/porthtowan/","stays":"/accommodation/porthtowan/"},"portrush-east-strand":{"lessons":"/surf-lessons/portrush-east-strand/","hire":"/surf-hire/portrush-east-strand/","stays":"/accommodation/portrush-east-strand/"},"portrush-west-strand":{"lessons":"/surf-lessons/portrush-west-strand/","hire":"/surf-hire/portrush-west-strand/","stays":"/accommodation/portrush-west-strand/"},"portstewart-strand":{"lessons":"/surf-lessons/portstewart-strand/","hire":"/surf-hire/portstewart-strand/","stays":"/accommodation/portstewart-strand/"},"praa-sands":{"lessons":"/surf-lessons/praa-sands/","hire":"/surf-hire/praa-sands/","stays":"/accommodation/praa-sands/"},"putsborough":{"lessons":"/surf-lessons/putsborough/","hire":"/surf-hire/putsborough/","stays":"/accommodation/putsborough/"},"redcar":{"lessons":"/surf-lessons/redcar/","hire":"/surf-hire/redcar/","stays":"/accommodation/redcar/"},"rest-bay-porthcawl":{"lessons":"/surf-lessons/rest-bay-porthcawl/","hire":"/surf-hire/rest-bay-porthcawl/","stays":"/accommodation/rest-bay-porthcawl/"},"rhosneigr":{"lessons":"/surf-lessons/rhosneigr/","hire":"/surf-hire/rhosneigr/","stays":"/accommodation/rhosneigr/"},"rhossili-bay":{"lessons":"/surf-lessons/rhossili-bay/","hire":"/surf-hire/rhossili-bay/","stays":"/accommodation/rhossili-bay/"},"runswick-bay":{"lessons":"/surf-lessons/runswick-bay/","hire":"/surf-hire/runswick-bay/","stays":"/accommodation/runswick-bay/"},"saltburn":{"lessons":"/surf-lessons/saltburn/","hire":"/surf-hire/saltburn/","stays":"/accommodation/saltburn/"},"sandsend":{"lessons":"/surf-lessons/sandsend/","hire":"/surf-hire/sandsend/","stays":"/accommodation/sandsend/"},"saunton":{"lessons":"/surf-lessons/saunton/","hire":"/surf-hire/saunton/","stays":"/accommodation/saunton/"},"scarborough-north-bay":{"lessons":"/surf-lessons/scarborough-north-bay/","hire":"/surf-hire/scarborough-north-bay/","stays":"/accommodation/scarborough-north-bay/"},"sennen-cove":{"lessons":"/surf-lessons/sennen-cove/","hire":"/surf-hire/sennen-cove/","stays":"/accommodation/sennen-cove/"},"shanklin":{"lessons":"/surf-lessons/shanklin/","hire":"/surf-hire/shanklin/","stays":"/accommodation/shanklin/"},"shoreham":{"lessons":"/surf-lessons/shoreham/","hire":"/surf-hire/shoreham/","stays":"/accommodation/shoreham/"},"south-shields":{"lessons":"/surf-lessons/south-shields/","hire":"/surf-hire/south-shields/","stays":"/accommodation/south-shields/"},"southbourne":{"lessons":"/surf-lessons/southbourne/","hire":"/surf-hire/southbourne/","stays":"/accommodation/southbourne/"},"summerleaze":{"lessons":"/surf-lessons/summerleaze/"},"swanage":{"lessons":"/surf-lessons/swanage/","hire":"/surf-hire/swanage/","stays":"/accommodation/swanage/"},"thurso-east":{"lessons":"/surf-lessons/thurso-east/","hire":"/surf-hire/thurso-east/","stays":"/accommodation/thurso-east/"},"towan-newquay":{"lessons":"/surf-lessons/towan-newquay/"},"trevaunance-cove":{"hire":"/surf-hire/trevaunance-cove/","stays":"/accommodation/trevaunance-cove/"},"tynemouth-longsands":{"lessons":"/surf-lessons/tynemouth-longsands/","hire":"/surf-hire/tynemouth-longsands/","stays":"/accommodation/tynemouth-longsands/"},"watergate-bay":{"lessons":"/surf-lessons/watergate-bay/","hire":"/surf-hire/watergate-bay/","stays":"/accommodation/watergate-bay/"},"west-wittering":{"lessons":"/surf-lessons/west-wittering/","hire":"/surf-hire/west-wittering/","stays":"/accommodation/west-wittering/"},"westward-ho":{"lessons":"/surf-lessons/westward-ho/","hire":"/surf-hire/westward-ho/","stays":"/accommodation/westward-ho/"},"whitby":{"lessons":"/surf-lessons/whitby/","hire":"/surf-hire/whitby/","stays":"/accommodation/whitby/"},"white-park-bay":{"lessons":"/surf-lessons/white-park-bay/","hire":"/surf-hire/white-park-bay/","stays":"/accommodation/white-park-bay/"},"whiterocks":{"lessons":"/surf-lessons/whiterocks/","hire":"/surf-hire/whiterocks/","stays":"/accommodation/whiterocks/"},"whitesands":{"lessons":"/surf-lessons/whitesands/","hire":"/surf-hire/whitesands/","stays":"/accommodation/whitesands/"},"widemouth-bay":{"lessons":"/surf-lessons/widemouth-bay/","hire":"/surf-hire/widemouth-bay/","stays":"/accommodation/widemouth-bay/"},"woolacombe":{"lessons":"/surf-lessons/woolacombe/","hire":"/surf-hire/woolacombe/","stays":"/accommodation/woolacombe/"}}</script>
   <script>
     const mapUnavailable = () => {
@@ -1291,14 +1270,9 @@
       .catch(addFallbackTiles)
       .finally(() => clearTimeout(vectorDeadline));
 
-    const markerIcon = L.divIcon({
-      className: "surf-marker-wrap",
-      html: '<div class="surf-marker"><img src="/images/brand/logo-no-words-transparent.png" alt="" style="aspect-ratio:1254/1254" loading="lazy" decoding="async" srcset="/images/brand/logo-no-words-transparent-384.webp 384w, /images/brand/logo-no-words-transparent-640.webp 640w, /images/brand/logo-no-words-transparent-960.webp 960w, /images/brand/logo-no-words-transparent.png 1254w" sizes="(max-width: 700px) 192px, 256px"></div>',
-      iconSize: [38, 38],
-      iconAnchor: [19, 19],
-      popupAnchor: [0, -20]
-    });
+    const markerIcon = window.surfbookerMap.pin();
 
+    window.surfbookerMap.addCities(map);
     const mapMarkers = [];
     const mapJourneys = JSON.parse(document.getElementById("map-destination-journeys").textContent);
     const journeyLabels = { lessons: "Surf lessons", hire: "Board hire", stays: "Places to stay" };

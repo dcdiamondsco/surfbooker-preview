@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=337bfca5ca">
 
   <style>
     * { box-sizing: border-box; }
@@ -300,31 +300,21 @@
       border: 0;
     }
 
-    .surf-marker {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #ffffff;
-      color: #0f2a33;
-      border: 3px solid #0f2a33;
-      box-shadow: 0 4px 12px rgba(15,42,51,.28);
-      transition: transform .15s ease;
-      overflow: hidden;
-    }
+    .surf-marker { width: 26px; height: 34px; transform-origin: 50% 100%; transition: transform .15s ease; }
+    .surf-marker svg { display: block; filter: drop-shadow(0 2px 3px rgba(15,42,51,.35)); }
 
-    .surf-marker img {
-      width: 22px;
-      height: 22px;
-      object-fit: contain;
-      display: block;
-    }
+    .map-city { background: none; border: 0; visibility: hidden; pointer-events: none; }
+    .map-city.is-shown { visibility: visible; }
+    .map-city i { position: absolute; left: -2.5px; top: -2.5px; width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px #0f2a33; }
+    .map-city span { position: absolute; left: 0; top: 0; white-space: nowrap; color: #fff; font: 600 12px/1.2 "Space Grotesk", sans-serif; text-shadow: 0 0 2px #0f2a33, 0 0 3px #0f2a33, 0 0 4px #0f2a33, 0 1px 2px #0f2a33; }
 
     .surf-marker:hover {
       transform: scale(1.12);
     }
+    #surf-map.map-zoomed-out .surf-marker { transform: scale(.56); }
+    #surf-map.map-zoomed-out .surf-marker:hover { transform: scale(.68); }
+    #surf-map.map-zoomed-mid .surf-marker { transform: scale(.76); }
+    #surf-map.map-zoomed-mid .surf-marker:hover { transform: scale(.88); }
 
     /* =========================
        POPUPS
@@ -561,8 +551,9 @@
     <p class="sb-footer-meta">&copy; 2026 Surfbooker. All rights reserved. <a href="mailto:hello@surfbooker.com">hello@surfbooker.com</a></p>
   </footer>
 
-  <script src="/vendor/leaflet/leaflet.js"></script>
-  <script src="/surf-destinations.js"></script>
+  <script src="/vendor/leaflet/leaflet.js?v=db49d009c8"></script>
+  <script src="/surf-destinations.js?v=433fbbd466"></script>
+  <script src="/map-places.js?v=7795c8dbea"></script>
 
   <script>
     /* =========================
@@ -632,7 +623,7 @@
 
     /*
        SURFBOOKER CUSTOM VECTOR BASE
-       Light blue sea, dark navy land, no roads, no town labels.
+       Light blue sea, dark navy land, no roads. City names come from map-places.js.
     */
 
     map.attributionControl.setPrefix(false);
@@ -677,13 +668,16 @@
         }
       });
 
-    const markerIcon = L.divIcon({
-      className: "surf-marker-wrap",
-      html: '<div class="surf-marker"><img src="/images/brand/logo-transparent-fbs.png" alt="" style="aspect-ratio:1774/887" loading="lazy" decoding="async" srcset="/images/brand/logo-transparent-fbs-384.webp 384w, /images/brand/logo-transparent-fbs-640.webp 640w, /images/brand/logo-transparent-fbs-960.webp 960w, /images/brand/logo-transparent-fbs.png 1774w" sizes="(max-width: 700px) 192px, 256px"></div>',
-      iconSize: [38, 38],
-      iconAnchor: [19, 19],
-      popupAnchor: [0, -20]
-    });
+    const markerIcon = window.surfbookerMap.pin();
+
+    window.surfbookerMap.addCities(map);
+    const updateMarkerScale = () => {
+      const zoom = map.getZoom();
+      map.getContainer().classList.toggle("map-zoomed-out", zoom <= 5);
+      map.getContainer().classList.toggle("map-zoomed-mid", zoom === 6);
+    };
+    map.on("zoomend", updateMarkerScale);
+    updateMarkerScale();
 
     const markers = [];
 
