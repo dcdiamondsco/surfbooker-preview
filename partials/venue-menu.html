@@ -1,0 +1,33 @@
+<!--
+  Shared held venue menu. Copy this block onto a first-hand write-up page only.
+  Do not add it to unreviewed listing pages.
+
+  1. Add the venue to data/venue-menus.json with status "held".
+  2. Run: python3 tools/apply_venue_menus.py
+     That inserts the rendered menu, /venue-menus.css and /venue-menus.js.
+  3. Leave data-menu-status="held" until David approves that venue.
+     The release build strips held menus and leaves one official-menu line.
+
+  Manual drop-in, if you are editing a rebuilt page by hand:
+  - link /venue-menus.css in <head>
+  - paste a section like the example below, with data-menu-status="held"
+  - load /venue-menus.js before </body>
+  - keep the Rwts markup: details.rwts-details > summary + .rwts-details-body
+-->
+<link rel="stylesheet" href="/venue-menus.css">
+<section class="food-section venue-menus" data-menu-status="held" data-menu-venue="Venue Name">
+  <div class="food-shell">
+    <h2>The menus</h2>
+    <details class="rwts-details">
+      <summary>Breakfast</summary>
+      <div class="rwts-details-body">
+        <p class="rwts-menu-note">Optional serving note.</p>
+        <div class="rwts-menu-list">
+          <p><span class="rwts-item-head"><strong>Dish name</strong><span class="rwts-price">£0.00</span></span><span class="rwts-item-note">Short Surfbooker note.</span></p>
+        </div>
+      </div>
+    </details>
+    <p class="rwts-menu-credit">Based on Venue Name's menu, checked December 2026. Prices and dishes change, so see the <a href="https://example.com/menu" target="_blank" rel="noopener">official menu</a>. Prices are a guide.</p>
+  </div>
+</section>
+<script src="/venue-menus.js"></script>
