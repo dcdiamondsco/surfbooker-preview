@@ -14,6 +14,8 @@ from trip_help import BUTTON, NOT_ON
 from repeat_photos import differs_only_by_spares, repeats
 from held_for_now import HELD
 from release_indexing import NOINDEX_META, NOINDEX_PAGES
+# Every page of ours with a review, plus Morans, which has a full page too.
+from food_reviewed import FOOD_REVIEWED
 root = Path('dist')
 site = 'https://surfbooker.com'
 # Letter-only forms of the names held in release.py.
@@ -92,6 +94,18 @@ for p in sorted(root.rglob('*')):
     if name.startswith('food-drink/'):
         # 31 Dec 2026, David: every place in a town sits in one list, reviewed or not.
         assert 'id="also-heading"' not in text, (p, 'second list of places')
+        # Reviewed places never get a list of their own, on any food page (David, 31 Dec 2026).
+    if name.startswith(('food-drink/', 'food-and-drink/')):
+        for section in re.findall(r'<section\b.*?</section>', text, re.S):
+            listed = set(re.findall(r'<h3><a href="/food-drink/([a-z0-9-]+/[a-z0-9-]+)/"', section))
+            assert len(listed) < 2 or listed - FOOD_REVIEWED, (p, 'list of only reviewed places')
+    if name.startswith('food-drink/') and name.count('/') == 2:
+        # A town page lists every place we have in that town, in one section.
+        town = name.split('/')[1]
+        have = {f'{town}/{page.parent.name}' for page in p.parent.glob('*/index.html')}
+        lists = [set(re.findall(r'<h3><a href="/food-drink/([a-z0-9-]+/[a-z0-9-]+)/"', section)) for section in re.findall(r'<section\b.*?</section>', text, re.S)]
+        assert not have or any(have <= found for found in lists), (p, 'places missing from the town list')
+    if name.startswith('food-drink/'):
         assert name.count('/') == 2 or re.search(r'</h1>\s*<p class="sb-hero-address">[^<]+ [A-Z]{1,2}\d[A-Z\d]?&nbsp;\d[A-Z]{2}</p>', text), p
         assert not re.search(r'>\s*At a glance\s*<|class="food-facts"', text, re.I), p
         assert not re.search(r'>\s*Our (?:review|verdict)\s*<', text, re.I), p
