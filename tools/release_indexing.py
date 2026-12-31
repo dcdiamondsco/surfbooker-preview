@@ -45,7 +45,6 @@ NOINDEX_PAGES = frozenset({
     'accommodation/stays/the-old-vicarage-perranuthnoe/index.html',
     'accommodation/stays/the-perranporth-inn-nearby/index.html',
     'accommodation/stays/the-queens-arms-breage-rooms/index.html',
-    'accommodation/stays/the-sand-bar-rooms-apartments/index.html',
     'accommodation/stays/the-traveller-s-rest-rooms/index.html',
     'accommodation/stays/the-wellington-hotel-penzance/index.html',
     'accommodation/stays/thistledoo-bed-and-breakfast/index.html',
@@ -64,5 +63,6 @@ NOINDEX_PAGES = frozenset({
     'accommodation/stays/glamping-at-the-paddocks/index.html',
     'accommodation/stays/salcombe-abode/index.html',
     'accommodation/stays/marine-hotel-salcombe/index.html',
+    'accommodation/stays/whitby-holiday-home/index.html',
 })
 NOINDEX_META = '<meta name="robots" content="noindex, follow">'
