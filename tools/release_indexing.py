@@ -66,5 +66,6 @@ NOINDEX_PAGES = frozenset({
     'accommodation/stays/whitby-holiday-home/index.html',
     'accommodation/stays/finest-stays/index.html',
     'accommodation/stays/baytown-holiday-cottages/index.html',
+    'accommodation/stays/no-48/index.html',
 })
 NOINDEX_META = '<meta name="robots" content="noindex, follow">'

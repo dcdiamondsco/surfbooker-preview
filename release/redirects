@@ -88,3 +88,5 @@ http://www.surfbooker.co.uk/* https://surfbooker.com/:splat 301!
 /accommodation/stays/yha-port-eynon /accommodation/port-eynon/ 301!
 /accommodation/stays/the-sand-bar-rooms-apartments/ /accommodation/praa-sands/ 301!
 /accommodation/stays/the-sand-bar-rooms-apartments /accommodation/praa-sands/ 301!
+/accommodation/stays/the-pedn-olva-hotel/ /accommodation/stays/pedn-olva/ 301!
+/accommodation/stays/the-pedn-olva-hotel /accommodation/stays/pedn-olva/ 301!
