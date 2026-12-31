@@ -61,5 +61,8 @@ NOINDEX_PAGES = frozenset({
     'accommodation/stays/atlantic-hotel/index.html',
     'accommodation/stays/dittiscombe-estate-and-cottages/index.html',
     'accommodation/stays/ballinastraid-farm-cottage/index.html',
+    'accommodation/stays/glamping-at-the-paddocks/index.html',
+    'accommodation/stays/salcombe-abode/index.html',
+    'accommodation/stays/marine-hotel-salcombe/index.html',
 })
 NOINDEX_META = '<meta name="robots" content="noindex, follow">'
