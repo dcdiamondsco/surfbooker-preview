@@ -64,5 +64,6 @@ NOINDEX_PAGES = frozenset({
     'accommodation/stays/salcombe-abode/index.html',
     'accommodation/stays/marine-hotel-salcombe/index.html',
     'accommodation/stays/whitby-holiday-home/index.html',
+    'accommodation/stays/finest-stays/index.html',
 })
 NOINDEX_META = '<meta name="robots" content="noindex, follow">'
