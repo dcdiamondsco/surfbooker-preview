@@ -64,3 +64,29 @@ http://www.surfbooker.co.uk/* https://surfbooker.com/:splat 301!
 /accommodation/stays/driftwood-spars-rooms/* /accommodation/stays/the-driftwood-spars-rooms/ 301!
 /accommodation/stays/driftwood-spars-rooms /accommodation/stays/the-driftwood-spars-rooms/ 301!
 # end removed stays
+
+# Retired or renamed stay listings, 31 December 2026
+/accommodation/stays/carnmarth-hotel/ /accommodation/stays/oceanside-hotel/ 301!
+/accommodation/stays/carnmarth-hotel /accommodation/stays/oceanside-hotel/ 301!
+/accommodation/stays/the-garrack-hotel/ /accommodation/st-ives/ 301!
+/accommodation/stays/the-garrack-hotel /accommodation/st-ives/ 301!
+/accommodation/stays/the-beach-house-widemouth-bay/ /accommodation/widemouth-bay/ 301!
+/accommodation/stays/the-beach-house-widemouth-bay /accommodation/widemouth-bay/ 301!
+/accommodation/stays/surfside-polzeath/ /accommodation/polzeath/ 301!
+/accommodation/stays/surfside-polzeath /accommodation/polzeath/ 301!
+/accommodation/stays/the-summer-house-perranporth/ /accommodation/perranporth/ 301!
+/accommodation/stays/the-summer-house-perranporth /accommodation/perranporth/ 301!
+/accommodation/stays/the-weir-bistro-and-hotel/ /accommodation/widemouth-bay/ 301!
+/accommodation/stays/the-weir-bistro-and-hotel /accommodation/widemouth-bay/ 301!
+/accommodation/stays/chine-hotel/ /accommodation/boscombe-pier/ 301!
+/accommodation/stays/chine-hotel /accommodation/boscombe-pier/ 301!
+/accommodation/stays/farringford/ /accommodation/freshwater-bay-isle-of-wight/ 301!
+/accommodation/stays/farringford /accommodation/freshwater-bay-isle-of-wight/ 301!
+/accommodation/stays/yha-st-davids/ /accommodation/whitesands/ 301!
+/accommodation/stays/yha-st-davids /accommodation/whitesands/ 301!
+/accommodation/stays/yha-port-eynon/ /accommodation/port-eynon/ 301!
+/accommodation/stays/yha-port-eynon /accommodation/port-eynon/ 301!
+/accommodation/stays/the-sand-bar-rooms-apartments/ /accommodation/praa-sands/ 301!
+/accommodation/stays/the-sand-bar-rooms-apartments /accommodation/praa-sands/ 301!
+/accommodation/stays/the-pedn-olva-hotel/ /accommodation/stays/pedn-olva/ 301!
+/accommodation/stays/the-pedn-olva-hotel /accommodation/stays/pedn-olva/ 301!
