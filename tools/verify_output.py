@@ -115,6 +115,11 @@ for p in sorted(root.rglob('*')):
         assert '<details' not in re.sub(r'<section class="food-section" id="menu".*?</section>', '', text, flags=re.S), (p, 'hidden question')
     # 29 Dec 2026, David: no "Overview" label on any page.
     assert not re.search(r'>\s*Overview\s*<', text), (p, 'Overview label')
+    # 1 Jan 2027: stay pages give plain facts, never what a website or listing says, and never hide the questions.
+    if name.startswith('accommodation/stays/'):
+        assert '<details>' not in text, (p, 'questions must stay open')
+        talk = re.search(r'\b(?:the (?:official )?(?:web)?site (?:says|lists|states|describes)|(?:is|are) (?:not )?(?:listed|stated) on the (?:site|pages checked)|pages checked)\b', text, re.I)
+        assert not talk, (p, talk and talk.group(0))
     # Every card linking to a beach guide, surf lessons or surf hire shows a photo (David, 29 Dec 2026).
     for card in re.findall(r'<a class="(?:plan-card|nearby-card)[^"]*" href="(?:/guides/[^"#]+/|/surf-(?:lessons|hire)/[^"#]*)".*?</a>', text, re.S):
         assert '<img' in card or '--card-image:url(' in card, (p, card[:120])
