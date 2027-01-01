@@ -94,6 +94,8 @@ for p in sorted(root.rglob('*')):
     if name.startswith('food-drink/'):
         # 31 Dec 2026, David: every place in a town sits in one list, reviewed or not.
         assert 'id="also-heading"' not in text, (p, 'second list of places')
+        # No talk of allergens on restaurant pages (David, 30 Dec 2026).
+        assert not re.search(r'gluten|allerg|coeliac', text, re.I), (p, 'allergen wording')
         # Reviewed places never get a list of their own, on any food page (David, 31 Dec 2026).
     if name.startswith(('food-drink/', 'food-and-drink/')):
         for section in re.findall(r'<section\b.*?</section>', text, re.S):
