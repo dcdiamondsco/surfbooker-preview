@@ -10,6 +10,7 @@ from release_validation import local_target, page_references, unlabelled_form_co
 from destination_photos import add_destination_photos
 from school_photos import add_business_photos, add_school_photos
 from place_photos import add_place_photos
+from link_previews import check_link_preview, without_share_photo
 from trip_help import BUTTON, NOT_ON
 from repeat_photos import differs_only_by_spares, repeats
 from held_for_now import HELD
@@ -124,7 +125,7 @@ for p in sorted(root.rglob('*')):
     for card in re.findall(r'<a class="(?:plan-card|nearby-card)[^"]*" href="(?:/guides/[^"#]+/|/surf-(?:lessons|hire)/[^"#]*)".*?</a>', text, re.S):
         assert '<img' in card or '--card-image:url(' in card, (p, card[:120])
     # Each beach has one photo, used everywhere the beach is pictured (David, 29 Dec 2026).
-    assert differs_only_by_spares(text, add_destination_photos(name, text)), (p, 'beach photo differs from data/destination-photos.json')
+    assert differs_only_by_spares(without_share_photo(text), without_share_photo(add_destination_photos(name, text))), (p, 'beach photo differs from data/destination-photos.json')
     # Every surf school card sits on its beach photo (David, 29 Dec 2026).
     assert differs_only_by_spares(text, add_school_photos(text)), (p, 'school card differs from data/school-photos.json')
     # Surf schools, hire and shops with no page are photo tiles too, not plain text rows (David, 29 Dec 2026).
@@ -150,6 +151,8 @@ for p in sorted(root.rglob('*')):
     assert url not in urls and text.count('rel="canonical"') == 1, p
     canonical = re.search(r'<link\s+rel="canonical"\s+href="([^"]+)"', text, re.I)
     assert canonical and canonical.group(1) == url, p
+    # 1 January 2027, David: links sent on WhatsApp must show good words and a good photo.
+    check_link_preview(root, p, text)
     og_url = re.search(r'<meta\s+property="og:url"\s+content="([^"]*)"', text, re.I)
     if og_url: assert og_url.group(1) == url, (p, og_url.group(1), url)
     for social_key in ('og:title','og:description','twitter:title','twitter:description'):
