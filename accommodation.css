@@ -1370,3 +1370,8 @@ a.property-card:hover {
 .dog-section-photo{display:block;max-width:580px;margin:0 0 14px}
 .dog-section-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 @media (max-width:700px){.dog-section-photo{max-width:none;margin:0 calc(50% - 50vw) 14px}}
+
+/* Questions on stay pages are always open (David: don't hide Q&As) */
+.faq-list .stay-qa{padding:0 0 16px;border-bottom:1px solid #d9dfdc}
+.faq-list .stay-qa h3{margin:0 0 6px;font-size:1.1rem;line-height:1.35}
+.faq-list .stay-qa p{margin:0;line-height:1.65}
