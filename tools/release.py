@@ -7,6 +7,7 @@ from xml.sax.saxutils import escape
 from urllib.parse import unquote
 from release_indexing import NOINDEX_META, NOINDEX_PAGES
 from guide_photos import add_guide_photos
+from link_previews import add_link_previews
 from destination_photos import add_destination_photos
 from school_photos import add_business_photos, add_school_photos
 from place_photos import add_place_photos
@@ -221,6 +222,8 @@ def build(out):
         s=swap_repeats(name,s)
         check(name,s)
         dest.write_text(s)
+    # After every photo swap, so the shared photo is the page's final one.
+    add_link_previews(out)
     # Last, so each version matches the finished file.
     versions = {}
     for page in out.rglob('*.html'):
