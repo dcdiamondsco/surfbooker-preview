@@ -321,8 +321,8 @@
  },
  "fistral-beach-hotel-and-spa": {
   "alt": "Fistral Beach Hotel and Spa on the hill above Fistral Beach, Newquay, with surfers in the water",
-  "width": 720,
-  "height": 480
+  "width": 960,
+  "height": 640
  },
  "fort-road-hotel": {
   "alt": "The coast near Joss Bay",
@@ -1020,9 +1020,9 @@
   "height": 480
  },
  "the-esplanade-hotel": {
-  "alt": "Fistral Beach and Towan Head from the dunes, Newquay",
-  "width": 720,
-  "height": 480
+  "alt": "The Esplanade Hotel in Newquay, a white three-storey building with a wooden Esplanade sign at the front",
+  "width": 960,
+  "height": 640
  },
  "the-falcon-hotel": {
   "alt": "The coast near Bude",
