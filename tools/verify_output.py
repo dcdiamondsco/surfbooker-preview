@@ -17,6 +17,7 @@ from held_for_now import HELD
 from release_indexing import NOINDEX_META, NOINDEX_PAGES
 # Every page of ours with a review, plus Morans, which has a full page too.
 from food_page_wording import reword
+from reviewed_wording import is_reviewed
 from food_reviewed import FOOD_REVIEWED
 root = Path('dist')
 site = 'https://surfbooker.com'
@@ -168,6 +169,8 @@ for p in sorted(root.rglob('*')):
     title_match = re.search(r'<title>(.*?)</title>', text, re.I|re.S)
     assert title_match and title_match.group(1).strip(), p
     title_key = unescape(title_match.group(1)).strip().casefold()
+    # Places David has tried: no "Review" in the title (2 January 2027).
+    if is_reviewed(text): assert 'review' not in title_key, p
     desc_key = unescape(desc_match.group(1)).strip().casefold()
     assert title_key not in titles, (p, titles.get(title_key))
     assert desc_key not in descriptions, (p, descriptions.get(desc_key))
