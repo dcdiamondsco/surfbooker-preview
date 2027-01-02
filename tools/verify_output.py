@@ -20,6 +20,7 @@ from release_indexing import NOINDEX_META, NOINDEX_PAGES
 from food_page_wording import reword
 from reviewed_wording import is_reviewed
 from food_reviewed import FOOD_REVIEWED
+from fistral_partners import check as check_fistral_partners
 root = Path('dist')
 site = 'https://surfbooker.com'
 # Letter-only forms of the names held in release.py.
@@ -50,6 +51,7 @@ for p in sorted(root.rglob('*')):
         assert 'noindex' in text
         continue
     html_pages.append((p,text))
+    check_fistral_partners(name, text)
     lang = re.search(r'<html\b[^>]*\blang="([^"]+)"', text, re.I)
     assert lang and lang.group(1).lower() == 'en-gb', (p, lang.group(1) if lang else None)
     page_ids = re.findall(r'\bid="([^"]+)"', text, re.I)
