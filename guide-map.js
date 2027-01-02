@@ -43,7 +43,8 @@
         icon: window.surfbookerMap.pin(), title: beach.title, alt: beach.title,
         zIndexOffset: current ? 1000 : 0, interactive: !current, keyboard: !current
       }).addTo(map);
-      if (!current) marker.on("click", () => { location.href = beach.url; });
+      if (!current) marker.on("click", () => { location.href = beach.url; })
+        .on("keypress", press => { if (press.originalEvent.key === "Enter") location.href = beach.url; });
       return marker;
     });
 
