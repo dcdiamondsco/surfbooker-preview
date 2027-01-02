@@ -16,6 +16,7 @@ from repeat_photos import differs_only_by_spares, repeats
 from held_for_now import HELD
 from release_indexing import NOINDEX_META, NOINDEX_PAGES
 # Every page of ours with a review, plus Morans, which has a full page too.
+from food_page_wording import reword
 from food_reviewed import FOOD_REVIEWED
 root = Path('dist')
 site = 'https://surfbooker.com'
@@ -110,6 +111,8 @@ for p in sorted(root.rglob('*')):
         assert not have or any(have <= found for found in lists), (p, 'places missing from the town list')
     if name.startswith('food-drink/'):
         assert name.count('/') == 2 or re.search(r'</h1>\s*<p class="sb-hero-address">[^<]+ [A-Z]{1,2}\d[A-Z\d]?&nbsp;\d[A-Z]{2}</p>', text), p
+        # Titles, addresses and Google wording as David asked on 2 January 2027.
+        assert name.count('/') == 2 or reword(text) == text, (p, 'run tools/food_page_wording.py')
         assert not re.search(r'>\s*At a glance\s*<|class="food-facts"', text, re.I), p
         assert not re.search(r'>\s*Our (?:review|verdict)\s*<', text, re.I), p
         # The menu buttons open and close (David, 30 Dec 2026); questions never do.
