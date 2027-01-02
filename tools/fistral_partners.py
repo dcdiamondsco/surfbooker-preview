@@ -99,8 +99,7 @@ def main(root, photos):
     stays = after(r'<h2>Places to stay in [^<]*</h2></div><div ' + grid)
     guides = after(r'On Surfbooker</h3><div class="listing-grid">')
     jobs = {f'accommodation/{p}': (stays, prop(KIND), None) for p in ('fistral-beach', 'newquay', 'towan-beach-newquay')}
-    lists = {'the-headland-hotel': 'fistral-beach', 'oceanside-hotel': 'fistral-beach', 'great-western': 'towan-beach-newquay',
-             'harbour-hotel': 'towan-beach-newquay', 'the-atlantic-hotel': 'towan-beach-newquay'}
+    lists = {'the-headland-hotel': 'fistral-beach', 'oceanside-hotel': 'fistral-beach'}
     jobs |= {f'accommodation/stays/{p}': (related(place), prop(KIND), None) for p, place in lists.items()}
     jobs |= {f'guides/{p}': (guides, guide(photos), None) for p in ('fistral', 'crantock', 'great-western', 'towan-newquay')}
     # Lists for other beaches: their own stays lead, the pair goes ahead of The Headland.
