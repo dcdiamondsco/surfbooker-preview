@@ -14,6 +14,7 @@ from link_previews import check_link_preview, without_share_photo
 from trip_help import BUTTON, NOT_ON
 from page_speed import header_photo, without_speed
 from site_footer import FOOTER
+from visitor_count import add_visitor_count
 from stay_links import add_stay_links
 from repeat_photos import differs_only_by_spares, repeats
 from held_for_now import HELD
@@ -149,6 +150,8 @@ for p in sorted(root.rglob('*')):
     assert add_stay_links(name, text, root) == text, (p, 'stay links missing')
     # Every page has the same footer (David, 2 Jan 2027).
     assert text.count('<footer class="sb-site-footer">') == text.count(FOOTER) == 1, (p, 'site footer')
+    # Every page counts its visitors (master plan BIZ-007).
+    assert add_visitor_count(text) == text, (p, 'visitor counting missing')
     # Header photos load first, and Google's fonts never hold up the page (master plan SEO-011).
     assert not header_photo(text), (p, 'header photo is not preloaded')
     assert not re.search(r'(?<!<noscript>)<link href="https://fonts\.googleapis\.com/css2[^"]*" rel="stylesheet">', text), (p, 'fonts hold up the page')

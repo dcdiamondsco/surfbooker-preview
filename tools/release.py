@@ -14,6 +14,7 @@ from place_photos import add_place_photos
 from trip_help import add_trip_help
 from page_speed import add_speed, missing, steady_fonts
 from site_footer import use_site_footer
+from visitor_count import add_visitor_count
 from stay_links import add_stay_links
 from repeat_photos import swap_repeats
 from held_for_now import is_held, remove_held
@@ -222,6 +223,7 @@ def build(out):
             if old in s: s=s.replace(old,new)
         s=add_business_photos(name,add_school_photos(add_place_photos(add_destination_photos(name,add_guide_photos(name,render(name,s,route))))))
         s=use_site_footer(s)
+        s=add_visitor_count(s)
         s=add_trip_help(name,s)
         s=add_stay_links(name,s)
         s=swap_repeats(name,s)
