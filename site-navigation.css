@@ -1,3 +1,10 @@
+/* The phone or computer's own font, resized to take the same room as Space Grotesk, so text does not jump when Space Grotesk arrives.
+   tools/page_speed.py adds these names after "Space Grotesk" in every font list. */
+@font-face { font-family: SbArial; font-weight: 400 599; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Helvetica"); size-adjust: 108.8%; ascent-override: 90.4%; descent-override: 26.8%; line-gap-override: 0%; }
+@font-face { font-family: SbArial; font-weight: 600 800; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Bold"), local("Helvetica-Bold"); size-adjust: 101.5%; ascent-override: 96.9%; descent-override: 28.8%; line-gap-override: 0%; }
+@font-face { font-family: SbRoboto; font-weight: 400 599; src: local("Roboto"), local("Roboto-Regular"); size-adjust: 109.5%; ascent-override: 89.9%; descent-override: 26.7%; line-gap-override: 0%; }
+@font-face { font-family: SbRoboto; font-weight: 600 800; src: local("Roboto Bold"), local("Roboto-Bold"); size-adjust: 108.0%; ascent-override: 91.1%; descent-override: 27.0%; line-gap-override: 0%; }
+
 .sb-primary-nav {
   display: flex;
   width: fit-content;
@@ -556,6 +563,8 @@ body :is(input:not([type=checkbox],[type=radio],[type=hidden]),select,textarea,b
 body :is(.property-card,.location-card,.listing-card,.plan-card,.coverage-card) {border-radius:14px;overflow-wrap:anywhere}
 body :is(.accommodation-content,.food-shell,.dg-shell,.school-shell) {max-width: min(1180px,100%);box-sizing:border-box}
 body :is(a,button,input,select,textarea,summary):focus-visible {outline:3px solid #076c76;outline-offset:3px;box-shadow:0 0 0 3px white}
+/* Form pages switch the outline off in their own styles; keyboard users need it. */
+html body :is(input,select,textarea):focus-visible, html body input[type="date"]:focus-within {outline:3px solid #076c76 !important;outline-offset:2px !important}
 @media(max-width:700px){
   html body .sfc-hero {height:250px}
   body :is(input,textarea,select) {font-size:1rem}

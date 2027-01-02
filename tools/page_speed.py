@@ -11,6 +11,7 @@ FONTS = re.compile(r'<link href="(https://fonts\.googleapis\.com/css2[^"]+)" rel
 VARIABLE = re.compile(r'<(?:header|section|div)\b[^>]*?class="((?:photo|school|hire|lesson|simple)-hero)\b([^"]*)"[^>]*?style="[^"]*?(--(?:[a-z]+-)?hero-image):\s*url\([\'"]?([^\'")]+)[\'"]?\)')
 RULE = re.compile(r'(?m)^\s*(\.destination-hero|\.hero)\s*\{([^{}]*url\([\'"]?([^\'")]+)[\'"]?\)[^{}]*)\}')
 LAYER = re.compile(r'(?:linear|radial)-gradient\((?:[^()]|\([^()]*\))*\)|url\([^)]*\)')
+STACK = re.compile(r'(["\'])Space Grotesk\1(?=\s*,(?!\s*SbArial))')
 SMALL_ENOUGH = 70_000
 missing = set()
 
@@ -19,6 +20,11 @@ def small_name(url):
     """/img/x-1200.webp -> /img/x-800.webp; names without a size get -800 added."""
     stem = re.sub(r'-(?:9|1\d|2\d)\d\d$', '', url.rsplit('.', 1)[0])
     return stem + '-800.webp'
+
+
+def steady_fonts(text):
+    """Name the matching stand-in fonts (top of site-navigation.css) after Space Grotesk."""
+    return STACK.sub(lambda m: f'{m[0]}, SbArial, SbRoboto', text)
 
 
 def header_photo(text):
@@ -36,6 +42,7 @@ def header_photo(text):
 
 
 def add_speed(text, root):
+    text = steady_fonts(text)
     text = FONTS.sub(lambda m: f'<link href="{m[1]}" rel="stylesheet" media="print" onload="this.media=\'all\'">'
                                f'<noscript>{m[0]}</noscript>', text) if 'media="print" onload' not in text else text
     hero = header_photo(text)

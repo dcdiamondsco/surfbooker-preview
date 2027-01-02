@@ -10,7 +10,7 @@ HELP_PAGE = 'surf-trip-help/index.html'
 LABEL = 'Need help?'
 NOT_ON = ('surf-trip-help/', 'contact/', 'list-your-', 'claim-or-update-a-listing/',
           'how-we-list-businesses/', 'privacy/', 'terms/', 'image-credits/')
-BUTTON = f'<p class="sb-trip-help"><a href="/surf-trip-help/">{LABEL}</a></p>'
+BUTTON = f'<aside class="sb-trip-help" aria-label="Help with a surf trip"><a href="/surf-trip-help/">{LABEL}</a></aside>'
 footer = re.compile(r'[ \t]*<footer class="sb-site-footer">')
 
 

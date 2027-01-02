@@ -12,7 +12,7 @@ from destination_photos import add_destination_photos
 from school_photos import add_business_photos, add_school_photos
 from place_photos import add_place_photos
 from trip_help import add_trip_help
-from page_speed import add_speed, missing
+from page_speed import add_speed, missing, steady_fonts
 from site_footer import use_site_footer
 from stay_links import add_stay_links
 from repeat_photos import swap_repeats
@@ -232,6 +232,8 @@ def build(out):
     # After every photo swap, so the header photo is the page's final one.
     for page in out.rglob('*.html'):
         page.write_text(add_speed(page.read_text(), out))
+    for sheet in out.glob('*.css'):
+        sheet.write_text(steady_fonts(sheet.read_text()))
     if missing: print('No 800px copy, run tools/page_speed.py on:', *map(repr, sorted(missing)))
     # Last, so each version matches the finished file.
     versions = {}

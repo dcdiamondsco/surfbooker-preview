@@ -1,6 +1,6 @@
 import tempfile, unittest
 from pathlib import Path
-from page_speed import add_speed, without_speed
+from page_speed import add_speed, steady_fonts, without_speed
 
 FONT = '<link href="https://fonts.googleapis.com/css2?family=X" rel="stylesheet">'
 
@@ -28,6 +28,11 @@ class PageSpeed(unittest.TestCase):
 
     def test_fonts_do_not_block(self):
         self.assertIn('media="print" onload', self.page(10)[2])
+
+    def test_stand_in_fonts(self):
+        done = steady_fonts('a{font:1em "Space Grotesk", sans-serif}')
+        self.assertEqual(done, 'a{font:1em "Space Grotesk", SbArial, SbRoboto, sans-serif}')
+        self.assertEqual(steady_fonts(done), done)
 
 
 if __name__ == '__main__': unittest.main()
