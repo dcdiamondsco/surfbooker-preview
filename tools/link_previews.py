@@ -73,6 +73,7 @@ def looks_cut(description):
 
 def share_title(title):
     title = re.sub(r'\s*\|\s*Surfbooker\s*$', '', title)
+    title = re.sub(r': (?:Review & )?(?:Menu & )?(?:Menu|Opening Times)$', '', title)
     return re.sub(r': Rooms, (?:Location|Reviews) & Nearby Surf$', '', title)
 
 
