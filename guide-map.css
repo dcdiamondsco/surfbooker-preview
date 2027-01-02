@@ -2,7 +2,7 @@
 .guide-grid + .guide-map { margin-top: 32px; }
 .guide-map .surf-marker-wrap { background: none; border: 0; }
 .guide-map .surf-marker, .guide-map .surf-marker svg { display: block; }
-.guide-map .leaflet-tooltip.guide-map-name { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: #0f2a33; font: 600 13px/1.2 "Space Grotesk", sans-serif; text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff, 0 0 5px #fff; }
+.guide-map .leaflet-tooltip.guide-map-name { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: #0f2a33; font: 600 13px/1.2 "Space Grotesk", SbArial, SbRoboto, sans-serif; text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff, 0 0 5px #fff; }
 .guide-map .leaflet-tooltip.guide-map-name::before { display: none; }
 .guide-map .leaflet-tooltip.is-current { font-size: 15px; font-weight: 700; }
 .guide-map .leaflet-bar, .guide-map .leaflet-bar a { border-radius: 0; color: #0f2a33; }

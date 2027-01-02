@@ -25,7 +25,7 @@
     :root{--ink:#0f2a33;--paper:#f5f4ef;--paper-2:#ebece6;--white:#fff;--muted:#57676b;--line:#d8ddda;--radius:20px;--shadow:0 16px 45px rgba(7,28,35,.09)}
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{margin:0;font-family:"Space Grotesk",sans-serif;background:var(--paper);color:var(--ink)}
+    body{margin:0;font-family:"Space Grotesk", SbArial, SbRoboto,sans-serif;background:var(--paper);color:var(--ink)}
     a{color:inherit;text-decoration:none}
     .shell{width:min(1180px,92%);margin:auto}
     .hero{padding:32px 0 24px;background:linear-gradient(180deg,rgba(4,18,23,.12),rgba(4,18,23,.12) 40%,rgba(4,18,23,.78)),url('/img/lic-cornwall-watergate-bay-1200.webp') center / cover no-repeat,#0f2a33;color:#fff}
@@ -65,7 +65,7 @@
     .beach-trip-help a { color: #06788A; }
     .beach-trip-help a:hover { text-decoration: underline; }
   </style>
-  <link rel="stylesheet" href="/site-navigation.css?v=dd140f9b14">
+  <link rel="stylesheet" href="/site-navigation.css?v=4aeb0859e4">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -175,7 +175,7 @@
 
   </main>
 
-  <p class="sb-trip-help"><a href="/surf-trip-help/">Need help?</a></p>
+  <aside class="sb-trip-help" aria-label="Help with a surf trip"><a href="/surf-trip-help/">Need help?</a></aside>
   <footer class="sb-site-footer">
     <nav class="sb-footer-group" aria-label="Visitor links">
       <a href="/explore.html">Explore</a>

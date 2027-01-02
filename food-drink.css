@@ -24,7 +24,7 @@ body.food-venue-page {
   margin: 0;
   background: var(--food-paper);
   color: var(--food-ink);
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Space Grotesk", SbArial, SbRoboto, sans-serif;
 }
 
 .food-venue-page img {

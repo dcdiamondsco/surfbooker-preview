@@ -8,7 +8,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; font-family: "Space Grotesk", sans-serif; background: var(--paper); color: var(--ink); }
+body { margin: 0; font-family: "Space Grotesk", SbArial, SbRoboto, sans-serif; background: var(--paper); color: var(--ink); }
 a { color: inherit; text-decoration: none; }
 .shell { width: min(1180px, 92%); margin: auto; }
 .area-hero { height: 320px; overflow: hidden; padding: 24px 0 18px; color: #fff; background-size: cover; }

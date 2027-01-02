@@ -21,7 +21,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Space Grotesk", SbArial, SbRoboto, sans-serif;
   color: var(--text);
   overflow-x: clip;
   background: #fff;

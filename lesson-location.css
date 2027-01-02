@@ -7,7 +7,7 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Space Grotesk", sans-serif; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Space Grotesk", SbArial, SbRoboto, sans-serif; }
 a { color: inherit; text-decoration: none; }
 .shell { width: min(1180px, 92%); margin: auto; }
 .lesson-hero { height: 290px; overflow: hidden; padding: 18px 0 14px; color: #fff; background-image: linear-gradient(180deg, rgba(15,42,51,.34), rgba(15,42,51,.86)), var(--hero-image); background-position: center, var(--hero-position); background-size: cover; background-repeat: no-repeat; }

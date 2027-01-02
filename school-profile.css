@@ -22,7 +22,7 @@
       margin: 0;
       background: var(--cream);
       color: var(--text);
-      font-family: "Space Grotesk", sans-serif;
+      font-family: "Space Grotesk", SbArial, SbRoboto, sans-serif;
       overflow-x: hidden;
     }
 
@@ -683,7 +683,7 @@
     .owner-listing-cta h2 {
       margin: 0 0 5px;
       font-size: 1rem;
-      font-family: "Space Grotesk", sans-serif;
+      font-family: "Space Grotesk", SbArial, SbRoboto, sans-serif;
     }
 
     .owner-listing-cta p {

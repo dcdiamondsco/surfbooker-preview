@@ -19,7 +19,7 @@
   background: rgba(15, 42, 51, 0.88);
   box-shadow: 0 10px 30px rgba(7, 28, 35, 0.16);
   color: #fff;
-  font: 600 13px/1.2 "Space Grotesk", sans-serif;
+  font: 600 13px/1.2 "Space Grotesk", SbArial, SbRoboto, sans-serif;
   white-space: nowrap;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -124,7 +124,7 @@ header.hero > .sb-primary-nav {
   background: #0f2a33 !important;
   color: #fff !important;
   text-align: center !important;
-  font: 500 14px/1.5 "Space Grotesk", sans-serif !important;
+  font: 500 14px/1.5 "Space Grotesk", SbArial, SbRoboto, sans-serif !important;
 }
 
 .sb-accommodation-crosslink {
@@ -138,7 +138,7 @@ header.hero > .sb-primary-nav {
   border-radius: 22px;
   color: #fff;
   background: #0f2a33;
-  font: 600 14px/1.4 "Space Grotesk", sans-serif;
+  font: 600 14px/1.4 "Space Grotesk", SbArial, SbRoboto, sans-serif;
 }
 
 .sb-accommodation-crosslink span {
@@ -259,7 +259,7 @@ header.hero > .sb-primary-nav {
 }
 
 /* Researched "About this school / hire provider" block on business profiles */
-.sb-about-business { box-sizing: border-box; max-width: 1100px !important; margin: 48px auto !important; padding: 34px 38px !important; background: #fff; border: 1px solid rgba(15,42,51,.12); border-radius: 24px; color: #17343d; font-family: "Space Grotesk", sans-serif; box-shadow: 0 16px 45px rgba(7,28,35,.08); }
+.sb-about-business { box-sizing: border-box; max-width: 1100px !important; margin: 48px auto !important; padding: 34px 38px !important; background: #fff; border: 1px solid rgba(15,42,51,.12); border-radius: 24px; color: #17343d; font-family: "Space Grotesk", SbArial, SbRoboto, sans-serif; box-shadow: 0 16px 45px rgba(7,28,35,.08); }
 .sb-about-business .section-label { margin: 0 0 6px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #55b8c8; font-weight: 600; }
 .sb-about-business h2 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: clamp(30px, 4vw, 42px); line-height: 1.05; margin: 0 0 16px; color: #0f2a33; }
 .sb-about-business h3 { font-size: 16px; margin: 22px 0 8px; color: #0f2a33; }
@@ -475,7 +475,7 @@ header.hero > .sb-primary-nav {
    Card headings and form labels retain their component-specific sizes. */
 :root {
   --sb-font-display: "Instrument Serif", Georgia, serif;
-  --sb-font-body: "Space Grotesk", sans-serif;
+  --sb-font-body: "Space Grotesk", SbArial, SbRoboto, sans-serif;
   --sb-ink: #0f2a33;
   --sb-hero-title-size: clamp(2.2rem, 5vw, 3.4rem);
   --sb-section-title-size: clamp(2rem, 2.7vw, 2.1rem);
@@ -1093,12 +1093,12 @@ html body .dg-hero-media img[src*="/images/brand/"] { display: none !important; 
 :root:not(#sb):not(#sb):not(#sb):not(#sb) body footer.sb-site-footer {
   box-sizing: border-box !important; width: 100% !important; max-width: none !important; margin: 24px 0 0 !important; padding: 32px 24px !important; gap: 14px !important;
   border: 0 !important; border-top: 1px solid #d9dfdc !important; background: #fff !important; color: #17343d !important;
-  font: 500 14px/1.5 "Space Grotesk", sans-serif !important; text-align: center !important;
+  font: 500 14px/1.5 "Space Grotesk", SbArial, SbRoboto, sans-serif !important; text-align: center !important;
 }
 :root:not(#sb):not(#sb):not(#sb):not(#sb) body footer.sb-site-footer .sb-footer-group { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; gap: 2px 20px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; font-size: 14px !important; }
 :root:not(#sb):not(#sb):not(#sb):not(#sb) body footer.sb-site-footer a { padding: 5px 0 !important; color: #17343d !important; font: inherit !important; text-decoration: none !important; }
 :root:not(#sb):not(#sb):not(#sb):not(#sb) body footer.sb-site-footer a:is(:hover, :focus-visible) { text-decoration: underline !important; text-decoration-color: currentColor !important; text-underline-offset: 4px; }
-:root:not(#sb):not(#sb):not(#sb):not(#sb) body footer.sb-site-footer .sb-footer-meta { align-items: center; margin: 0 !important; color: #4a5f66 !important; font: 500 13px/1.5 "Space Grotesk", sans-serif !important; }
+:root:not(#sb):not(#sb):not(#sb):not(#sb) body footer.sb-site-footer .sb-footer-meta { align-items: center; margin: 0 !important; color: #4a5f66 !important; font: 500 13px/1.5 "Space Grotesk", SbArial, SbRoboto, sans-serif !important; }
 /* These pages sit inside a padded wrapper, so the footer steps out to the page edges. */
 :root:not(#sb):not(#sb):not(#sb):not(#sb) body .simple-shell > footer.sb-site-footer { align-self: stretch; width: auto !important; margin: 24px -40px 0 !important; }
 :root:not(#sb):not(#sb):not(#sb):not(#sb).listing-page body .simple-shell > footer.sb-site-footer { margin: 24px -24px 0 !important; }

@@ -45,7 +45,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"></noscript>
 
-  <link rel="stylesheet" href="/styles.css?v=e5f823ce79">
+  <link rel="stylesheet" href="/styles.css?v=7d69ab05f0">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=337bfca5ca">
 
   <style>
@@ -68,7 +68,7 @@
     body {
       margin: 0;
       overflow-x: hidden;
-      font-family: "Space Grotesk", sans-serif;
+      font-family: "Space Grotesk", SbArial, SbRoboto, sans-serif;
       background: var(--cream);
       color: var(--ink);
     }
@@ -348,7 +348,7 @@
     .map-city { background: none; border: 0; visibility: hidden; pointer-events: none; }
     .map-city.is-shown { visibility: visible; }
     .map-city i { position: absolute; left: -2.5px; top: -2.5px; width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px #0f2a33; }
-    .map-city span { position: absolute; left: 0; top: 0; white-space: nowrap; color: #fff; font: 600 12px/1.2 "Space Grotesk", sans-serif; text-shadow: 0 0 2px #0f2a33, 0 0 3px #0f2a33, 0 0 4px #0f2a33, 0 1px 2px #0f2a33; }
+    .map-city span { position: absolute; left: 0; top: 0; white-space: nowrap; color: #fff; font: 600 12px/1.2 "Space Grotesk", SbArial, SbRoboto, sans-serif; text-shadow: 0 0 2px #0f2a33, 0 0 3px #0f2a33, 0 0 4px #0f2a33, 0 1px 2px #0f2a33; }
     .surf-marker:hover { transform: scale(1.12); }
 
     #surf-map.map-zoomed-out .surf-marker {
@@ -893,8 +893,8 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="/site-navigation.css?v=dd140f9b14">
-  <link rel="stylesheet" href="/trip-planning.css?v=b38b30834f">
+  <link rel="stylesheet" href="/site-navigation.css?v=4aeb0859e4">
+  <link rel="stylesheet" href="/trip-planning.css?v=b11ccb1b32">
   <style>
     body .home-hero {
       position:relative; isolation:isolate; overflow:hidden;
@@ -1095,7 +1095,7 @@
   <script src="/map-places.js?v=7795c8dbea" defer></script>
   <script src="/trip-planning.js?v=1c51e813e6" defer></script>
 
-  <p class="sb-trip-help"><a href="/surf-trip-help/">Need help?</a></p>
+  <aside class="sb-trip-help" aria-label="Help with a surf trip"><a href="/surf-trip-help/">Need help?</a></aside>
   <footer class="sb-site-footer">
     <nav class="sb-footer-group" aria-label="Visitor links">
       <a href="/explore.html">Explore</a>

@@ -14,7 +14,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-body { margin: 0; font-family: "Space Grotesk", system-ui, sans-serif; background: var(--paper); color: var(--ink); }
+body { margin: 0; font-family: "Space Grotesk", SbArial, SbRoboto, system-ui, sans-serif; background: var(--paper); color: var(--ink); }
 a { color: inherit; }
 img { display: block; max-width: 100%; height: auto; }
 .shell { width: min(1180px, 92%); margin: 0 auto; }
@@ -72,7 +72,7 @@ img { display: block; max-width: 100%; height: auto; }
 .section-head { max-width: 780px; margin-bottom: 30px; }
 .section-head .dg-eyebrow { color: var(--ink-2); }
 .section.dark .dg-eyebrow { color: #a9cfd6; }
-.section-head h2 { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: .95rem; line-height: 1.35; letter-spacing: .14em; text-transform: uppercase; color: #0a5666; margin: 0 0 14px; text-wrap: balance; }
+.section-head h2 { font-family: "Space Grotesk", SbArial, SbRoboto, sans-serif; font-weight: 700; font-size: .95rem; line-height: 1.35; letter-spacing: .14em; text-transform: uppercase; color: #0a5666; margin: 0 0 14px; text-wrap: balance; }
 .section-head p { font-size: 1.0625rem; line-height: 1.7; color: var(--muted); margin: 0; }
 .section.dark .section-head p { color: rgba(255, 255, 255, 0.75); }
 .prose { font-size: 1.0625rem; line-height: 1.8; color: #3d555c; max-width: 760px; }

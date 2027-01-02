@@ -11,7 +11,7 @@
   margin: 0;
   background: var(--accommodation-cream);
   color: var(--accommodation-navy);
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Space Grotesk", SbArial, SbRoboto, sans-serif;
 }
 
 .accommodation-hero {
@@ -707,7 +707,7 @@ a.property-card:hover {
 
 .property-card-placeholder small {
   color: rgba(255, 255, 255, .72);
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Space Grotesk", SbArial, SbRoboto, sans-serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .12em;
