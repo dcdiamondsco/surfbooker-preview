@@ -1,7 +1,7 @@
 """Food and drink venue pages: no repeated place name, and useful Google wording (David, 2 January 2027).
 
 python3 tools/food_page_wording.py [checkout]   Safe to run again. Run it after adding opening times or a menu.
-- The big title is only the venue's name when the address under it already gives the place.
+- The big title is "Name, Place". The address line under it leaves out any place the title already says.
 - "Getting there" does not give the full address a second time.
 - The Google title says "Menu", "Opening Times" or both, only when the page really has them,
   and the description leads with the days and times.
@@ -27,11 +27,17 @@ def plain(text):
     return re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', '', text))).strip()
 
 
-def short_name(title, address):
-    """'The Hart Inn, Sandsend' is 'The Hart Inn' when Sandsend is in the address line."""
-    name, comma, place = title.rpartition(', ')
-    parts = [re.sub(r'\s+[A-Z]{1,2}\d[A-Z\d]?\s\d[A-Z]{2}$', '', part.strip()).casefold() for part in address.split(',')]
-    return name if comma and place.casefold() in parts else title
+def short_address(title, address):
+    """Under 'The Hart Inn, Sandsend', 'East Row, Sandsend, North Yorkshire YO21 3SU' loses 'Sandsend'."""
+    postcode = re.search(r'\s+[A-Z]{1,2}\d[A-Z\d]?\s\d[A-Z]{2}$', address)
+    if not postcode:
+        return address
+    parts = [part.strip() for part in address[:postcode.start()].split(',')]
+    _, comma, place = title.rpartition(', ')
+    said = (lambda part: part.casefold() == place.casefold()) if comma else (
+        lambda part: re.search(rf'(?<!\w){re.escape(part)}(?!\w)', title, re.I))
+    kept = [part for part in parts if not said(part)]
+    return ', '.join(kept) + ' ' + postcode[0].strip().replace(' ', '\u00a0') if kept else address
 
 
 def hours_rows(text):
@@ -92,8 +98,8 @@ def reword(text):
     base = old_title
     while TAIL.search(base):
         base = TAIL.sub('', base)
-    name = short_name(plain(head[2]), address)
-    text = text.replace(head[0], head[1] + escape(name, quote=False) + head[3] + head[4] + head[5], 1)
+    shorter = escape(short_address(plain(head[2]), address), quote=False).replace('\u00a0', '&nbsp;')
+    text = text.replace(head[0], head[1] + head[2] + head[3] + shorter + head[5], 1)
     line = re.escape(re.sub(r'\s+', ' ', head[4].strip()))
     text = re.sub(rf' The address is {line}\.(?=</p>| )', '', text)
 
