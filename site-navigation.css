@@ -1102,3 +1102,12 @@ html body .dg-hero-media img[src*="/images/brand/"] { display: none !important; 
 /* These pages sit inside a padded wrapper, so the footer steps out to the page edges. */
 :root:not(#sb):not(#sb):not(#sb):not(#sb) body .simple-shell > footer.sb-site-footer { align-self: stretch; width: auto !important; margin: 24px -40px 0 !important; }
 :root:not(#sb):not(#sb):not(#sb):not(#sb).listing-page body .simple-shell > footer.sb-site-footer { margin: 24px -24px 0 !important; }
+
+/* 2 Jan 2027 (master plan DES-003): links in text are the same weight as the text with no underline, and names on photos
+   are the same size and font on every page. Both differed on some older templates. */
+:root:not(#sb, .listing-page):not(#sb):not(#sb):not(#sb):not(#sb) body main :is(p, li) > a:not(.btn, .button, .plan-help-link, [class*="card"], .has-guide-photo) { font-weight: 400 !important; text-decoration: none !important; border-bottom: 0 !important; }
+@media (min-width: 701px) {
+  :root:not(#sb, .listing-page):not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body main :is(.card.image-card, .card.active, .place-card, .guide-card) h3 { font: 700 20px/1.3 var(--sb-font-body) !important; letter-spacing: normal !important; }
+  /* The name and its line sit at the bottom left here too. */
+  :root:not(#sb, .listing-page):not(#sb):not(#sb):not(#sb):not(#sb):not(#sb) body main .grid > :is(.card.image-card, .card.active) { display: flex !important; flex-direction: column !important; justify-content: flex-end !important; align-items: flex-start !important; }
+}
