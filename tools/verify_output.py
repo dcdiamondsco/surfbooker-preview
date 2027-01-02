@@ -12,6 +12,7 @@ from school_photos import add_business_photos, add_school_photos
 from place_photos import add_place_photos
 from link_previews import check_link_preview, without_share_photo
 from trip_help import BUTTON, NOT_ON
+from page_speed import header_photo, without_speed
 from site_footer import FOOTER
 from stay_links import add_stay_links
 from repeat_photos import differs_only_by_spares, repeats
@@ -141,13 +142,16 @@ for p in sorted(root.rglob('*')):
     # Every place linked near the bottom of a page shows its photo (David, 29 Dec 2026).
     assert differs_only_by_spares(text, add_place_photos(text)), (p, 'place link without a photo')
     # No page shows the same photo twice (David, 29 Dec 2026).
-    assert not repeats(text), (p, 'same photo twice', repeats(text))
+    assert not repeats(without_speed(text)), (p, 'same photo twice', repeats(without_speed(text)))
     # Region links read "Devon beach guides" (David, 29 Dec 2026).
     assert not re.search(r'>\s*beach guides in [A-Z]', text) and not re.search(r'>\s*Beach guides in ', text), (p, 'beach guides wording')
     # Stay pages link to nearby stays, dog friendly stays and places to eat (David, 2 Jan 2027).
     assert add_stay_links(name, text, root) == text, (p, 'stay links missing')
     # Every page has the same footer (David, 2 Jan 2027).
     assert text.count('<footer class="sb-site-footer">') == text.count(FOOTER) == 1, (p, 'site footer')
+    # Header photos load first, and Google's fonts never hold up the page (master plan SEO-011).
+    assert not header_photo(text), (p, 'header photo is not preloaded')
+    assert not re.search(r'(?<!<noscript>)<link href="https://fonts\.googleapis\.com/css2[^"]*" rel="stylesheet">', text), (p, 'fonts hold up the page')
     # Every visitor page has one "Need help?" button above the footer (David, 29 Dec 2026).
     assert text.count(BUTTON) == (0 if name.startswith(NOT_ON) else 1), (p, 'surf trip help button')
     # Stay pages describe the place in paragraphs, with no fact list (David, 28 Dec 2026).
