@@ -12,6 +12,7 @@ from destination_photos import add_destination_photos
 from school_photos import add_business_photos, add_school_photos
 from place_photos import add_place_photos
 from trip_help import add_trip_help
+from stay_links import add_stay_links
 from repeat_photos import swap_repeats
 from held_for_now import is_held, remove_held
 
@@ -219,6 +220,7 @@ def build(out):
             if old in s: s=s.replace(old,new)
         s=add_business_photos(name,add_school_photos(add_place_photos(add_destination_photos(name,add_guide_photos(name,render(name,s,route))))))
         s=add_trip_help(name,s)
+        s=add_stay_links(name,s)
         s=swap_repeats(name,s)
         check(name,s)
         dest.write_text(s)
