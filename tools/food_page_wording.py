@@ -5,11 +5,14 @@ python3 tools/food_page_wording.py [checkout]   Safe to run again. Run it after 
 - "Getting there" does not give the full address a second time.
 - The Google title says "Menu", "Opening Times" or both, only when the page really has them,
   and the description leads with the days and times.
+- Places David has tried keep the title and description in reviewed_wording.py.
 """
 from html import escape, unescape
 from pathlib import Path
 import re
 import sys
+
+from reviewed_wording import is_reviewed
 
 TAIL = re.compile(r': (?:Honest )?(?:Review|Menu|Opening Times)\b.*$|\s*\|\s*Surfbooker\s*$')
 DAYS = 'Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split()
@@ -94,6 +97,8 @@ def reword(text):
     line = re.escape(re.sub(r'\s+', ' ', head[4].strip()))
     text = re.sub(rf' The address is {line}\.(?=</p>| )', '', text)
 
+    if is_reviewed(text):  # wording is in reviewed_wording.py
+        return text
     times, menu = has_times(text), has_menu(text)
     if not (times or menu) and not re.search(r'Menu|Opening Times', old_title):
         return text
